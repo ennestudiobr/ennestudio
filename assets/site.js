@@ -96,4 +96,35 @@
     const r = b.getBoundingClientRect();
     b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Rolagem suave (Lenis) com âncoras respeitando a altura da navegação.
+  let lenis = null;
+  if (!calm && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href');
+    const el = id === '#' ? document.body : document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    const nav = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 68;
+    if (lenis) lenis.scrollTo(id === '#' ? 0 : el, { offset: id === '#' ? 0 : -nav, duration: 1.4 });
+    else (id === '#' ? scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }) : el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }));
+    if (id !== '#') history.replaceState(null, '', id);
+  });
+
+  // Entrada gradual dos elementos ao rolar, em cascata dentro de cada grupo.
+  const groups = ['.hero .wrap > *', '.proof .wrap > *', '.head > *', '.index > .case', '.steps > .step', '.layers > .layer', '.sobre .txt > *', '.form', '.block', 'footer .wrap > *'];
+  const items = [];
+  groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms'); items.push(el); }));
+  if (calm || !('IntersectionObserver' in window)) items.forEach(el => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(el => io.observe(el));
+  }
 }

@@ -16,7 +16,7 @@
   --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --info:"42dot Sans","Manrope",system-ui,sans-serif;
   --script:"Luxurious Script","Snell Roundhand",cursive;
-  --t-display:clamp(48px,8.2vw,124px);
+  --t-display:clamp(40px,min(8.2vw,13.5svh),124px);
   --t-h2:clamp(40px,5.4vw,76px);
   --t-h3:clamp(22px,2.2vw,30px);
   --t-lead:clamp(18px,1.5vw,20px);
@@ -88,12 +88,26 @@ p{margin:0}
   .mnav .btn{margin-top:var(--s4)}
 }
 
-/* hero */
-.hero{position:relative;padding:calc(var(--nav) + var(--s7)) 0 var(--s8);overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;left:50%;bottom:-78%;width:max(1200px,120vw);height:120%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,#ff8a00 0%,#cf3a00 24%,#7c0400 48%,transparent 70%);opacity:.75;z-index:-1}
+/* hero: ocupa a tela inicial inteira em qualquer zoom e no celular */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + var(--s5)) 0 var(--s7);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;left:50%;bottom:-70%;width:max(1200px,120vw);height:115%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,#ff8a00 0%,#cf3a00 24%,#7c0400 48%,transparent 70%);opacity:.75;z-index:-1}
+.hero .wrap{width:100%}
 .hero h1{font-size:var(--t-display);max-width:12ch;margin-top:var(--s3)}
 .hero .lead{margin-top:var(--s4);max-width:31em;font-size:var(--t-lead);line-height:1.5;color:#e6e6e6}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s5)}
+.hero .cue{position:absolute;left:50%;bottom:var(--s4);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#f0d9c8;text-decoration:none}
+.hero .cue .label{color:inherit;font-size:11px}
+.hero .cue i{width:1px;height:36px;background:linear-gradient(currentColor,transparent);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@media(max-height:620px){.hero .cue{display:none}}
+
+/* rolagem suave e entrada gradual */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 900ms var(--ease),transform 900ms var(--ease);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.hero .cue i{animation:none}}
 
 /* seções */
 section{padding:var(--section) 0}
@@ -230,3 +244,11 @@ footer nav a{color:var(--ink-2);text-decoration:none;transition:color var(--fast
 footer nav a:hover{color:var(--ink)}
 footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line)}
 @media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+
+/* telas baixas ou zoom alto: o topo continua cabendo em uma tela */
+@media (max-height:700px){
+  .hero{padding:calc(var(--nav) + var(--s2)) 0 var(--s4)}
+  .hero h1{margin-top:var(--s2)}
+  .hero .lead{margin-top:var(--s3);font-size:16px;line-height:1.45}
+  .hero .ctas{margin-top:var(--s4)}
+}
