@@ -49,14 +49,26 @@
   }
 
   const steps = [
-    ['E', 'Entender', 'Uma conversa longa sobre o negócio, a história, o público e o mercado. É aqui que começa o briefing.', 'Diagnóstico'],
-    ['N', 'Nortear', 'Com o que aprendi, defino o norte: posicionamento, conceito e o lugar da marca no mercado.', 'Posicionamento'],
-    ['N', 'Narrar', 'A marca ganha voz: linguagem verbal, tom e a narrativa que sustenta a comunicação.', 'Linguagem'],
-    ['E', 'Expressar', 'Só então vem a forma: logotipo, sistema visual, aplicações e manual de uso.', 'Forma']
+    ['E', 'Entender', 'Uma conversa longa sobre o negócio, a história, o público e o mercado. É aqui que começa o briefing.'],
+    ['N', 'Nortear', 'Com o que aprendi, defino o norte: posicionamento, conceito e o lugar da marca no mercado.'],
+    ['N', 'Narrar', 'A marca ganha voz: linguagem verbal, tom e a narrativa que sustenta a comunicação.'],
+    ['E', 'Expressar', 'Só então vem a forma: logotipo, sistema visual, aplicações e manual de uso.']
   ];
   const st = document.getElementById('steps');
-  if (st) st.innerHTML = steps.map(([l, n, t, d]) => `
-    <div class="step"><div class="L" aria-hidden="true">${l}</div><span class="capsule">${n}</span><p>${t}</p><span class="label">${d}</span></div>`).join('');
+  if (st) {
+    st.innerHTML = steps.map(([l, n, t], i) => `
+    <button type="button" class="step" aria-expanded="false" aria-controls="step-${i}">
+      <span class="L" aria-hidden="true">${l}</span>
+      <span class="plus" aria-hidden="true"></span>
+      <span class="foot"><span class="capsule">${n}</span><span class="more" id="step-${i}"><span><span class="txt">${t}</span></span></span></span>
+    </button>`).join('');
+    const sync = (el, on) => { el.classList.toggle('open', on); el.setAttribute('aria-expanded', on); };
+    st.querySelectorAll('.step').forEach(el => {
+      el.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) sync(el, true); });
+      el.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) sync(el, false); });
+      el.addEventListener('click', () => sync(el, !el.classList.contains('open')));
+    });
+  }
 
   const layers = [
     { k: 'Identidade', h: 'O ponto de partida', main: true, items: [
