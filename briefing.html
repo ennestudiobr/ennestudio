@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing — ennestudio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&family=Luxurious+Script&family=42dot+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top solid">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="ennestudio, início"><img src="/assets/logo-claro.svg" alt="ennestudio Creative Lab" width="160" height="38"></a>
+    <span class="info" style="margin-left:auto">Método enne · Entender</span>
+  </div>
+</header>
+
+<main>
+  <section class="contato" style="padding-top:150px">
+    <div class="wrap" style="max-width:920px">
+      <div class="reveal in" style="margin-bottom:48px">
+        <span class="pill" style="color:var(--orange)">Entender</span>
+        <h1 style="font-size:clamp(42px,6vw,80px);margin:24px 0 20px">Briefing<span class="dot">.</span></h1>
+        <p style="color:#cfcfcf;max-width:36em">Este é o começo do projeto. Responda com calma e do seu jeito: não existe resposta certa, e frases soltas também servem. O que você escrever aqui orienta todas as decisões da marca. Leva cerca de 20 minutos, e o que você digita fica salvo neste navegador até enviar.</p>
+      </div>
+
+      <form class="form" id="form" data-tipo="Briefing completo" novalidate>
+        <fieldset class="block"><legend><span class="pill">01</span>Você e o negócio</legend>
+          <div class="fgrid">
+            <div><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name" required data-label="Nome"></div>
+            <div><label for="negocio">Nome do negócio</label><input type="text" id="negocio" autocomplete="organization" required data-label="Negócio"></div>
+            <div><label for="email">E-mail</label><input type="email" id="email" autocomplete="email" required data-label="E-mail"></div>
+            <div><label for="whats">WhatsApp</label><input type="tel" id="whats" autocomplete="tel" inputmode="tel" data-label="WhatsApp"></div>
+            <div class="full"><label for="b_historia">Como o negócio começou?<span class="hint">Quem fundou, quando, por quê. Os detalhes contam.</span></label><textarea id="b_historia" data-label="História"></textarea></div>
+            <div class="full"><label for="b_oque">O que vocês vendem ou oferecem?<span class="hint">Serviços, produtos e o carro-chefe.</span></label><textarea id="b_oque" data-label="O que oferece"></textarea></div>
+            <div class="full"><label for="b_dif">Por que um cliente escolhe vocês e não o concorrente?</label><textarea id="b_dif" data-label="Diferencial"></textarea></div>
+            <div class="full"><label for="b_futuro">Onde você quer que o negócio esteja daqui a 3 anos?</label><textarea id="b_futuro" data-label="Visão de futuro"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="pill">02</span>Quem é o cliente</legend>
+          <div class="fgrid">
+            <div class="full"><label for="b_cliente">Descreva o seu cliente ideal<span class="hint">Idade, rotina, o que valoriza, quanto costuma gastar.</span></label><textarea id="b_cliente" data-label="Cliente ideal"></textarea></div>
+            <div class="full"><label for="b_chega">Como os clientes chegam até vocês hoje?<span class="hint">Indicação, Instagram, Google, passando na frente...</span></label><textarea id="b_chega" data-label="Como chegam" style="min-height:80px"></textarea></div>
+            <div class="full"><label for="b_elogio">O que os clientes mais elogiam?</label><textarea id="b_elogio" data-label="Elogios" style="min-height:80px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="pill">03</span>Mercado e referências</legend>
+          <div class="fgrid">
+            <div class="full"><label for="b_conc">Quem são seus principais concorrentes?<span class="hint">Nomes ou @. O que eles fazem bem e o que fazem mal?</span></label><textarea id="b_conc" data-label="Concorrentes"></textarea></div>
+            <div class="full"><label for="b_ref">Marcas que você admira, de qualquer área<span class="hint">E por quê.</span></label><textarea id="b_ref" data-label="Referências"></textarea></div>
+            <div class="full"><label for="b_nao">O que você não quer de jeito nenhum na sua marca?</label><textarea id="b_nao" data-label="O que evitar" style="min-height:80px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="pill">04</span>A marca</legend>
+          <div class="fgrid">
+            <div class="full"><label for="b_3p">Três palavras que descrevem o negócio hoje</label><input type="text" id="b_3p" data-label="3 palavras (hoje)"></div>
+            <div class="full"><label for="b_perc">Como você quer que as pessoas percebam a marca?</label><textarea id="b_perc" data-label="Percepção desejada" style="min-height:80px"></textarea></div>
+            <div class="full" role="group" aria-labelledby="l-pers"><span class="lbl" id="l-pers">A personalidade da marca está mais para...</span>
+              <div class="opts" data-label="Personalidade" data-multi>
+                <label><input type="checkbox" id="pe1" value="Clássica"><span>Clássica</span></label>
+                <label><input type="checkbox" id="pe2" value="Moderna"><span>Moderna</span></label>
+                <label><input type="checkbox" id="pe3" value="Sofisticada"><span>Sofisticada</span></label>
+                <label><input type="checkbox" id="pe4" value="Descontraída"><span>Descontraída</span></label>
+                <label><input type="checkbox" id="pe5" value="Ousada"><span>Ousada</span></label>
+                <label><input type="checkbox" id="pe6" value="Acolhedora"><span>Acolhedora</span></label>
+                <label><input type="checkbox" id="pe7" value="Minimalista"><span>Minimalista</span></label>
+                <label><input type="checkbox" id="pe8" value="Rústica"><span>Rústica</span></label>
+              </div></div>
+            <div class="full"><label for="b_manter">Existe algo da marca atual que precisa ficar?<span class="hint">Nome, cor, símbolo, um elemento que os clientes reconhecem.</span></label><textarea id="b_manter" data-label="O que manter" style="min-height:80px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="pill">05</span>Onde a marca vai viver</legend>
+          <div class="fgrid">
+            <div class="full" role="group" aria-labelledby="l-apl"><span class="lbl" id="l-apl">Onde a marca vai aparecer?</span>
+              <div class="opts" data-label="Aplicações" data-multi>
+                <label><input type="checkbox" id="a1" value="Instagram"><span>Instagram</span></label>
+                <label><input type="checkbox" id="a2" value="Site"><span>Site</span></label>
+                <label><input type="checkbox" id="a3" value="Fachada e letreiro"><span>Fachada e letreiro</span></label>
+                <label><input type="checkbox" id="a4" value="Uniformes"><span>Uniformes</span></label>
+                <label><input type="checkbox" id="a5" value="Embalagens"><span>Embalagens</span></label>
+                <label><input type="checkbox" id="a6" value="Papelaria"><span>Papelaria</span></label>
+                <label><input type="checkbox" id="a7" value="Ambiente interno"><span>Ambiente interno</span></label>
+                <label><input type="checkbox" id="a8" value="Veículos"><span>Veículos</span></label>
+              </div></div>
+            <div class="full"><label for="b_outros">Outros pontos de contato importantes</label><input type="text" id="b_outros" data-label="Outros pontos de contato"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="pill">06</span>Combinados</legend>
+          <div class="fgrid">
+            <div><label for="b_decide">Quem aprova as decisões do projeto?</label><input type="text" id="b_decide" data-label="Quem aprova"></div>
+            <div><label for="b_data">Alguma data importante?<span class="hint">Inauguração, lançamento, evento.</span></label><input type="text" id="b_data" data-label="Data importante"></div>
+            <div class="full"><label for="b_mais">Algo mais que eu deveria saber?</label><textarea id="b_mais" data-label="Observações" style="min-height:80px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true"><label for="site_empresa">Não preencha</label><input type="text" id="site_empresa" tabindex="-1" autocomplete="off"></div>
+        <div class="send">
+          <button class="btn orange" type="submit">Enviar briefing</button>
+          <small>As respostas chegam direto para mim. Depois de ler, marco a nossa conversa de imersão.</small>
+        </div>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="l"><img src="/assets/simbolo-claro.svg" alt=""><span class="info">enne © 2026</span></div>
+    <span class="info">Brand &amp; Web Design</span>
+  </div>
+</footer>
+<script src="/assets/form.js" defer></script>
+</body>
+</html>
