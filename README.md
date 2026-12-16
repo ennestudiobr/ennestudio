@@ -32,6 +32,10 @@ Tudo gratuito e sem cadastro. A configuração fica em `assets/config.js`.
 - **Textos**: direto no `index.html`.
 - **Preços**: lista `layers` em `assets/site.js`.
 
+## Atualizar sem cache
+
+Ao mudar `style.css` ou algum `.js`, troque o `?v=` desses arquivos no `index.html` e no `briefing.html` (por exemplo `?v=4`), para os navegadores baixarem a versão nova.
+
 ## Testar localmente
 
 Abra o projeto com qualquer servidor estático, por exemplo:
