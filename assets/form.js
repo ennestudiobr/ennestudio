@@ -4,7 +4,7 @@
     const started = Date.now();
     const msg = form.querySelector('.msg');
     const btn = form.querySelector('button[type=submit]');
-    const btnText = btn.textContent;
+    const btnHTML = btn.innerHTML;
     const DRAFT = 'enne-draft-' + (form.dataset.tipo || 'form');
 
     // Guarda um rascunho no navegador da pessoa, para não perder o que digitou.
@@ -66,7 +66,7 @@
         }
         form.innerHTML = `<div class="done"><h3>Recebido${nome ? ', ' + nome : ''}<span class="dot">.</span></h3><p>Já está comigo. Vou ler com calma e volto a falar com você em breve.</p>${zap}</div>`;
       } catch (e) {
-        btn.disabled = false; btn.textContent = btnText;
+        btn.disabled = false; btn.innerHTML = btnHTML;
         msg.className = 'msg err';
         msg.textContent = /activat/i.test(e.message)
           ? 'Formulário aguardando ativação: confira o e-mail do FormSubmit na caixa de entrada do estúdio.'

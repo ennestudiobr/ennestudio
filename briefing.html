@@ -13,29 +13,30 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top solid">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="ennestudio, início"><img src="/assets/logo-claro.svg" alt="ennestudio Creative Lab" width="160" height="38"></a>
-    <span class="info" style="margin-left:auto">Método enne · Entender</span>
+    <a class="brand" href="/" aria-label="ennestudio, ir para o site"><img src="/assets/simbolo-claro.svg" alt="" width="40" height="22"></a>
+    <span class="label" style="margin-left:auto">Método enne · Entender</span>
   </div>
 </header>
 
-<main>
-  <section class="contato" style="padding-top:150px">
-    <div class="wrap" style="max-width:920px">
-      <div class="reveal in" style="margin-bottom:48px">
-        <span class="pill" style="color:var(--orange)">Entender</span>
-        <h1 style="font-size:clamp(42px,6vw,80px);margin:24px 0 20px">Briefing<span class="dot">.</span></h1>
-        <p style="color:#cfcfcf;max-width:36em">Este é o começo do projeto. Responda com calma e do seu jeito: não existe resposta certa, e frases soltas também servem. O que você escrever aqui orienta todas as decisões da marca. Leva cerca de 20 minutos, e o que você digita fica salvo neste navegador até enviar.</p>
+<main id="conteudo">
+  <section style="padding-top:var(--s9);border:0">
+    <div class="wrap">
+      <div style="margin-bottom:var(--s7);max-width:880px">
+        <p class="label">Etapa 1 · Entender</p>
+        <h1 style="font-size:var(--t-h2);margin:var(--s3) 0 var(--s4)">Briefing</h1>
+        <p style="color:var(--ink-2);font-size:var(--t-lead);line-height:1.5;max-width:32em">Este é o começo do projeto. Responda com calma e do seu jeito: não existe resposta certa, e frases soltas também servem. O que você escrever aqui orienta todas as decisões da marca. Leva cerca de 20 minutos, e o que você digita fica salvo neste navegador até enviar. Só nome, negócio e e-mail são obrigatórios.</p>
       </div>
 
       <form class="form" id="form" data-tipo="Briefing completo" novalidate>
-        <fieldset class="block"><legend><span class="pill">01</span>Você e o negócio</legend>
+        <fieldset class="block"><legend><span class="label">Parte 1 de 6</span>Você e o negócio</legend>
           <div class="fgrid">
             <div><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name" required data-label="Nome"></div>
             <div><label for="negocio">Nome do negócio</label><input type="text" id="negocio" autocomplete="organization" required data-label="Negócio"></div>
             <div><label for="email">E-mail</label><input type="email" id="email" autocomplete="email" required data-label="E-mail"></div>
-            <div><label for="whats">WhatsApp</label><input type="tel" id="whats" autocomplete="tel" inputmode="tel" data-label="WhatsApp"></div>
+            <div><label for="whats">WhatsApp <span class="opt">(opcional)</span></label><input type="tel" id="whats" autocomplete="tel" inputmode="tel" data-label="WhatsApp"></div>
             <div class="full"><label for="b_historia">Como o negócio começou?<span class="hint">Quem fundou, quando, por quê. Os detalhes contam.</span></label><textarea id="b_historia" data-label="História"></textarea></div>
             <div class="full"><label for="b_oque">O que vocês vendem ou oferecem?<span class="hint">Serviços, produtos e o carro-chefe.</span></label><textarea id="b_oque" data-label="O que oferece"></textarea></div>
             <div class="full"><label for="b_dif">Por que um cliente escolhe vocês e não o concorrente?</label><textarea id="b_dif" data-label="Diferencial"></textarea></div>
@@ -43,7 +44,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="block"><legend><span class="pill">02</span>Quem é o cliente</legend>
+        <fieldset class="block"><legend><span class="label">Parte 2 de 6</span>Quem é o cliente</legend>
           <div class="fgrid">
             <div class="full"><label for="b_cliente">Descreva o seu cliente ideal<span class="hint">Idade, rotina, o que valoriza, quanto costuma gastar.</span></label><textarea id="b_cliente" data-label="Cliente ideal"></textarea></div>
             <div class="full"><label for="b_chega">Como os clientes chegam até vocês hoje?<span class="hint">Indicação, Instagram, Google, passando na frente...</span></label><textarea id="b_chega" data-label="Como chegam" style="min-height:80px"></textarea></div>
@@ -51,7 +52,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="block"><legend><span class="pill">03</span>Mercado e referências</legend>
+        <fieldset class="block"><legend><span class="label">Parte 3 de 6</span>Mercado e referências</legend>
           <div class="fgrid">
             <div class="full"><label for="b_conc">Quem são seus principais concorrentes?<span class="hint">Nomes ou @. O que eles fazem bem e o que fazem mal?</span></label><textarea id="b_conc" data-label="Concorrentes"></textarea></div>
             <div class="full"><label for="b_ref">Marcas que você admira, de qualquer área<span class="hint">E por quê.</span></label><textarea id="b_ref" data-label="Referências"></textarea></div>
@@ -59,7 +60,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="block"><legend><span class="pill">04</span>A marca</legend>
+        <fieldset class="block"><legend><span class="label">Parte 4 de 6</span>A marca</legend>
           <div class="fgrid">
             <div class="full"><label for="b_3p">Três palavras que descrevem o negócio hoje</label><input type="text" id="b_3p" data-label="3 palavras (hoje)"></div>
             <div class="full"><label for="b_perc">Como você quer que as pessoas percebam a marca?</label><textarea id="b_perc" data-label="Percepção desejada" style="min-height:80px"></textarea></div>
@@ -78,7 +79,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="block"><legend><span class="pill">05</span>Onde a marca vai viver</legend>
+        <fieldset class="block"><legend><span class="label">Parte 5 de 6</span>Onde a marca vai viver</legend>
           <div class="fgrid">
             <div class="full" role="group" aria-labelledby="l-apl"><span class="lbl" id="l-apl">Onde a marca vai aparecer?</span>
               <div class="opts" data-label="Aplicações" data-multi>
@@ -95,7 +96,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="block"><legend><span class="pill">06</span>Combinados</legend>
+        <fieldset class="block"><legend><span class="label">Parte 6 de 6</span>Combinados</legend>
           <div class="fgrid">
             <div><label for="b_decide">Quem aprova as decisões do projeto?</label><input type="text" id="b_decide" data-label="Quem aprova"></div>
             <div><label for="b_data">Alguma data importante?<span class="hint">Inauguração, lançamento, evento.</span></label><input type="text" id="b_data" data-label="Data importante"></div>
@@ -105,7 +106,7 @@
 
         <div class="hp" aria-hidden="true"><label for="site_empresa">Não preencha</label><input type="text" id="site_empresa" tabindex="-1" autocomplete="off"></div>
         <div class="send">
-          <button class="btn orange" type="submit">Enviar briefing</button>
+          <button class="btn accent" type="submit">Enviar briefing<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <small>As respostas chegam direto para mim. Depois de ler, marco a nossa conversa de imersão.</small>
         </div>
         <p class="msg" role="status" aria-live="polite"></p>
@@ -116,8 +117,8 @@
 
 <footer>
   <div class="wrap">
-    <div class="l"><img src="/assets/simbolo-claro.svg" alt=""><span class="info">enne © 2026</span></div>
-    <span class="info">Brand &amp; Web Design</span>
+    <a class="brand" href="/" aria-label="ennestudio, ir para o site"><img src="/assets/logo-claro.svg" alt="ennestudio Creative Lab" width="120" height="29"></a>
+    <div class="legal"><span class="label">enne © 2026</span><span class="label">Brand &amp; Web Design</span></div>
   </div>
 </footer>
 <script src="/assets/config.js" defer></script>
