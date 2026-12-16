@@ -1,7 +1,7 @@
 # ennestudio — site
 
 Site portfólio da ennestudio (Brand & Web Design), com formulário de contato e briefing completo.
-É um site estático com uma função serverless, feito para a Vercel e sem nenhuma dependência para instalar.
+É um site estático, sem dependências e sem custo: hospedagem na Vercel e envio de formulários pelo FormSubmit.
 
 ## Estrutura
 
@@ -12,38 +12,19 @@ Site portfólio da ennestudio (Brand & Web Design), com formulário de contato e
 | `assets/style.css` | Estilo do site (cores, fontes, layout) |
 | `assets/site.js` | Conteúdo dos cases, das etapas do método e dos serviços |
 | `assets/form.js` | Envio dos formulários (com rascunho salvo no navegador do cliente) |
-| `api/briefing.js` | Função que recebe as respostas e manda por e-mail e WhatsApp |
+| `assets/config.js` | E-mail e WhatsApp que recebem os formulários |
 | `assets/*.svg` | Logo, símbolo e favicon extraídos do arquivo de identidade |
 
 ## Publicar na Vercel
 
-1. Em [vercel.com/new](https://vercel.com/new), importe este repositório. Não precisa mudar nenhuma configuração de build.
-2. Em **Settings > Environment Variables**, adicione as variáveis abaixo e faça um novo deploy.
+Em [vercel.com/new](https://vercel.com/new), importe este repositório e clique em Deploy. Não há build nem variáveis de ambiente. Cada push na branch `main` publica o site sozinho.
 
-### E-mail (Resend)
+## Como os formulários chegam
 
-1. Crie uma conta gratuita em [resend.com](https://resend.com) com o e-mail que vai receber os briefings.
-2. Em **API Keys**, crie uma chave.
-3. Na Vercel, adicione:
-   - `RESEND_API_KEY`: a chave criada
-   - `EMAIL_TO`: o e-mail que recebe os briefings
-4. Opcional: quando tiver um domínio próprio, verifique-o na Resend e adicione `EMAIL_FROM` (ex.: `ennestudio <contato@seudominio.com.br>`). Sem isso, o remetente é `onboarding@resend.dev`, que só entrega para o e-mail da própria conta Resend.
+Tudo gratuito e sem cadastro. A configuração fica em `assets/config.js`.
 
-O botão "Responder" do e-mail já responde direto para o cliente.
-
-### WhatsApp (CallMeBot)
-
-Aviso automático no seu WhatsApp a cada formulário enviado.
-
-1. Salve o número do CallMeBot nos seus contatos e mande a mensagem de ativação indicada em [callmebot.com/blog/free-api-whatsapp-messages](https://www.callmebot.com/blog/free-api-whatsapp-messages/).
-2. Você recebe uma `apikey` por WhatsApp.
-3. Na Vercel, adicione:
-   - `CALLMEBOT_PHONE`: seu número com DDI e DDD, só números (ex.: `5511999999999`)
-   - `CALLMEBOT_APIKEY`: a chave recebida
-
-Respostas longas chegam resumidas no WhatsApp e completas no e-mail.
-
-O envio funciona com qualquer um dos dois canais configurado. Sem nenhum, o formulário mostra uma mensagem de erro ao cliente.
+- **E-mail:** pelo [FormSubmit](https://formsubmit.co). No primeiro envio chega ao e-mail configurado uma mensagem de ativação: clique em **Activate Form**. Depois disso cada formulário chega como e-mail, e o botão Responder vai direto para o cliente. Após ativar, o FormSubmit mostra um código aleatório que pode substituir o e-mail em `config.js`, para o endereço não ficar visível no código.
+- **WhatsApp:** preencha `whatsapp` em `config.js` (DDI + DDD, só números). Depois de enviar, o cliente vê um botão que abre o WhatsApp com as respostas prontas para o seu número.
 
 ## Editar conteúdo
 
@@ -53,6 +34,8 @@ O envio funciona com qualquer um dos dois canais configurado. Sem nenhum, o form
 
 ## Testar localmente
 
+Abra o projeto com qualquer servidor estático, por exemplo:
+
 ```bash
-npx vercel dev
+npx serve .
 ```

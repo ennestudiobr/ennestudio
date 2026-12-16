@@ -4,6 +4,7 @@
     const started = Date.now();
     const msg = form.querySelector('.msg');
     const btn = form.querySelector('button[type=submit]');
+    const btnText = btn.textContent;
     const DRAFT = 'enne-draft-' + (form.dataset.tipo || 'form');
 
     // Guarda um rascunho no navegador da pessoa, para não perder o que digitou.
@@ -40,19 +41,36 @@
 
       btn.disabled = true; btn.textContent = 'Enviando...';
       try {
-        const r = await fetch('/api/briefing', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ tipo: form.dataset.tipo, respostas: collect(), hp: form.querySelector('#site_empresa')?.value || '', t: Date.now() - started })
+        if (Date.now() - started < 3000 || form.querySelector('#site_empresa')?.value) throw new Error('spam');
+        const cfg = window.ENNE || {};
+        const respostas = collect();
+        const get = k => (respostas.find(([a]) => a === k) || [])[1] || '';
+        const tipo = form.dataset.tipo || 'Contato';
+        const payload = Object.fromEntries(respostas.filter(([, v]) => v));
+        payload._subject = `${tipo}: ${get('Negócio') || get('Nome')}`;
+        payload._replyto = get('E-mail');
+        payload._template = 'table';
+        payload._captcha = 'false';
+        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(cfg.email), {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
         });
         const j = await r.json().catch(() => ({}));
-        if (!r.ok || !j.ok) throw new Error(j.erro || 'Falha no envio');
+        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Falha no envio');
         try { localStorage.removeItem(DRAFT); } catch (_) {}
-        const nome = (form.querySelector('#nome')?.value || '').trim().split(' ')[0];
-        form.innerHTML = `<div class="done"><h3>Recebido${nome ? ', ' + nome.replace(/[<>&"']/g, '') : ''}<span class="dot">.</span></h3><p>Já está comigo. Vou ler com calma e volto a falar com você em breve.</p></div>`;
+        const nome = get('Nome').split(' ')[0].replace(/[<>&"']/g, '');
+        let zap = '';
+        if (cfg.whatsapp) {
+          const texto = [`*${payload._subject}*`, ...respostas.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join('\n').slice(0, 1800);
+          zap = `<p style="margin-top:20px"><a class="btn orange" href="https://wa.me/${encodeURIComponent(cfg.whatsapp)}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Enviar também pelo WhatsApp</a></p>`;
+        }
+        form.innerHTML = `<div class="done"><h3>Recebido${nome ? ', ' + nome : ''}<span class="dot">.</span></h3><p>Já está comigo. Vou ler com calma e volto a falar com você em breve.</p>${zap}</div>`;
       } catch (e) {
-        btn.disabled = false; btn.textContent = 'Enviar';
+        btn.disabled = false; btn.textContent = btnText;
         msg.className = 'msg err';
-        msg.textContent = 'Não consegui enviar agora. Tente de novo em instantes; suas respostas continuam aqui.';
+        msg.textContent = /activat/i.test(e.message)
+          ? 'Formulário aguardando ativação: confira o e-mail do FormSubmit na caixa de entrada do estúdio.'
+          : 'Não consegui enviar agora. Tente de novo em instantes; suas respostas continuam aqui.';
       }
     });
   }
