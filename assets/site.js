@@ -119,6 +119,15 @@
   });
 
   // Entrada gradual dos elementos ao rolar, em cascata dentro de cada grupo.
+  // Ano e horário de Brasília no rodapé.
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+  const clock = document.querySelector('[data-clock]');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 15000);
+  }
+
   const groups = ['.hero .wrap > *', '.proof .wrap > *', '.head > *', '.index > .case', '.steps > .step', '.layers > .layer', '.sobre .txt > *', '.form', '.block', 'footer .wrap > *'];
   const items = [];
   groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms'); items.push(el); }));
