@@ -22,12 +22,12 @@
 </header>
 
 <main id="conteudo">
-  <section style="padding-top:var(--s9);border:0">
+  <section class="contato" style="padding-top:calc(var(--nav) + var(--s7))">
     <div class="wrap">
       <div style="margin-bottom:var(--s7);max-width:880px">
-        <p class="label">Etapa 1 · Entender</p>
+        <span class="capsule">Entender</span>
         <h1 style="font-size:var(--t-h2);margin:var(--s3) 0 var(--s4)">Briefing</h1>
-        <p style="color:var(--ink-2);font-size:var(--t-lead);line-height:1.5;max-width:32em">Este é o começo do projeto. Responda com calma e do seu jeito: não existe resposta certa, e frases soltas também servem. O que você escrever aqui orienta todas as decisões da marca. Leva cerca de 20 minutos, e o que você digita fica salvo neste navegador até enviar. Só nome, negócio e e-mail são obrigatórios.</p>
+        <p style="color:var(--paper-mute);font-size:var(--t-lead);line-height:1.5;max-width:32em">Este é o começo do projeto. Responda com calma e do seu jeito: não existe resposta certa, e frases soltas também servem. O que você escrever aqui orienta todas as decisões da marca. Leva cerca de 20 minutos, e o que você digita fica salvo neste navegador até enviar. Só nome, negócio e e-mail são obrigatórios.</p>
       </div>
 
       <form class="form" id="form" data-tipo="Briefing completo" novalidate>
@@ -106,7 +106,7 @@
 
         <div class="hp" aria-hidden="true"><label for="site_empresa">Não preencha</label><input type="text" id="site_empresa" tabindex="-1" autocomplete="off"></div>
         <div class="send">
-          <button class="btn accent" type="submit">Enviar briefing<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button class="btn dark" type="submit">Enviar briefing<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <small>As respostas chegam direto para mim. Depois de ler, marco a nossa conversa de imersão.</small>
         </div>
         <p class="msg" role="status" aria-live="polite"></p>
@@ -121,6 +121,7 @@
     <div class="legal"><span class="label">enne © 2026</span><span class="label">Brand &amp; Web Design</span></div>
   </div>
 </footer>
+<script src="/assets/site.js" defer></script>
 <script src="/assets/config.js" defer></script>
 <script src="/assets/form.js" defer></script>
 </body>

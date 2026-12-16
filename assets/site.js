@@ -1,17 +1,52 @@
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // Cases: edite aqui. Quando houver estudo de caso publicado, adicione `link: '/cases/nome'`.
+  // Cases: edite aqui. Para mostrar imagens, coloque os arquivos em /assets/cases/
+  // e liste em `imgs` (até 3, a primeira é a maior).
   const cases = [
-    { nome: 'ELEWAR', seg: 'Educação para barbeiros', job: 'Identidade' },
-    { nome: "Araujo's Studio", seg: 'Barbearia', job: 'Identidade visual' },
-    { nome: 'JDF Estética Automotiva', seg: 'Estética automotiva', job: 'Reposicionamento' },
-    { nome: 'SAMÉ', seg: 'Moda feminina', job: 'Direção visual' },
-    { nome: 'Flector Engenharia', seg: 'Engenharia e reformas', job: 'Identidade e comunicação' }
+    { nome: 'ELEWAR', seg: 'Educação para barbeiros', job: 'Identidade',
+      ctx: 'Marca de educação voltada ao desenvolvimento de barbeiros e à gestão de barbearias.',
+      feito: 'Construção da identidade', imgs: [] },
+    { nome: "Araujo's Studio", seg: 'Barbearia', job: 'Identidade visual',
+      ctx: 'Estúdio e barbearia. O conceito parte de três ideias que o cliente sente na cadeira: tempo, experiência e confiança.',
+      feito: 'Desenvolvimento visual', imgs: [] },
+    { nome: 'JDF Estética Automotiva', seg: 'Estética automotiva', job: 'Reposicionamento',
+      ctx: 'Um lava-jato que já entregava trabalho de estética automotiva e precisava ser reconhecido assim.',
+      feito: 'Reposicionamento visual', imgs: [] },
+    { nome: 'SAMÉ', seg: 'Moda feminina', job: 'Direção visual',
+      ctx: 'Marca de moda feminina em busca de uma linguagem visual própria.',
+      feito: 'Direção visual e exploração de linguagem', imgs: [] },
+    { nome: 'Flector Engenharia', seg: 'Engenharia e reformas', job: 'Identidade e comunicação',
+      ctx: 'Empresa de engenharia, construção, reformas e consultoria técnica.',
+      feito: 'Identidade e comunicação', imgs: [] }
   ];
+  const shot = (c, i) => `<div class="shot">${c.imgs[i] ? `<img src="${esc(c.imgs[i])}" alt="${esc(c.nome)}, imagem ${i + 1}" loading="lazy">` : 'Imagem em breve'}</div>`;
   const list = document.getElementById('caseList');
-  if (list) list.innerHTML = cases.map(c => `
-    <li><h3>${c.link ? `<a href="${esc(c.link)}">${esc(c.nome)}</a>` : esc(c.nome)}</h3><span>${esc(c.seg)}</span><span>${esc(c.job)}</span></li>`).join('');
+  if (list) {
+    list.innerHTML = cases.map((c, i) => `
+    <li class="case">
+      <button class="row" type="button" aria-expanded="false" aria-controls="case-${i}">
+        <h3>${esc(c.nome)}</h3><span>${esc(c.seg)}</span><span class="job">${esc(c.job)}</span><i class="plus" aria-hidden="true"></i>
+      </button>
+      <div class="more" id="case-${i}"><div><div class="inner">
+        <div class="media">${shot(c, 0)}${shot(c, 1)}${shot(c, 2)}</div>
+        <div class="txt">
+          <span class="label">Contexto</span>
+          <p>${esc(c.ctx)}</p>
+          <dl><dt>Segmento</dt><dd>${esc(c.seg)}</dd><dt>Entrega</dt><dd>${esc(c.feito)}</dd></dl>
+        </div>
+      </div></div></div>
+    </li>`).join('');
+    // No toque não existe hover: o clique abre e fecha.
+    const touch = matchMedia('(hover: none)').matches;
+    if (touch) list.classList.add('touch');
+    list.addEventListener('click', e => {
+      const btn = e.target.closest('.row'); if (!btn) return;
+      const li = btn.parentElement, open = !li.classList.contains('open');
+      list.querySelectorAll('.case.open').forEach(x => { x.classList.remove('open'); x.querySelector('.row').setAttribute('aria-expanded', 'false'); });
+      li.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    });
+  }
 
   const steps = [
     ['E', 'Entender', 'Uma conversa longa sobre o negócio, a história, o público e o mercado. É aqui que começa o briefing.', 'Diagnóstico'],
@@ -21,10 +56,10 @@
   ];
   const st = document.getElementById('steps');
   if (st) st.innerHTML = steps.map(([l, n, t, d]) => `
-    <div class="step"><div class="L" aria-hidden="true">${l}</div><h3>${n}</h3><p>${t}</p><span class="label">${d}</span></div>`).join('');
+    <div class="step"><div class="L" aria-hidden="true">${l}</div><span class="capsule">${n}</span><p>${t}</p><span class="label">${d}</span></div>`).join('');
 
   const layers = [
-    { k: 'Identidade', h: 'O ponto de partida', items: [
+    { k: 'Identidade', h: 'O ponto de partida', main: true, items: [
       ['Identidade essencial', 'Logotipo, paleta, tipografia e aplicações essenciais.', 'A partir de R$ 1.800'],
       ['Branding completo', 'O Método enne completo: estratégia, identidade, manual de marca e aplicações.', '']] },
     { k: 'Digital', h: 'Site', items: [
@@ -37,7 +72,7 @@
   ];
   const ly = document.getElementById('layers');
   if (ly) ly.innerHTML = layers.map(x => `
-    <div class="layer">
+    <div class="layer${x.main ? ' main' : ''}">
       <span class="label">${x.k}</span>
       <h3>${x.h}</h3>
       <ul>${x.items.map(([a, b, c]) => `<li><strong>${a}</strong><span>${b}</span>${c ? `<em>${c}</em>` : ''}</li>`).join('')}</ul>
@@ -49,9 +84,16 @@
 
   const mb = document.querySelector('.menu-btn'), mn = document.getElementById('mnav');
   if (mb && mn) {
-    const set = open => { mn.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Fechar' : 'Menu'; };
+    const set = open => { mn.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); mb.firstChild.textContent = open ? 'Fechar' : 'Menu'; };
     mb.addEventListener('click', () => set(!mn.classList.contains('open')));
     mn.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('open')) { set(false); mb.focus(); } });
   }
+
+  // Luz do botão de vidro acompanha o cursor.
+  document.addEventListener('pointermove', e => {
+    const b = e.target.closest && e.target.closest('.btn'); if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
 }
