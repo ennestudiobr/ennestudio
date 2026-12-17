@@ -339,3 +339,24 @@ footer .giant{font-family:Manrope,sans-serif;font-weight:200;font-size:clamp(64p
   footer .legal{flex-direction:column;align-items:flex-start;gap:var(--s2)}
   footer .top-link{min-height:44px}
 }
+
+
+/* ---------- tipografia: sem viúvas nem linhas órfãs ---------- */
+h1,h2,h3,legend{text-wrap:balance}
+p,li,dd,small,.txt{text-wrap:pretty}
+
+/* ---------- topo: rótulo discreto ---------- */
+.hero .kicker{color:#7a7a7a}
+@media (max-width:600px){
+  .hero .kicker{font-size:10px;letter-spacing:.22em;color:#6a6a6a}
+  .hero .kicker .extra{display:none}
+}
+
+/* ---------- Método: faixa infinita ---------- */
+.metodo{overflow:hidden}
+.marquee{margin-top:var(--s8);border-block:1px solid var(--paper-line);padding:var(--s3) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;width:max-content;will-change:transform}
+.marquee .grp{display:flex;align-items:center;flex:none}
+.marquee span{font-size:clamp(48px,8vw,128px);font-weight:200;letter-spacing:-.06em;line-height:1;color:var(--paper-ink);padding:0 .35em}
+.marquee img{width:clamp(28px,3.4vw,52px);height:auto;opacity:.9}
+@media (max-width:600px){.marquee{margin-top:var(--s6)}}

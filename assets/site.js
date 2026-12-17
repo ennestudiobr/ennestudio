@@ -130,6 +130,35 @@
     if (id !== '#') history.replaceState(null, '', id);
   });
 
+  // Tipografia: palavras curtas não ficam soltas no fim da linha e o último par de palavras anda junto.
+  const NB = '\u00a0';
+  document.querySelectorAll('main p, main h1, main h2, main h3, main li, main dd, main small, main legend, .txt').forEach(el => {
+    if (el.closest('.marquee, .opts, .sig')) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => { n.nodeValue = n.nodeValue.replace(/(?<=^|[\s(\u00a0])([A-Za-zÀ-ÿ]{1,2}|R\$)\s+/g, '$1' + NB); });
+    const lastNode = nodes.reverse().find(n => /\S\s+\S+\s*$/.test(n.nodeValue));
+    if (lastNode && !CSS.supports('text-wrap', 'pretty')) lastNode.nodeValue = lastNode.nodeValue.replace(/\s+(\S+\s*)$/, NB + '$1');
+  });
+
+  // Faixa infinita do Método: anda sozinha e acelera com a rolagem.
+  const mq = document.querySelector('.marquee .track');
+  if (mq && !calm) {
+    let x = 0, last = performance.now(), lastY = scrollY, boost = 0;
+    const loop = now => {
+      const dt = Math.min(64, now - last); last = now;
+      const dy = scrollY - lastY; lastY = scrollY;
+      boost += (Math.min(40, Math.abs(dy)) * 0.6 - boost) * 0.08;
+      const dir = dy < -1 ? -1 : 1;
+      x -= (0.045 + boost * 0.03) * dt * (dy < -1 ? dir : 1);
+      const w = mq.firstElementChild.offsetWidth;
+      if (w) { if (x <= -w) x += w; if (x > 0) x -= w; }
+      mq.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
   // Entrada gradual dos elementos ao rolar, em cascata dentro de cada grupo.
   // Ano e horário de Brasília no rodapé.
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
