@@ -145,7 +145,8 @@ function layout(lang, { title, desc, image, path: pg, body, home = false, noinde
 <html lang="${t.html}">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('enne-pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('pl');sessionStorage.setItem('enne-pl','1');setTimeout(function(){d.classList.remove('pl','pl-out')},7000)}}catch(e){}})(document.documentElement)</script>
+<link rel="preload" href="/assets/logo-claro.svg" as="image" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -168,6 +169,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${T[l].html}" href="${SITE_URL
 <link rel="stylesheet" href="/assets/style.css?v=${v}">
 </head>
 <body${home ? ' class="home"' : ''}>
+<div class="pl-screen" aria-hidden="true"><div class="pl-logo"><i></i></div></div>
 <a class="skip" href="#conteudo">${t.skip}</a>
 
 <header class="top${headerLabel ? ' dark' : ''}" id="top">

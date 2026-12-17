@@ -86,3 +86,7 @@ Os testes usam o Playwright instalado na máquina e simulam computador e iPhone 
 ## Formulários
 
 Os formulários enviam para o e-mail definido em **Textos do site → Contato**, via FormSubmit (gratuito). No primeiro envio chega um e-mail de ativação do FormSubmit: clique em **Activate Form**.
+
+## Pré-carregamento
+
+Na primeira página aberta em cada visita aparece o logo no centro: ele surge do desfoque, um brilho laranja atravessa as letras e a tela se abre para o topo do site, que entra aos poucos. Nas páginas seguintes da mesma visita (e para quem ativou "reduzir movimento") ele não aparece. Dura cerca de 2 segundos e nunca passa de 4,5 s, mesmo em conexão lenta. Código: `.pl-*` em `assets/style.css` e o bloco "pré-carregamento" em `assets/site.js`.

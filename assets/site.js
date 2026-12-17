@@ -96,11 +96,28 @@ var EN = document.documentElement.lang === 'en';
   groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', Math.min(i, 6) * 80 + 'ms'); items.push(el); }));
   document.querySelectorAll('.hero .rv').forEach((el, i) => el.style.setProperty('--d', 350 + i * 120 + 'ms'));
   const all = [...items, ...splits];
-  if (calm || !('IntersectionObserver' in window)) all.forEach(el => el.classList.add('in'));
-  else {
+  const reveal = () => {
+    if (calm || !('IntersectionObserver' in window)) return all.forEach(el => el.classList.add('in'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     all.forEach(el => io.observe(el));
-  }
+  };
+
+  // ---------- pré-carregamento: logo com brilho, uma vez por visita ----------
+  if (root.classList.contains('pl')) {
+    if (window.enneLenis) enneLenis.stop();
+    const t0 = performance.now();
+    const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }));
+    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+    const max = new Promise(r => setTimeout(r, 4500));
+    Promise.race([Promise.all([loaded, fonts]), max]).then(() => {
+      setTimeout(() => {
+        root.classList.add('pl-out');
+        if (window.enneLenis) enneLenis.start();
+        setTimeout(reveal, 220);
+        setTimeout(() => root.classList.remove('pl', 'pl-out'), 900);
+      }, Math.max(0, 2200 - (performance.now() - t0)));
+    });
+  } else reveal();
 
   // ---------- cases: imagem que acompanha o cursor (só com mouse e quando há capa) ----------
   const peek = document.querySelector('.peek'), list = document.getElementById('caseList');

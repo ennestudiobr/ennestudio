@@ -493,3 +493,15 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
   .sobre .dna{position:relative;height:46vh;height:46svh}
   .sobre .txt{padding-top:var(--s4)}
 }
+
+/* ---------- pré-carregamento: logo aparece do desfoque e um brilho atravessa ---------- */
+.pl-screen{display:none}
+.pl .pl-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:opacity 800ms var(--ease),visibility 0s linear 800ms}
+.pl:not(.pl-out){overflow:hidden}
+.pl:not(.pl-out) .top .brand{animation:none;opacity:0}
+.pl-logo{position:relative;width:min(240px,56vw);aspect-ratio:564.85/135.58;background:#fafafa;-webkit-mask:url(/assets/logo-claro.svg) center/contain no-repeat;mask:url(/assets/logo-claro.svg) center/contain no-repeat;opacity:0;filter:blur(12px);transform:scale(.96);animation:plIn 1100ms var(--ease) 150ms forwards}
+.pl-logo i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,138,0,.85) 46%,#ffe2c2 50%,rgba(255,90,31,.85) 54%,transparent 62%) 100% 0/260% 100% no-repeat;animation:plShine 1300ms cubic-bezier(.55,0,.3,1) 850ms forwards}
+.pl.pl-out .pl-screen{opacity:0;visibility:hidden}
+.pl.pl-out .pl-logo{transform:scale(1.04);filter:blur(6px);opacity:0;transition:transform 800ms var(--ease),filter 800ms var(--ease),opacity 600ms var(--ease)}
+@keyframes plIn{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes plShine{to{background-position:0 0}}

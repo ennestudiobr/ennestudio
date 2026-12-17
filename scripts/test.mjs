@@ -42,7 +42,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
 
 // ---------------- computador ----------------
 {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await ctx.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
   const page = await ctx.newPage(); const errs = watch(page);
   await page.route('https://formsubmit.co/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }));
   const res = await page.goto(BASE + '/');
@@ -123,7 +123,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
 
 // ---------------- celular (iPhone, com toque) ----------------
 {
-  const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ctx.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
   const page = await ctx.newPage(); const errs = watch(page);
   for (const u of ['/', '/briefing', '/404', ...cases.map(c => '/cases/' + c)]) {
     await page.goto(BASE + u); await page.waitForTimeout(300);
@@ -183,7 +183,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
 
 // ---------------- inglês e troca de idioma ----------------
 {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await ctx.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
   const page = await ctx.newPage(); const errs = watch(page);
   let sent = null;
   await page.route('https://formsubmit.co/**', r => { sent = JSON.parse(r.request().postData() || '{}'); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
@@ -236,7 +236,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   ok('sem erros de JavaScript nas páginas em inglês', errs.length === 0, errs.join(' | '));
   await ctx.close();
 
-  const m = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 });
+  const m = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 }); await m.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
   const mp = await m.newPage();
   await mp.goto(BASE + '/en/');
   const pos = await mp.evaluate(() => { const l = document.querySelector('.top .lang').getBoundingClientRect(), b = document.querySelector('.menu-btn').getBoundingClientRect(); return { lr: l.right, bl: b.left, h: Math.min(...[...document.querySelectorAll('.top .lang>*')].map(x => x.getBoundingClientRect().height)) }; });
@@ -254,13 +254,36 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
 {
   const no3d = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] });
   for (const [label, opt, img] of [['computador', { viewport: { width: 1440, height: 900 } }, 'dna-poster.webp'], ['celular', { ...devices['iPhone 13'], deviceScaleFactor: 1 }, 'dna-poster.webp']]) {
-    const p = await (await no3d.newContext(opt)).newPage();
+    const p = await (async () => { const c = await no3d.newContext(opt); await c.addInitScript(() => sessionStorage.setItem('enne-pl', '1')); return c.newPage(); })();
     await p.goto(BASE + '/'); await p.$eval('.dna', e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(1500);
     const st = await p.$eval('.dna', e => ({ bg: getComputedStyle(e).backgroundImage, canvas: !!e.querySelector('canvas') }));
     const loaded = await p.evaluate(src => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth > 0); i.onerror = () => res(false); i.src = src; }), '/assets/' + img);
     ok(`sem 3D (${label}): mostra a imagem estática do DNA`, !st.canvas && st.bg.includes(img) && loaded, st.bg);
   }
   await no3d.close();
+}
+
+// ---------------- pré-carregamento ----------------
+{
+  for (const [label, opt] of [['computador', { viewport: { width: 1440, height: 900 } }], ['celular', { ...devices['iPhone 13'], deviceScaleFactor: 1 }]]) {
+    const c = await browser.newContext(opt); const p = await c.newPage(); const errs = watch(p);
+    await p.goto(BASE + '/'); await p.waitForTimeout(400);
+    const during = await p.evaluate(() => ({ pl: document.documentElement.classList.contains('pl'), vis: getComputedStyle(document.querySelector('.pl-screen')).display !== 'none', heroIn: document.querySelector('.hero .split').classList.contains('in'), mask: getComputedStyle(document.querySelector('.pl-logo')).maskImage || getComputedStyle(document.querySelector('.pl-logo')).webkitMaskImage }));
+    ok(`pré-carregamento (${label}): logo na tela e conteúdo esperando`, during.pl && during.vis && !during.heroIn && /logo-claro\.svg/.test(during.mask), JSON.stringify(during));
+    if (label === 'computador' && SHOTS) { await p.waitForTimeout(1300); await shot(p, 'preload'); }
+    await p.waitForFunction(() => !document.documentElement.classList.contains('pl'), null, { timeout: 8000 }).catch(() => {});
+    await p.waitForTimeout(600);
+    const after = await p.evaluate(() => ({ pl: document.documentElement.classList.contains('pl'), heroIn: document.querySelector('.hero .split').classList.contains('in'), shown: getComputedStyle(document.querySelector('.pl-screen')).display }));
+    ok(`pré-carregamento (${label}): some e o topo aparece aos poucos`, !after.pl && after.heroIn && after.shown === 'none', JSON.stringify(after));
+    await p.reload(); await p.waitForTimeout(300);
+    ok(`pré-carregamento (${label}): só uma vez por visita`, !(await p.evaluate(() => document.documentElement.classList.contains('pl'))));
+    ok(`pré-carregamento (${label}): sem erros`, errs.length === 0, errs.join(' | '));
+    await c.close();
+  }
+  const r = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const rp = await r.newPage();
+  await rp.goto(BASE + '/');
+  ok('pré-carregamento desligado com "reduzir movimento"', !(await rp.evaluate(() => document.documentElement.classList.contains('pl'))));
+  await r.close();
 }
 
 await browser.close(); server.close();
