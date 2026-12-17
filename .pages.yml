@@ -33,6 +33,7 @@ content:
         fields:
           - { name: titulo, label: Título, type: string }
           - { name: texto, label: Texto, type: text }
+          - { name: behance, label: Link do perfil no Behance, type: string, description: "Ex.: https://www.behance.net/seuperfil. Com o link preenchido, aparece o botão **Ver todos os projetos**." }
       - name: metodo
         label: Método enne
         type: object
@@ -46,7 +47,6 @@ content:
               - { name: letra, label: Letra, type: string }
               - { name: nome, label: Nome, type: string }
               - { name: texto, label: Texto, type: text }
-              - { name: entregas, label: Entregas, type: string }
       - name: servicos
         label: Serviços
         type: object
@@ -114,6 +114,7 @@ content:
       - { name: publicado, label: Publicado, type: boolean, default: true }
       - { name: segmento, label: Segmento, type: string }
       - { name: entrega, label: Entrega, type: string }
+      - { name: behance, label: Link do projeto no Behance, type: string, description: "Preenchido: aparece **Ver projeto completo**. Vazio: aparece **Portfólio completo em preparação**." }
       - { name: ano, label: Ano, type: string }
       - { name: resumo, label: Resumo (aparece na lista e no topo do case), type: text }
       - { name: capa, label: Imagem de capa, type: image, description: "Horizontal, de preferência 2400×1500 px." }

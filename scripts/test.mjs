@@ -126,6 +126,37 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await page.evaluate(() => document.querySelector('#metodo').scrollIntoView()); await page.waitForTimeout(800); await shot(page, 'm-metodo');
   await settle(page); await noAnim(page); await shot(page, 'm-home-full', true);
   await page.goto(BASE + '/cases/' + cases[0]); await page.waitForTimeout(800); await settle(page); await noAnim(page); await shot(page, 'm-case-full', true);
+  // Títulos: nenhuma letra (descendentes como j/g, acentos) pode ser cortada pela máscara da animação.
+  for (const u of ['/', '/404', ...cases.map(c => '/cases/' + c)]) {
+    await page.goto(BASE + u); await page.waitForTimeout(1800); await settle(page); await noAnim(page); await page.waitForTimeout(100);
+    const hs = await page.$$('h1.split, h2.split');
+    let cut = [];
+    for (const h of hs) {
+      await h.scrollIntoViewIfNeeded();
+      const box = await h.boundingBox();
+      const clip = { x: 0, y: Math.max(0, box.y - 30), width: 390, height: box.height + 60 };
+      const a = await page.screenshot({ clip });
+      await page.addStyleTag({ content: '.split .w{overflow:visible!important}' });
+      const b = await page.screenshot({ clip });
+      await page.evaluate(() => document.querySelectorAll('style').forEach(s => { if (s.textContent.includes('overflow:visible!important')) s.remove(); }));
+      const [ia, ib] = await page.evaluate(async ([x, y]) => {
+        // Caixa da "tinta" das letras: pixels bem diferentes do fundo.
+        const ink = async src => { const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; const bg = [d[0], d[1], d[2]]; let t = 1e9, b = -1, l = 1e9, r = -1; for (let yy = 0; yy < c.height; yy++) for (let xx = 0; xx < c.width; xx++) { const i = (yy * c.width + xx) * 4; if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 150) { if (yy < t) t = yy; if (yy > b) b = yy; if (xx < l) l = xx; if (xx > r) r = xx; } } return [t, b, l, r]; };
+        return [await ink(x), await ink(y)];
+      }, ['data:image/png;base64,' + a.toString('base64'), 'data:image/png;base64,' + b.toString('base64')]);
+      if (ia.some((v, i) => Math.abs(v - ib[i]) > 2)) cut.push((await h.textContent()).trim().slice(0, 24) + ` ${ia}→${ib}`);
+    }
+    ok(`celular: títulos sem letras cortadas em ${u}`, cut.length === 0, cut.join(' | '));
+  }
+  // Laranja só no ponto final.
+  await page.goto(BASE + '/');
+  ok('laranja só no ponto final dos títulos', await page.$$eval('.split .dot', ds => ds.every(d => d.textContent === '.')) && !(await page.$eval('#contato h2', h => !!h.querySelector('.dot'))));
+  // Behance: cada case mostra o link do projeto ou "em preparação".
+  for (const c of cases) {
+    await page.goto(`${BASE}/cases/${c}`);
+    ok(`case ${c}: link do Behance ou aviso de preparação`, (await page.$('.cs-links a.btn[href*="behance"]')) || (await page.$('.cs-links .soon')));
+  }
+  ok('Método sem rótulos repetidos abaixo das etapas', (await page.goto(BASE + '/'), (await page.$$('.stack .card .label')).length === 0));
   ok('sem erros de JavaScript no celular', errs.length === 0, errs.join(' | '));
   await ctx.close();
 }

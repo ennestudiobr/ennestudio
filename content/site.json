@@ -19,7 +19,8 @@
   },
   "cases": {
     "titulo": "Cases",
-    "texto": "Negócios que já eram bons e precisavam que a imagem contasse isso."
+    "texto": "Negócios que já eram bons e precisavam que a imagem contasse isso.",
+    "behance": ""
   },
   "metodo": {
     "texto": "Quatro etapas entre entender um negócio e entregar uma marca pronta para ser usada. O logo é a última coisa a aparecer.",
@@ -27,26 +28,22 @@
       {
         "letra": "E",
         "nome": "Entender",
-        "texto": "Uma conversa longa sobre o negócio, a história, o público e o mercado. É aqui que começa o briefing.",
-        "entregas": "Briefing, imersão e diagnóstico"
+        "texto": "Uma conversa longa sobre o negócio, a história, o público e o mercado. É aqui que começa o briefing."
       },
       {
         "letra": "N",
         "nome": "Nortear",
-        "texto": "Com o que aprendi, defino o norte: posicionamento, conceito e o lugar da marca no mercado.",
-        "entregas": "Posicionamento e conceito"
+        "texto": "Com o que aprendi, defino o norte: posicionamento, conceito e o lugar da marca no mercado."
       },
       {
         "letra": "N",
         "nome": "Narrar",
-        "texto": "A marca ganha voz: linguagem verbal, tom e a narrativa que sustenta a comunicação.",
-        "entregas": "Tom de voz e narrativa"
+        "texto": "A marca ganha voz: linguagem verbal, tom e a narrativa que sustenta a comunicação."
       },
       {
         "letra": "E",
         "nome": "Expressar",
-        "texto": "Só então vem a forma: logotipo, sistema visual, aplicações e manual de uso.",
-        "entregas": "Identidade visual e manual"
+        "texto": "Só então vem a forma: logotipo, sistema visual, aplicações e manual de uso."
       }
     ]
   },

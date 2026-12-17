@@ -49,7 +49,7 @@ function md(src) {
 // Título com cada palavra numa máscara (revelação palavra por palavra) e ponto final em laranja.
 function split(text) {
   let t = String(text ?? '').trim(), dot = '';
-  if (/[.!?]$/.test(t)) { dot = t.slice(-1); t = t.slice(0, -1); }
+  if (/\.$/.test(t) && !/\.\.$/.test(t)) { dot = '.'; t = t.slice(0, -1); }
   const words = t.split(/\s+/).filter(Boolean);
   return words.map((w, i) => `<span class="w"><span style="--wi:${i}">${esc(w)}${i === words.length - 1 && dot ? `<span class="dot">${esc(dot)}</span>` : ''}</span></span>`).join(' ');
 }
@@ -150,7 +150,7 @@ function home() {
   const steps = (m.etapas || []).map((e, i) => `
         <li class="card" style="--i:${i}">
           <div class="card-top"><span class="L" aria-hidden="true">${esc(e.letra)}</span><span class="idx">0${i + 1} / 0${m.etapas.length}</span></div>
-          <div class="card-body"><span class="capsule">${esc(e.nome)}</span><p>${esc(e.texto)}</p>${has(e.entregas) ? `<span class="label">${esc(e.entregas)}</span>` : ''}</div>
+          <div class="card-body"><span class="capsule">${esc(e.nome)}</span><p>${esc(e.texto)}</p></div>
         </li>`).join('');
   const groups = (s.grupos || []).map(g => `
         <div class="layer${g.destaque ? ' main' : ''}">
@@ -187,6 +187,7 @@ function home() {
       </div>
       <ul class="index" id="caseList">${caseRows}
       </ul>
+      ${has(site.cases.behance) ? `<div class="all"><a class="btn" href="${esc(site.cases.behance)}" target="_blank" rel="noopener">Ver todos os projetos${ext}</a></div>` : ''}
     </div>
     <div class="peek" aria-hidden="true"><img alt=""></div>
   </section>
@@ -249,6 +250,12 @@ function firstPrice() {
 }
 
 // ---------- página de case ----------
+const ext = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5"/></svg>';
+function behanceBtn(k) {
+  return has(k.behance)
+    ? `<a class="btn solid" href="${esc(k.behance)}" target="_blank" rel="noopener">Ver projeto completo${ext}</a>`
+    : `<span class="soon"><i aria-hidden="true"></i>Portfólio completo em preparação</span>`;
+}
 function casePage(k, i) {
   const next = cases[(i + 1) % cases.length];
   const meta = [['Segmento', k.segmento], ['Entrega', k.entrega], ['Ano', k.ano]].filter(([, x]) => has(x));
@@ -278,7 +285,10 @@ function casePage(k, i) {
         <h1 class="split">${split(k.nome)}</h1>
         <div class="cs-intro">
           ${has(k.resumo) ? `<p class="lead">${esc(k.resumo)}</p>` : '<span></span>'}
-          ${meta.length ? `<dl>${meta.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
+          <div class="cs-side">
+            ${meta.length ? `<dl>${meta.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
+            <div class="cs-links">${behanceBtn(k)}${has(site.cases.behance) ? `<a class="more-link" href="${esc(site.cases.behance)}" target="_blank" rel="noopener">Ver todos os projetos</a>` : ''}</div>
+          </div>
         </div>
       </div>
       <div class="wrap">${cover}</div>
