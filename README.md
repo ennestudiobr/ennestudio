@@ -89,4 +89,7 @@ Os formulários enviam para o e-mail definido em **Textos do site → Contato**,
 
 ## Pré-carregamento
 
-Na primeira página aberta em cada visita aparece o logo no centro: ele surge do desfoque, um brilho laranja atravessa as letras e a tela se abre para o topo do site, que entra aos poucos. Nas páginas seguintes da mesma visita (e para quem ativou "reduzir movimento") ele não aparece. Dura cerca de 2 segundos e nunca passa de 4,5 s, mesmo em conexão lenta. Código: `.pl-*` em `assets/style.css` e o bloco "pré-carregamento" em `assets/site.js`.
+Na primeira página aberta em cada visita aparece o logo no centro: ele surge do desfoque, um brilho laranja atravessa as letras, o logo se recolhe e vira o símbolo "e" girando, e a tela se abre para o topo do site, que entra aos poucos. Nas páginas seguintes da mesma visita (e para quem ativou "reduzir movimento") ele não aparece. Dura cerca de 2,7 segundos e nunca passa de 5 s, mesmo em conexão lenta. Código: `.pl-*` em `assets/style.css` e o bloco "pré-carregamento" em `assets/site.js`.
+
+
+Ao recarregar, a página volta para onde a pessoa parou: os links internos (#cases, #contato…) não ficam no endereço.

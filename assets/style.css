@@ -502,9 +502,13 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
 .pl .pl-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:opacity 800ms var(--ease),visibility 0s linear 800ms}
 .pl:not(.pl-out){overflow:hidden}
 .pl:not(.pl-out) .top .brand{animation:none;opacity:0}
-.pl-logo{position:relative;width:min(240px,56vw);aspect-ratio:564.85/135.58;background:#fafafa;-webkit-mask:url(/assets/logo-claro.svg) center/contain no-repeat;mask:url(/assets/logo-claro.svg) center/contain no-repeat;opacity:0;filter:blur(12px);transform:scale(.96);animation:plIn 1100ms var(--ease) 150ms forwards}
-.pl-logo i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,138,0,.85) 46%,#ffe2c2 50%,rgba(255,90,31,.85) 54%,transparent 62%) 100% 0/260% 100% no-repeat;animation:plShine 1300ms cubic-bezier(.55,0,.3,1) 850ms forwards}
+.pl .pl-screen>*{grid-area:1/1}
+.pl-logo{position:relative;width:min(150px,40vw);aspect-ratio:564.85/135.58;background:#fafafa;-webkit-mask:url(/assets/logo-claro.svg) center/contain no-repeat;mask:url(/assets/logo-claro.svg) center/contain no-repeat;opacity:0;filter:blur(10px);transform:scale(.96);animation:plIn 900ms var(--ease) 150ms forwards,plOut 550ms cubic-bezier(.6,0,.4,1) 1750ms forwards}
+.pl-logo i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,138,0,.85) 46%,#ffe2c2 50%,rgba(255,90,31,.85) 54%,transparent 62%) 100% 0/260% 100% no-repeat;animation:plShine 1050ms cubic-bezier(.55,0,.3,1) 650ms forwards}
+.pl-mark{width:44px;aspect-ratio:129.95/84.07;background:#fafafa;-webkit-mask:url(/assets/simbolo-claro.svg) center/contain no-repeat;mask:url(/assets/simbolo-claro.svg) center/contain no-repeat;opacity:0;transform:rotate(-140deg) scale(.4);animation:plMark 800ms cubic-bezier(.2,.9,.25,1.15) 1950ms forwards}
 .pl.pl-out .pl-screen{opacity:0;visibility:hidden}
-.pl.pl-out .pl-logo{transform:scale(1.04);filter:blur(6px);opacity:0;transition:transform 800ms var(--ease),filter 800ms var(--ease),opacity 600ms var(--ease)}
+.pl.pl-out .pl-mark{transform:scale(1.15);opacity:0;transition:transform 700ms var(--ease),opacity 500ms var(--ease)}
 @keyframes plIn{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes plOut{from{opacity:1;filter:blur(0);transform:none}to{opacity:0;filter:blur(8px);transform:scale(.55);letter-spacing:0}}
+@keyframes plMark{0%{opacity:0;transform:rotate(-140deg) scale(.4)}40%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes plShine{to{background-position:0 0}}

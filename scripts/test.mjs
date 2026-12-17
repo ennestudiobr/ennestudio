@@ -111,7 +111,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   ok('página do case tem título e próximo case', (await page.$('.cs-hero h1')) && (await page.$('.cs-next a')));
   await settle(page); await noAnim(page); await shot(page, 'd-case-full', true);
   await page.click('.back'); await page.waitForTimeout(2000);
-  ok('voltar leva à lista de cases', /\/#cases$/.test(page.url()) && Math.abs(await page.$eval('#cases', e => e.getBoundingClientRect().top) - 68) < 40, page.url());
+  ok('voltar leva à lista de cases', /\/$/.test(page.url()) && Math.abs(await page.$eval('#cases', e => e.getBoundingClientRect().top) - 68) < 40, page.url());
 
   for (const c of cases) { const r = await page.goto(`${BASE}/cases/${c}`); ok(`case /cases/${c} abre`, r.status() === 200); }
   const r404 = await page.goto(BASE + '/nao-existe'); ok('endereço inexistente mostra a 404', r404.status() === 404 && /ainda não nasceu/.test(await page.textContent('h1')));
@@ -280,6 +280,20 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
     await p.reload(); await p.waitForTimeout(300);
     ok(`pré-carregamento (${label}): só uma vez por visita`, !(await p.evaluate(() => document.documentElement.classList.contains('pl'))));
     ok(`pré-carregamento (${label}): sem erros`, errs.length === 0, errs.join(' | '));
+    await c.close();
+  }
+  {
+    const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await c.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
+    const p = await c.newPage(); await p.goto(BASE + '/'); await p.waitForTimeout(800);
+    await p.click('.top .wrap > a.btn[href$="#contato"]'); await p.waitForTimeout(1800);
+    const hashAfterClick = await p.evaluate(() => location.hash);
+    await p.evaluate(() => { window.enneLenis && enneLenis.stop(); scrollTo(0, 1500); }); await p.waitForTimeout(300);
+    await p.reload(); await p.waitForTimeout(1500);
+    const y = await p.evaluate(() => scrollY);
+    ok('recarregar volta para onde a pessoa parou (não pula para o formulário)', hashAfterClick === '' && Math.abs(y - 1500) < 80, `hash=${hashAfterClick} y=${y}`);
+    const p2 = await c.newPage(); await p2.goto(BASE + '/#contato'); await p2.waitForTimeout(2200);
+    const arr = await p2.evaluate(() => ({ h: location.hash, top: Math.round(document.querySelector('#contato').getBoundingClientRect().top) }));
+    ok('link com âncora de fora ainda leva à seção e limpa o endereço', arr.h === '' && arr.top >= 0 && arr.top < 140, JSON.stringify(arr));
     await c.close();
   }
   const r = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const rp = await r.newPage();

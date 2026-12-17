@@ -73,7 +73,8 @@ var EN = document.documentElement.lang === 'en';
     if (id !== '#' && !el) return false;
     if (lenis) lenis.scrollTo(el || 0, { offset: el ? -navH() : 0, duration: 1.3 });
     else el ? el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) : scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
-    if (push && id !== '#') history.replaceState(null, '', id);
+    // a âncora não fica no endereço: ao recarregar, o navegador volta para onde a pessoa parou
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     return true;
   };
   document.addEventListener('click', e => {
@@ -86,7 +87,9 @@ var EN = document.documentElement.lang === 'en';
     if (goTo(id, true)) e.preventDefault();
   });
   // Ao chegar de outra página com âncora (ex.: /#contato), desconta a altura da navegação.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
   if (location.hash.length > 1) addEventListener('load', () => setTimeout(() => goTo(location.hash, false), 60));
+  addEventListener('hashchange', () => { if (location.hash.length > 1) { const h = location.hash; setTimeout(() => goTo(h, false), 30); } });
 
   // ---------- títulos revelados palavra por palavra ----------
   const splits = [...document.querySelectorAll('.split')];
@@ -108,14 +111,14 @@ var EN = document.documentElement.lang === 'en';
     const t0 = performance.now();
     const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }));
     const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-    const max = new Promise(r => setTimeout(r, 4500));
+    const max = new Promise(r => setTimeout(r, 5000));
     Promise.race([Promise.all([loaded, fonts]), max]).then(() => {
       setTimeout(() => {
         root.classList.add('pl-out');
         if (window.enneLenis) enneLenis.start();
         setTimeout(reveal, 220);
         setTimeout(() => root.classList.remove('pl', 'pl-out'), 900);
-      }, Math.max(0, 2200 - (performance.now() - t0)));
+      }, Math.max(0, 2750 - (performance.now() - t0)));
     });
   } else reveal();
 
