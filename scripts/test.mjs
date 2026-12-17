@@ -276,7 +276,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   for (const [label, opt] of [['computador', { viewport: { width: 1440, height: 900 } }], ['celular', { ...devices['iPhone 13'], deviceScaleFactor: 1 }]]) {
     const c = await browser.newContext(opt); const p = await c.newPage(); const errs = watch(p);
     await p.goto(BASE + '/'); await p.waitForTimeout(400);
-    const during = await p.evaluate(() => ({ pl: document.documentElement.classList.contains('pl'), vis: getComputedStyle(document.querySelector('.pl-screen')).display !== 'none', heroIn: document.querySelector('.hero .split').classList.contains('in'), mask: getComputedStyle(document.querySelector('.pl-logo')).maskImage || getComputedStyle(document.querySelector('.pl-logo')).webkitMaskImage }));
+    const during = await p.evaluate(() => ({ pl: document.documentElement.classList.contains('pl'), vis: getComputedStyle(document.querySelector('.pl-screen')).display !== 'none', heroIn: document.querySelector('.hero .split').classList.contains('in'), mask: getComputedStyle(document.querySelector('.pl-logo .pl-shape')).maskImage || getComputedStyle(document.querySelector('.pl-logo .pl-shape')).webkitMaskImage }));
     ok(`pré-carregamento (${label}): logo na tela e conteúdo esperando`, during.pl && during.vis && !during.heroIn && /logo-claro\.svg/.test(during.mask), JSON.stringify(during));
     if (label === 'computador' && SHOTS) { await p.waitForTimeout(1300); await shot(p, 'preload'); }
     await p.waitForFunction(() => !document.documentElement.classList.contains('pl'), null, { timeout: 8000 }).catch(() => {});

@@ -170,7 +170,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${T[l].html}" href="${SITE_URL
 <link rel="stylesheet" href="/assets/style.css?v=${v}">
 </head>
 <body${home ? ' class="home"' : ''}>
-<div class="pl-screen" aria-hidden="true"><div class="pl-g pl-g1"><div class="pl-logo"><i></i></div></div><div class="pl-g pl-g2"><div class="pl-mark"><i></i></div></div></div>
+<div class="pl-screen" aria-hidden="true"><div class="pl-item pl-logo"><i class="pl-halo"><i></i></i><i class="pl-shape"></i></div><div class="pl-item pl-mark"><i class="pl-halo"><i></i></i><i class="pl-shape"></i></div></div>
 <a class="skip" href="#conteudo">${t.skip}</a>
 
 <header class="top${headerLabel ? ' dark' : ''}" id="top">

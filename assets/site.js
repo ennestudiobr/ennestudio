@@ -126,7 +126,7 @@ var EN = document.documentElement.lang === 'en';
         if (window.enneLenis) enneLenis.start();
         setTimeout(reveal, 220);
         setTimeout(() => root.classList.remove('pl', 'pl-out'), 900);
-      }, Math.max(0, 3050 - (performance.now() - t0)));
+      }, Math.max(0, 3150 - (performance.now() - t0)));
     });
   } else reveal();
 

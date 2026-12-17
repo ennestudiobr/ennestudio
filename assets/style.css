@@ -503,20 +503,24 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
 .pl:not(.pl-out){overflow:hidden}
 .pl:not(.pl-out) .top .brand{animation:none;opacity:0}
 .pl .pl-screen>*{grid-area:1/1}
-/* o brilho branco: a máscara acende as letras e o filtro do invólucro cria o halo em volta */
-.pl-g{display:grid;place-items:center;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}
-.pl-g1{animation:plGlow 900ms ease-in-out 600ms both}
-.pl-g2{animation:plGlow 800ms ease-in-out 2150ms both}
-.pl-logo,.pl-mark{position:relative;background:rgba(250,250,250,.38)}
-.pl-logo i,.pl-mark i{position:absolute;inset:0;background:linear-gradient(105deg,#fff 42%,rgba(255,255,255,.0) 58%) 100% 0/260% 100% no-repeat}
-.pl-logo{width:min(150px,40vw);aspect-ratio:564.85/135.58;-webkit-mask:url(/assets/logo-claro.svg) center/contain no-repeat;mask:url(/assets/logo-claro.svg) center/contain no-repeat;opacity:0;filter:blur(10px);transform:scale(.96);animation:plIn 900ms var(--ease) 150ms forwards,plOut 550ms cubic-bezier(.6,0,.4,1) 1550ms forwards}
-.pl-logo i{animation:plShine 900ms cubic-bezier(.55,0,.35,1) 600ms forwards}
-.pl-mark{width:44px;aspect-ratio:129.95/84.07;-webkit-mask:url(/assets/simbolo-claro.svg) center/contain no-repeat;mask:url(/assets/simbolo-claro.svg) center/contain no-repeat;opacity:0;transform:rotate(-140deg) scale(.4);animation:plMark 750ms cubic-bezier(.2,.9,.25,1.15) 1700ms forwards}
-.pl-mark i{animation:plShine 750ms cubic-bezier(.55,0,.35,1) 2200ms forwards}
+/* logo branco; por trás dele uma luz passa como um sol nascendo e se pondo, acendendo as bordas das letras */
+.pl-item{position:relative;display:grid;place-items:center;opacity:0}
+.pl-item>*{grid-area:1/1}
+.pl-logo{width:min(150px,40vw);aspect-ratio:564.85/135.58;--m:url(/assets/logo-claro.svg)}
+.pl-mark{width:46px;aspect-ratio:129.95/84.07;--m:url(/assets/simbolo-claro.svg)}
+.pl-shape,.pl-halo>i{display:block;width:100%;height:100%;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.pl-shape{position:relative;background:#fafafa}
+.pl-halo{display:block;width:100%;height:100%;filter:blur(2px) drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(255,255,255,.8)) drop-shadow(0 0 26px rgba(255,246,236,.35))}
+.pl-halo>i{background:radial-gradient(circle var(--r,34px) at 50% 50%,#fff 0,rgba(255,255,255,.85) 35%,rgba(255,255,255,0) 100%) 100% 100%/300% 300% no-repeat}
+.pl-halo>i{transform:scale(1.025)}
+.pl-logo .pl-halo>i{animation:plSun 1250ms cubic-bezier(.7,0,.25,1) 380ms both}
+.pl-mark .pl-halo>i{--r:22px;animation:plSun 950ms cubic-bezier(.7,0,.25,1) 2150ms both}
+.pl-logo{animation:plIn 800ms var(--ease) 120ms forwards,plOut 480ms cubic-bezier(.6,0,.4,1) 1680ms forwards}
+.pl-mark{transform:rotate(-140deg) scale(.4);animation:plMark 700ms cubic-bezier(.2,.9,.25,1.15) 1850ms forwards}
 .pl.pl-out .pl-screen{opacity:0;visibility:hidden}
 .pl.pl-out .pl-mark{transform:scale(1.15);opacity:0;transition:transform 700ms var(--ease),opacity 500ms var(--ease)}
-@keyframes plIn{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes plIn{from{opacity:0;filter:blur(10px);transform:scale(.96)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes plOut{from{opacity:1;filter:blur(0);transform:none}to{opacity:0;filter:blur(8px);transform:scale(.55)}}
 @keyframes plMark{0%{opacity:0;transform:rotate(-140deg) scale(.4)}40%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes plGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,255,255,0))}50%{filter:drop-shadow(0 0 10px rgba(255,255,255,.55)) drop-shadow(0 0 22px rgba(255,255,255,.25))}}
-@keyframes plShine{to{background-position:0 0}}
+/* trajetória em arco: nasce embaixo à esquerda, passa por cima e se põe embaixo à direita */
+@keyframes plSun{0%{background-position:100% 8%;opacity:0}12%{opacity:1}50%{background-position:50% 66%}88%{opacity:1}100%{background-position:0% 8%;opacity:0}}
