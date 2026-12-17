@@ -1,3 +1,5 @@
+var EN = document.documentElement.lang === 'en';
+const L = (pt, en) => (EN ? en : pt);
 {
   const form = document.getElementById('form');
   if (form) {
@@ -35,11 +37,11 @@
       msg.className = 'msg'; msg.textContent = '';
       const req = [...form.querySelectorAll('[required]')];
       const missing = req.find(e => !e.value.trim());
-      if (missing) { msg.className = 'msg err'; msg.textContent = 'Preencha nome, negócio e e-mail para eu conseguir responder.'; missing.focus(); return; }
+      if (missing) { msg.className = 'msg err'; msg.textContent = L('Preencha nome, negócio e e-mail para eu conseguir responder.', 'Please fill in your name, business and email so I can reply.'); missing.focus(); return; }
       const email = form.querySelector('#email');
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { msg.className = 'msg err'; msg.textContent = 'Confira o e-mail.'; email.focus(); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { msg.className = 'msg err'; msg.textContent = L('Confira o e-mail.', 'Please check your email address.'); email.focus(); return; }
 
-      btn.disabled = true; btn.textContent = 'Enviando...';
+      btn.disabled = true; btn.textContent = L('Enviando...', 'Sending...');
       try {
         if (Date.now() - started < 3000 || form.querySelector('#site_empresa')?.value) throw new Error('spam');
         const cfg = window.ENNE || {};
@@ -50,6 +52,7 @@
         payload._subject = `${tipo}: ${get('Negócio') || get('Nome')}`;
         payload._replyto = get('E-mail');
         payload._template = 'table';
+        if (EN) payload['Idioma'] = 'Inglês (site em inglês)';
         payload._captcha = 'false';
         const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(cfg.email), {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -62,15 +65,15 @@
         let zap = '';
         if (cfg.whatsapp) {
           const texto = [`*${payload._subject}*`, ...respostas.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join('\n').slice(0, 1800);
-          zap = `<p style="margin-top:20px"><a class="btn orange" href="https://wa.me/${encodeURIComponent(cfg.whatsapp)}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Enviar também pelo WhatsApp</a></p>`;
+          zap = `<p style="margin-top:20px"><a class="btn orange" href="https://wa.me/${encodeURIComponent(cfg.whatsapp)}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">${L('Enviar também pelo WhatsApp', 'Also send via WhatsApp')}</a></p>`;
         }
-        form.innerHTML = `<div class="done"><h3>Recebido${nome ? ', ' + nome : ''}<span class="dot">.</span></h3><p>Já está comigo. Vou ler com calma e volto a falar com você em breve.</p>${zap}</div>`;
+        form.innerHTML = `<div class="done"><h3>${L('Recebido', 'Received')}${nome ? ', ' + nome : ''}<span class="dot">.</span></h3><p>${L('Já está comigo. Vou ler com calma e volto a falar com você em breve.', "It's with me now. I'll read it carefully and get back to you soon.")}</p>${zap}</div>`;
       } catch (e) {
         btn.disabled = false; btn.innerHTML = btnHTML;
         msg.className = 'msg err';
         msg.textContent = /activat/i.test(e.message)
-          ? 'Formulário aguardando ativação: confira o e-mail do FormSubmit na caixa de entrada do estúdio.'
-          : 'Não consegui enviar agora. Tente de novo em instantes; suas respostas continuam aqui.';
+          ? L('Formulário aguardando ativação: confira o e-mail do FormSubmit na caixa de entrada do estúdio.', 'This form is waiting to be activated. Please try again later or write to the email above.')
+          : L('Não consegui enviar agora. Tente de novo em instantes; suas respostas continuam aqui.', "I couldn't send it just now. Please try again in a moment; your answers are still here.");
       }
     });
   }

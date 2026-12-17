@@ -1,0 +1,91 @@
+  <section class="contato" style="padding-top:calc(var(--nav) + var(--s7))">
+    <div class="wrap">
+      <div style="margin-bottom:var(--s7);max-width:880px">
+        <span class="capsule">Explore</span>
+        <h1 style="font-size:var(--t-h2);margin:var(--s3) 0 var(--s4)">Briefing</h1>
+        <p style="color:var(--paper-mute);font-size:var(--t-lead);line-height:1.5;max-width:32em">This is where the project begins. Take your time and answer in your own words: there are no right answers, and loose notes are fine too. What you write here guides every decision about the brand. It takes about 20 minutes, and what you type is saved in this browser until you send it. Only name, business and email are required.</p>
+      </div>
+
+      <form class="form" id="form" data-tipo="Briefing completo (EN)" novalidate>
+        <fieldset class="block"><legend><span class="label">Part 1 of 6</span>You and the business</legend>
+          <div class="fgrid">
+            <div><label for="nome">Your name</label><input type="text" id="nome" autocomplete="name" required data-label="Nome"></div>
+            <div><label for="negocio">Business name</label><input type="text" id="negocio" autocomplete="organization" required data-label="Negócio"></div>
+            <div><label for="email">E-mail</label><input type="email" id="email" autocomplete="email" required data-label="E-mail"></div>
+            <div><label for="whats">WhatsApp or phone <span class="opt">(optional)</span></label><input type="tel" id="whats" autocomplete="tel" inputmode="tel" data-label="WhatsApp"></div>
+            <div class="full"><label for="b_historia">How did the business start?<span class="hint">Who founded it, when, and why. The details matter.</span></label><textarea id="b_historia" data-label="História"></textarea></div>
+            <div class="full"><label for="b_oque">What do you sell or offer?<span class="hint">Services, products and your flagship.</span></label><textarea id="b_oque" data-label="O que oferece"></textarea></div>
+            <div class="full"><label for="b_dif">Why does a client choose you over a competitor?</label><textarea id="b_dif" data-label="Diferencial"></textarea></div>
+            <div class="full"><label for="b_futuro">Where do you want the business to be in three years?</label><textarea id="b_futuro" data-label="Visão de futuro"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="label">Part 2 of 6</span>Who the client is</legend>
+          <div class="fgrid">
+            <div class="full"><label for="b_cliente">Describe your ideal client<span class="hint">Age, routine, what they value, how much they usually spend.</span></label><textarea id="b_cliente" data-label="Cliente ideal"></textarea></div>
+            <div class="full"><label for="b_chega">How do clients find you today?<span class="hint">Word of mouth, Instagram, Google, walking past...</span></label><textarea id="b_chega" data-label="Como chegam" style="min-height:80px"></textarea></div>
+            <div class="full"><label for="b_elogio">What do clients praise most?</label><textarea id="b_elogio" data-label="Elogios" style="min-height:80px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="label">Part 3 of 6</span>Market and references</legend>
+          <div class="fgrid">
+            <div class="full"><label for="b_conc">Who are your main competitors?<span class="hint">Names or handles. What do they do well, and what do they do badly?</span></label><textarea id="b_conc" data-label="Concorrentes"></textarea></div>
+            <div class="full"><label for="b_ref">Brands you admire, from any field<span class="hint">And why.</span></label><textarea id="b_ref" data-label="Referências"></textarea></div>
+            <div class="full"><label for="b_nao">What do you definitely not want in your brand?</label><textarea id="b_nao" data-label="O que evitar" style="min-height:80px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="label">Part 4 of 6</span>The brand</legend>
+          <div class="fgrid">
+            <div class="full"><label for="b_3p">Three words that describe the business today</label><input type="text" id="b_3p" data-label="3 palavras (hoje)"></div>
+            <div class="full"><label for="b_perc">How do you want people to see the brand?</label><textarea id="b_perc" data-label="Percepção desejada" style="min-height:80px"></textarea></div>
+            <div class="full" role="group" aria-labelledby="l-pers"><span class="lbl" id="l-pers">The brand's personality is closer to...</span>
+              <div class="opts" data-label="Personalidade" data-multi>
+                <label><input type="checkbox" id="pe1" value="Classic"><span>Classic</span></label>
+                <label><input type="checkbox" id="pe2" value="Modern"><span>Modern</span></label>
+                <label><input type="checkbox" id="pe3" value="Sophisticated"><span>Sophisticated</span></label>
+                <label><input type="checkbox" id="pe4" value="Relaxed"><span>Relaxed</span></label>
+                <label><input type="checkbox" id="pe5" value="Bold"><span>Bold</span></label>
+                <label><input type="checkbox" id="pe6" value="Welcoming"><span>Welcoming</span></label>
+                <label><input type="checkbox" id="pe7" value="Minimalist"><span>Minimalist</span></label>
+                <label><input type="checkbox" id="pe8" value="Rustic"><span>Rustic</span></label>
+              </div></div>
+            <div class="full"><label for="b_manter">Is there anything in the current brand that has to stay?<span class="hint">A name, colour, symbol or element clients recognise.</span></label><textarea id="b_manter" data-label="O que manter" style="min-height:80px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="label">Part 5 of 6</span>Where the brand will live</legend>
+          <div class="fgrid">
+            <div class="full" role="group" aria-labelledby="l-apl"><span class="lbl" id="l-apl">Where will the brand appear?</span>
+              <div class="opts" data-label="Aplicações" data-multi>
+                <label><input type="checkbox" id="a1" value="Instagram"><span>Instagram</span></label>
+                <label><input type="checkbox" id="a2" value="Website"><span>Website</span></label>
+                <label><input type="checkbox" id="a3" value="Storefront and signage"><span>Storefront and signage</span></label>
+                <label><input type="checkbox" id="a4" value="Uniforms"><span>Uniforms</span></label>
+                <label><input type="checkbox" id="a5" value="Packaging"><span>Packaging</span></label>
+                <label><input type="checkbox" id="a6" value="Stationery"><span>Stationery</span></label>
+                <label><input type="checkbox" id="a7" value="Interior"><span>Interior</span></label>
+                <label><input type="checkbox" id="a8" value="Vehicles"><span>Vehicles</span></label>
+              </div></div>
+            <div class="full"><label for="b_outros">Other important touchpoints</label><input type="text" id="b_outros" data-label="Outros pontos de contato"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block"><legend><span class="label">Part 6 of 6</span>Practicalities</legend>
+          <div class="fgrid">
+            <div><label for="b_decide">Who signs off on project decisions?</label><input type="text" id="b_decide" data-label="Quem aprova"></div>
+            <div><label for="b_data">Any important dates?<span class="hint">Opening, launch, event.</span></label><input type="text" id="b_data" data-label="Data importante"></div>
+            <div class="full"><label for="b_mais">Anything else I should know?</label><textarea id="b_mais" data-label="Observações" style="min-height:80px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true"><label for="site_empresa">Leave blank</label><input type="text" id="site_empresa" tabindex="-1" autocomplete="off"></div>
+        <div class="send">
+          <button class="btn dark" type="submit">Send briefing<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <small>Your answers come straight to me. Once I've read them, I'll book our deep-dive conversation.</small>
+        </div>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>

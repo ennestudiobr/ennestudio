@@ -48,6 +48,16 @@ Exceções: o "ennestudio" gigante do rodapé (dimensionado pela largura da tela
 
 Regras de hierarquia: um único `--t-display` por página; títulos em Manrope Light com espaçamento negativo; o laranja aparece só no ponto final dos títulos e em detalhes (preço, bolinha de agenda).
 
+## Idiomas
+
+O site tem português (raiz, `/`) e inglês (`/en/`). A troca fica na navbar (PT | EN) e leva à mesma página no outro idioma.
+
+- Textos em inglês: `content/en/site.json` (no painel: **Textos em inglês**). Campo vazio usa o português.
+- Cases em inglês: grupo **Inglês (English)** dentro de cada case.
+- Formulários em inglês: `templates/contato-form.en.html` e `templates/briefing-main.en.html`. As respostas chegam com as perguntas em português e o campo "Idioma: Inglês".
+- Textos fixos da interface (menu, botões, rodapé): objeto `T` em `scripts/build.mjs`.
+- Para um novo idioma: acrescente o código em `LANGS` e um bloco em `T`, crie `content/<código>/site.json` e os dois templates.
+
 ## Desenvolvimento
 
 ```bash

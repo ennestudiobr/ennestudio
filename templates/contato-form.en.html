@@ -1,0 +1,49 @@
+      <form class="form" id="form" data-tipo="Contato (EN)" novalidate>
+        <div class="fgrid">
+          <div><label for="nome">Your name</label><input type="text" id="nome" name="nome" autocomplete="name" required data-label="Nome"></div>
+          <div><label for="negocio">Business name</label><input type="text" id="negocio" name="negocio" autocomplete="organization" required data-label="Negócio"></div>
+          <div><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required data-label="E-mail"></div>
+          <div><label for="whats">WhatsApp or phone <span class="opt">(optional)</span></label><input type="tel" id="whats" name="whats" autocomplete="tel" inputmode="tel" placeholder="+00 000 000 0000" data-label="WhatsApp"></div>
+          <div><label for="segmento">Industry <span class="opt">(optional)</span></label>
+            <select id="segmento" name="segmento" data-label="Segmento">
+              <option value="">Choose</option><option>Barbershop</option><option>Beauty</option><option>Wellness</option><option>Fashion</option><option>Other</option>
+            </select></div>
+          <div><label for="link">Instagram or current website <span class="opt">(optional)</span></label><input type="text" id="link" name="link" placeholder="@yourbusiness" data-label="Instagram / site"></div>
+
+          <div class="full" role="group" aria-labelledby="l-precisa"><span class="lbl" id="l-precisa">What do you need? <span class="opt">(optional)</span></span>
+            <div class="opts" data-label="Precisa de" data-multi>
+              <label><input type="checkbox" id="p1" value="Visual identity"><span>Visual identity</span></label>
+              <label><input type="checkbox" id="p2" value="Full branding"><span>Full branding</span></label>
+              <label><input type="checkbox" id="p3" value="Website"><span>Website</span></label>
+              <label><input type="checkbox" id="p4" value="Social media"><span>Social media</span></label>
+              <label><input type="checkbox" id="p5" value="Not sure yet"><span>Not sure yet</span></label>
+            </div></div>
+
+          <div class="full" role="group" aria-labelledby="l-momento"><span class="lbl" id="l-momento">Where is the business right now? <span class="opt">(optional)</span></span>
+            <div class="opts" data-label="Momento">
+              <label><input type="radio" name="momento" id="m1" value="About to open"><span>About to open</span></label>
+              <label><input type="radio" name="momento" id="m2" value="Up and running, wants to reposition"><span>Up and running, wants to reposition</span></label>
+              <label><input type="radio" name="momento" id="m3" value="Has a brand but struggles to use it well"><span>Has a brand but struggles to use it well</span></label>
+            </div></div>
+
+          <div class="full" role="group" aria-labelledby="l-inv"><span class="lbl" id="l-inv">Expected budget <span class="opt">(optional)</span><span class="hint">__PRICE__</span></span>
+            <div class="opts" data-label="Investimento">
+              <label><input type="radio" name="inv" id="i1" value="Up to R$ 2k"><span>Up to R$ 2k</span></label>
+              <label><input type="radio" name="inv" id="i2" value="R$ 2k to 4k"><span>R$ 2k to 4k</span></label>
+              <label><input type="radio" name="inv" id="i3" value="R$ 4k to 7k"><span>R$ 4k to 7k</span></label>
+              <label><input type="radio" name="inv" id="i4" value="Over R$ 7k"><span>Over R$ 7k</span></label>
+            </div></div>
+
+          <div><label for="prazo">When do you need it? <span class="opt">(optional)</span></label>
+            <select id="prazo" name="prazo" data-label="Prazo">
+              <option value="">Choose</option><option>This month</option><option>In 1 to 2 months</option><option>In 3 months or more</option><option>No rush</option>
+            </select></div>
+          <div class="full"><label for="historia">Tell me a little about the business <span class="opt">(optional)</span><span class="hint">What you sell, how long you've been around, what bothers you about your current image.</span></label><textarea id="historia" name="historia" data-label="Sobre o negócio"></textarea></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="site_empresa">Leave blank</label><input type="text" id="site_empresa" name="site_empresa" tabindex="-1" autocomplete="off"></div>
+        <div class="send">
+          <button class="btn dark" type="submit">Send<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <small>Your answers go straight to my inbox. I don't use your data for anything else.</small>
+        </div>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>

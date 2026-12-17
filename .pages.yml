@@ -108,6 +108,91 @@ content:
           - { name: descricao, label: Descrição no Google, type: text }
           - { name: imagem, label: Imagem de compartilhamento (1200×630), type: image }
 
+  - name: site_en
+    label: Textos em inglês (English)
+    type: file
+    path: content/en/site.json
+    description: "Versão em inglês do site (/en). Campo vazio usa o texto em português. Imagens, preços em branco, bandeiras e contatos vêm da versão em português."
+    fields:
+      - name: hero
+        label: Topo
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: rotulo_extra, label: Rótulo (complemento, só no computador), type: string }
+          - { name: titulo, label: Título, type: string, description: "Termine com ponto final: ele aparece em laranja." }
+          - { name: texto, label: Texto, type: text }
+          - { name: botao, label: Botão principal, type: string }
+          - { name: botao_secundario, label: Botão secundário, type: string }
+      - name: prova
+        label: Faixa +100
+        type: object
+        fields:
+          - { name: destaque, label: Trecho em destaque, type: string }
+          - { name: texto, label: Continuação do texto, type: text }
+      - name: cases
+        label: Seção de cases
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+      - name: metodo
+        label: Método enne (enne Method)
+        type: object
+        fields:
+          - { name: texto, label: Texto, type: text }
+          - name: etapas
+            label: Etapas (na mesma ordem do português)
+            type: object
+            list: { min: 1, max: 6 }
+            fields:
+              - { name: letra, label: Letra, type: string }
+              - { name: nome, label: Nome, type: string }
+              - { name: texto, label: Texto, type: text }
+      - name: servicos
+        label: Serviços
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - name: grupos
+            label: Grupos (na mesma ordem do português)
+            type: object
+            list: true
+            fields:
+              - { name: rotulo, label: Rótulo, type: string }
+              - { name: titulo, label: Título, type: string }
+              - name: itens
+                label: Serviços
+                type: object
+                list: true
+                fields:
+                  - { name: nome, label: Nome, type: string }
+                  - { name: texto, label: Descrição, type: text }
+                  - { name: preco, label: Preço (opcional), type: string }
+      - name: sobre
+        label: Sobre e manifesto
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: imagem_descricao, label: Descrição da imagem (acessibilidade), type: string }
+          - { name: manifesto, label: Parágrafos do manifesto, type: text, list: true }
+          - { name: cargo, label: Cargo, type: string }
+      - name: contato
+        label: Contato
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: disponibilidade, label: Aviso de agenda, type: string }
+      - name: seo
+        label: Google e compartilhamento
+        type: object
+        fields:
+          - { name: titulo, label: Título da aba, type: string }
+          - { name: descricao, label: Descrição no Google, type: text }
+
   - name: cases
     label: Cases
     type: collection
@@ -134,3 +219,14 @@ content:
       - { name: desafio, label: O desafio, type: text }
       - { name: corpo, label: O que foi feito, type: rich-text }
       - { name: resultado, label: Resultado, type: text }
+      - name: en
+        label: Inglês (English)
+        type: object
+        description: "Textos do case na versão em inglês. Campo vazio usa o texto em português."
+        fields:
+          - { name: segmento, label: Segmento, type: string }
+          - { name: entrega, label: Entrega, type: string }
+          - { name: resumo, label: Resumo, type: text }
+          - { name: desafio, label: O desafio, type: text }
+          - { name: corpo, label: O que foi feito, type: rich-text }
+          - { name: resultado, label: Resultado, type: text }

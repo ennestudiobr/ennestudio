@@ -222,8 +222,8 @@ section{padding:var(--section) 0}
 .sobre .txt p{color:var(--ink-2);font-size:var(--t-lead);line-height:1.65}
 .sobre .txt p.first{font-size:var(--t-h3);font-weight:300;color:var(--ink);line-height:1.35;letter-spacing:-.02em}
 .sobre .sign{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}
-.avatar{position:relative;flex:none;width:64px;height:64px}
-.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#ffb347,var(--orange) 45%,#e0301e);transform:translate(6px,5px)}
+.avatar{position:relative;flex:none;width:64px;height:64px;margin-left:10px}
+.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--orange);transform:translateX(-10px)}
 .avatar img,.avatar i{position:relative;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#1c1c1c;border:1px solid var(--line-2)}
 .sobre .sign b{display:block;font-weight:500}
 .sobre .sign div>span{display:block;color:var(--mute);font-size:var(--t-small)}
@@ -351,7 +351,7 @@ small{font-size:var(--t-small)}
 .top{transition:background-color var(--fast) var(--ease),border-color var(--fast) var(--ease),transform 500ms var(--ease)}
 .top.hide{transform:translateY(-100%)}
 .top-label{margin-left:auto}
-@media(max-width:600px){.top-label{letter-spacing:.18em}}
+@media(max-width:600px){.top-label{letter-spacing:.1em}.top .wrap{gap:var(--s3)}}
 
 /* ---------- títulos revelados palavra por palavra ---------- */
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .24em;margin:-.12em -.04em -.24em}
@@ -445,3 +445,27 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
 .more-link{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-ui);color:var(--ink-2);text-underline-offset:4px}
 .more-link:hover{color:var(--ink)}
 @media(max-width:600px){.cs-links .btn,.all .btn{width:100%;justify-content:center;min-height:54px}.all{flex-direction:column;align-items:stretch}}
+
+/* ---------- troca de idioma (navbar) ---------- */
+.lang{display:flex;align-items:center;font-family:var(--info);font-size:var(--t-label);letter-spacing:.16em}
+.lang>*{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;padding:0 2px;color:var(--grey);text-decoration:none;transition:color var(--fast) var(--ease)}
+.lang>*+*::before{content:"";width:1px;height:10px;margin-right:8px;background:var(--line-2)}
+.lang [aria-current]{color:var(--ink)}
+.lang a:hover,.lang a:focus-visible{color:var(--ink)}
+.top-label+.lang{margin-left:var(--s2)}
+@media (max-width:900px){
+  .top .lang{margin-left:auto}
+  .top .lang~.menu-btn{margin-left:0}
+  .top .top-label+.lang{margin-left:var(--s1)}
+}
+
+
+/* ---------- "enne Method" (inglês): a palavra em script vem depois e se desfaz para a direita ---------- */
+.sig.fade.after{gap:.12em}
+.sig.fade.after i{margin:0 0 0 -.015em}
+.sig.fade.after .s0{-webkit-mask-image:linear-gradient(270deg,transparent 30%,#000 78%);mask-image:linear-gradient(270deg,transparent 30%,#000 78%)}
+.sig.fade.after .s1{-webkit-mask-image:linear-gradient(270deg,transparent 8%,#000 34%,#000 52%,transparent 80%);mask-image:linear-gradient(270deg,transparent 8%,#000 34%,#000 52%,transparent 80%)}
+.sig.fade.after .s2{-webkit-mask-image:linear-gradient(270deg,#000 0%,#000 22%,transparent 46%);mask-image:linear-gradient(270deg,#000 0%,#000 22%,transparent 46%)}
+/* páginas sem menu (briefing): barra sempre escura, legível sobre o fundo claro */
+.top.dark{background:rgba(7,7,7,.94);border-color:rgba(255,255,255,.06)}
+.top-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

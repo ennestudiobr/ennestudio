@@ -1,3 +1,4 @@
+var EN = document.documentElement.lang === 'en';
 // ennestudio — comportamento do site. O conteúdo vem pronto do gerador (scripts/build.mjs).
 {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,7 +25,7 @@
     const set = open => {
       mn.classList.toggle('open', open); root.classList.toggle('menu-open', open);
       if (window.enneLenis) open ? enneLenis.stop() : enneLenis.start();
-      mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Fechar' : 'Menu';
+      mb.setAttribute('aria-expanded', open); mb.textContent = open ? (EN ? 'Close' : 'Fechar') : 'Menu';
     };
     mb.addEventListener('click', () => set(!mn.classList.contains('open')));
     mn.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
@@ -131,9 +132,9 @@
 
   // ---------- copiar e-mail ----------
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copiado'; }
-    catch (_) { b.textContent = 'Selecione e copie'; }
-    setTimeout(() => { b.textContent = 'Copiar'; }, 2200);
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = EN ? 'Copied' : 'Copiado'; }
+    catch (_) { b.textContent = EN ? 'Select and copy' : 'Selecione e copie'; }
+    setTimeout(() => { b.textContent = EN ? 'Copy' : 'Copiar'; }, 2200);
   }));
 
   // ---------- comparador antes/depois ----------

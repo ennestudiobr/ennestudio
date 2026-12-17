@@ -1,0 +1,79 @@
+{
+  "seo": {
+    "titulo": "ennestudio — Brand & Web Design",
+    "descricao": "Branding studio for self-care businesses and modern brands. Visual identity, websites and brand presence through the enne Method."
+  },
+  "hero": {
+    "rotulo": "Branding studio",
+    "rotulo_extra": "Brand & Web Design",
+    "titulo": "Reveal the essence of your brand.",
+    "texto": "Visual identity, websites and brand presence for self-care businesses and modern brands. It all starts with the story of the people behind it.",
+    "botao": "Start a project",
+    "botao_secundario": "See cases"
+  },
+  "prova": {
+    "destaque": "More than a hundred brands served",
+    "texto": ", from barbershops and beauty studios to fashion, wellness and specialised services."
+  },
+  "cases": {
+    "titulo": "Cases",
+    "texto": "Businesses that were already good and needed their image to show it."
+  },
+  "metodo": {
+    "texto": "Four stages between understanding a business and delivering a brand ready to use. The logo is the last thing to appear.",
+    "etapas": [
+      { "letra": "E", "nome": "Explore", "texto": "A long conversation about the business, its history, its audience and its market. This is where the briefing begins." },
+      { "letra": "N", "nome": "Navigate", "texto": "With what I've learned, I set the direction: positioning, concept and the brand's place in its market." },
+      { "letra": "N", "nome": "Narrate", "texto": "The brand finds its voice: verbal language, tone and the story that carries its communication." },
+      { "letra": "E", "nome": "Express", "texto": "Only then comes the form: logo, visual system, applications and brand guidelines." }
+    ]
+  },
+  "servicos": {
+    "titulo": "Services",
+    "texto": "Identity is the starting point. The website and ongoing work come after, built on the same foundation.",
+    "grupos": [
+      {
+        "rotulo": "Identity",
+        "titulo": "The starting point",
+        "itens": [
+          { "nome": "Essential identity", "texto": "Logo, colour palette, typography and essential applications.", "preco": "From R$ 1,800" },
+          { "nome": "Full branding", "texto": "The complete enne Method: strategy, identity, brand guidelines and applications.", "preco": "" }
+        ]
+      },
+      {
+        "rotulo": "Digital",
+        "titulo": "Website",
+        "itens": [
+          { "nome": "Business website", "texto": "Your identity applied to a website built to present the business and bring in enquiries.", "preco": "" },
+          { "nome": "Pages and landing pages", "texto": "For launches, specific services and campaigns.", "preco": "" }
+        ]
+      },
+      {
+        "rotulo": "For identity clients",
+        "titulo": "Ongoing",
+        "itens": [
+          { "nome": "Monthly social media", "texto": "Posts, carousels and art direction for your profile.", "preco": "" },
+          { "nome": "Stationery and packaging", "texto": "Your identity applied to physical materials.", "preco": "" },
+          { "nome": "Consulting", "texto": "Support as the brand is applied and evolves.", "preco": "" }
+        ]
+      }
+    ]
+  },
+  "sobre": {
+    "rotulo": "About",
+    "titulo": "Manifesto",
+    "imagem_descricao": "3D sculpture in copper and amber on a dark background",
+    "manifesto": [
+      "Some businesses are much better than they look. Their clients know it. Everyone else hasn't noticed yet.",
+      "My job is to close that gap. I start by listening to the story of the people behind it, because that is where the brand is born, almost always in a detail the owner no longer even notices.",
+      "The logo is the last thing I draw. By the time it arrives, every decision already has a reason.",
+      "It's me from the first conversation to the final file. If your business is already good and your image doesn't show it yet, let's talk."
+    ],
+    "cargo": "Creative director, ennestudio"
+  },
+  "contato": {
+    "titulo": "Shall we talk about your brand?",
+    "texto": "It takes about three minutes. I read every answer myself and get back to you through the contact you leave.",
+    "disponibilidade": "Currently taking new projects"
+  }
+}

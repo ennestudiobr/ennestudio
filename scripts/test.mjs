@@ -180,6 +180,52 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await ctx.close();
 }
 
+// ---------------- inglês e troca de idioma ----------------
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage(); const errs = watch(page);
+  let sent = null;
+  await page.route('https://formsubmit.co/**', r => { sent = JSON.parse(r.request().postData() || '{}'); r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
+  const r = await page.goto(BASE + '/en/');
+  ok('inglês: /en/ abre com lang="en"', r.status() === 200 && (await page.getAttribute('html', 'lang')) === 'en');
+  ok('inglês: título do topo em inglês', /Reveal the essence/.test(await page.textContent('.hero h1')));
+  ok('inglês: troca de idioma visível na navbar', await page.$eval('.top .lang', e => e.offsetWidth > 0));
+  ok('inglês: EN marcado como atual e PT leva à página em português', (await page.textContent('.top .lang [aria-current]')) === 'EN' && (await page.getAttribute('.top .lang a', 'href')) === '/');
+  ok('inglês: título do Método como "enne Method"', /^enne\s*Method/.test((await page.$eval('#metodo h2 .sig', e => e.innerText)).replace(/\n/g, ' ').trim()));
+  ok('inglês: links dos cases ficam em /en/', await page.$$eval('.case .row', as => as.every(a => a.getAttribute('href').startsWith('/en/cases/'))));
+  await page.click('.top .lang a'); await page.waitForURL(BASE + '/');
+  ok('português: PT marcado e EN leva a /en/', (await page.textContent('.top .lang [aria-current]')) === 'PT' && (await page.getAttribute('.top .lang a', 'href')) === '/en/');
+  await page.goto(`${BASE}/cases/${cases[0]}`);
+  ok('case: troca de idioma leva ao mesmo case em inglês', (await page.getAttribute('.top .lang a', 'href')) === `/en/cases/${cases[0]}`);
+  for (const c of cases) { const rr = await page.goto(`${BASE}/en/cases/${c}`); ok(`inglês: /en/cases/${c} abre`, rr.status() === 200 && /All cases/.test(await page.textContent('.back'))); }
+  const rb = await page.goto(BASE + '/en/briefing');
+  ok('inglês: briefing em inglês com troca de idioma', rb.status() === 200 && /Part\s1\sof\s6/.test(await page.textContent('legend')) && (await page.getAttribute('.top .lang a', 'href')) === '/briefing', [rb.status(), await page.textContent('legend'), await page.getAttribute('.top .lang a', 'href')].join(' / '));
+  // Formulário em inglês: mensagens em inglês e envio marcado como "Inglês".
+  await page.goto(BASE + '/en/#contato'); await page.waitForTimeout(400);
+  await page.click('#form button[type=submit]');
+  ok('inglês: erro do formulário em inglês', /fill in your name/.test(await page.textContent('#form .msg')));
+  await page.fill('#nome', 'Test Person'); await page.fill('#negocio', 'Test Co'); await page.fill('#email', 'test@example.com');
+  await page.waitForTimeout(3100); await page.click('#form button[type=submit]'); await page.waitForSelector('#form .done', { timeout: 5000 }).catch(() => {});
+  ok('inglês: envio confirmado em inglês e marcado como inglês', /Received/.test(await page.textContent('#form')) && sent && /Ingl/.test(sent['Idioma'] || '') && /\(EN\)/.test(sent._subject || ''), JSON.stringify(sent || {}).slice(0, 120));
+  // Foto do manifesto: círculo laranja centralizado e um pouco à esquerda.
+  await page.goto(BASE + '/');
+  const av = await page.$eval('.avatar', e => { const a = e.getBoundingClientRect(); const m = new DOMMatrix(getComputedStyle(e, '::before').transform); return { tx: m.m41, ty: m.m42, w: a.width }; });
+  ok('foto: círculo laranja centralizado e deslocado para a esquerda', av.ty === 0 && av.tx < 0, JSON.stringify(av));
+  ok('sem erros de JavaScript nas páginas em inglês', errs.length === 0, errs.join(' | '));
+  await ctx.close();
+
+  const m = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 });
+  const mp = await m.newPage();
+  await mp.goto(BASE + '/en/');
+  const pos = await mp.evaluate(() => { const l = document.querySelector('.top .lang').getBoundingClientRect(), b = document.querySelector('.menu-btn').getBoundingClientRect(); return { lr: l.right, bl: b.left, h: Math.min(...[...document.querySelectorAll('.top .lang>*')].map(x => x.getBoundingClientRect().height)) }; });
+  ok('celular: troca de idioma ao lado do Menu, com área de toque', pos.lr <= pos.bl && pos.bl - pos.lr < 40 && pos.h >= 40, JSON.stringify(pos));
+  ok('celular: /en/ sem rolagem lateral', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  if (SHOTS) { await mp.waitForTimeout(1800); await shot(mp, 'en-mobile-hero'); }
+  await mp.goto(BASE + '/en/briefing');
+  ok('celular: briefing em inglês sem rolagem lateral', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await m.close();
+}
+
 await browser.close(); server.close();
 const fail = results.filter(r => !r[0]);
 for (const [pass, name, info] of results) console.log(`${pass ? '✔' : '✘'} ${name}${!pass && info !== '' ? `  [${info}]` : ''}`);
