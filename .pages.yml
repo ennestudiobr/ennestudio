@@ -1,0 +1,125 @@
+# Painel de edição do site (Pages CMS: https://app.pagescms.org).
+# Cada edição salva aqui vira um commit no GitHub e a Vercel publica sozinha.
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: site
+    label: Textos do site
+    type: file
+    path: content/site.json
+    fields:
+      - name: hero
+        label: Topo
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: rotulo_extra, label: Rótulo (complemento, só no computador), type: string }
+          - { name: titulo, label: Título, type: string, description: "Termine com ponto final: ele aparece em laranja." }
+          - { name: texto, label: Texto, type: text }
+          - { name: botao, label: Botão principal, type: string }
+          - { name: botao_secundario, label: Botão secundário, type: string }
+      - name: prova
+        label: Faixa +100
+        type: object
+        fields:
+          - { name: numero, label: Número, type: string }
+          - { name: destaque, label: Trecho em destaque, type: string }
+          - { name: texto, label: Continuação do texto, type: text }
+      - name: cases
+        label: Seção de cases
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+      - name: metodo
+        label: Método enne
+        type: object
+        fields:
+          - { name: texto, label: Texto, type: text }
+          - name: etapas
+            label: Etapas
+            type: object
+            list: { min: 1, max: 6 }
+            fields:
+              - { name: letra, label: Letra, type: string }
+              - { name: nome, label: Nome, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: entregas, label: Entregas, type: string }
+      - name: servicos
+        label: Serviços
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - name: grupos
+            label: Grupos
+            type: object
+            list: true
+            fields:
+              - { name: rotulo, label: Rótulo, type: string }
+              - { name: titulo, label: Título, type: string }
+              - { name: destaque, label: Destacar este grupo, type: boolean }
+              - name: itens
+                label: Serviços
+                type: object
+                list: true
+                fields:
+                  - { name: nome, label: Nome, type: string }
+                  - { name: texto, label: Descrição, type: text }
+                  - { name: preco, label: Preço (opcional), type: string }
+      - name: sobre
+        label: Sobre e manifesto
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: imagem, label: Imagem, type: image }
+          - { name: imagem_descricao, label: Descrição da imagem (acessibilidade), type: string }
+          - { name: manifesto, label: Parágrafos do manifesto, type: text, list: true }
+          - { name: assinatura, label: Assinatura, type: string }
+          - { name: cargo, label: Cargo, type: string }
+      - name: contato
+        label: Contato
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: disponibilidade, label: Aviso de agenda, type: string, description: "Deixe vazio para esconder." }
+          - { name: email, label: E-mail que recebe os formulários, type: string }
+          - { name: whatsapp, label: "WhatsApp (só números, com 55 e DDD)", type: string }
+          - { name: instagram, label: "Instagram (sem @)", type: string }
+      - name: seo
+        label: Google e compartilhamento
+        type: object
+        fields:
+          - { name: titulo, label: Título da aba, type: string }
+          - { name: descricao, label: Descrição no Google, type: text }
+          - { name: imagem, label: Imagem de compartilhamento (1200×630), type: image }
+
+  - name: cases
+    label: Cases
+    type: collection
+    path: content/cases
+    filename: "{primary}.json"
+    view:
+      primary: nome
+      fields: [nome, segmento, ordem, publicado]
+      sort: [ordem, nome]
+      default: { sort: ordem, order: asc }
+    fields:
+      - { name: nome, label: Nome do cliente, type: string, required: true }
+      - { name: ordem, label: Ordem na lista, type: number }
+      - { name: publicado, label: Publicado, type: boolean, default: true }
+      - { name: segmento, label: Segmento, type: string }
+      - { name: entrega, label: Entrega, type: string }
+      - { name: ano, label: Ano, type: string }
+      - { name: resumo, label: Resumo (aparece na lista e no topo do case), type: text }
+      - { name: capa, label: Imagem de capa, type: image, description: "Horizontal, de preferência 2400×1500 px." }
+      - { name: galeria, label: Galeria, type: image, options: { multiple: { max: 20 } } }
+      - { name: antes, label: Antes (comparador), type: image, description: "Opcional. Com Antes e Depois preenchidos, aparece o comparador." }
+      - { name: depois, label: Depois (comparador), type: image }
+      - { name: desafio, label: O desafio, type: text }
+      - { name: corpo, label: O que foi feito, type: rich-text }
+      - { name: resultado, label: Resultado, type: text }

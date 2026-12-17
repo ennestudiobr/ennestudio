@@ -1,45 +1,45 @@
 # ennestudio — site
 
-Site portfólio da ennestudio (Brand & Web Design), com formulário de contato e briefing completo.
-É um site estático, sem dependências e sem custo: hospedagem na Vercel e envio de formulários pelo FormSubmit.
+Site da ennestudio: <https://ennestudio.vercel.app>
+
+## Como editar (sem código)
+
+Textos, cases e imagens são editados pelo **Pages CMS**, gratuito:
+
+1. Entre em <https://app.pagescms.org> com a conta do GitHub que tem acesso a `ennestudiobr/ennestudio`.
+2. Na primeira vez, instale o app do Pages CMS no GitHub quando ele pedir e libere o repositório `ennestudio`.
+3. Abra o repositório. No menu da esquerda:
+   - **Textos do site**: topo, +100, Método enne, serviços, manifesto, contato, e-mail/WhatsApp/Instagram e a imagem de compartilhamento.
+   - **Cases**: crie, edite, reordene (campo *Ordem*) ou esconda (desmarque *Publicado*) cada projeto. Cada case tem capa, galeria, antes/depois (comparador), desafio, texto e resultado.
+   - **Media**: as imagens enviadas ficam em `assets/uploads/`.
+4. Clique em **Save**. A Vercel publica sozinha em cerca de 1 minuto.
+
+Imagens: prefira JPG ou WebP com até ~500 KB. Capa horizontal (ideal 2400×1500).
 
 ## Estrutura
 
-| Arquivo | O que é |
-| --- | --- |
-| `index.html` | Página principal: hero, prova, cases, Método enne, serviços, manifesto e formulário de contato |
-| `briefing.html` | Briefing completo (etapa Entender), para enviar ao cliente depois do projeto fechado. Fica em `/briefing` e não aparece no Google |
-| `assets/style.css` | Estilo do site (cores, fontes, layout) |
-| `assets/site.js` | Conteúdo dos cases, das etapas do método e dos serviços |
-| `assets/form.js` | Envio dos formulários (com rascunho salvo no navegador do cliente) |
-| `assets/config.js` | E-mail e WhatsApp que recebem os formulários |
-| `assets/*.svg` | Logo, símbolo e favicon extraídos do arquivo de identidade |
+| Caminho | O que é |
+|---|---|
+| `content/site.json` | Todos os textos do site |
+| `content/cases/*.json` | Um arquivo por case (o nome do arquivo vira o endereço `/cases/nome`) |
+| `templates/` | Formulário de contato e briefing |
+| `assets/` | CSS, JS, logos, imagens e `uploads/` |
+| `scripts/build.mjs` | Gera o site em `dist/` (a Vercel roda isso a cada publicação) |
+| `scripts/test.mjs` | Testes de computador e celular antes de publicar |
+| `.pages.yml` | Configuração do painel de edição |
 
-## Publicar na Vercel
-
-Em [vercel.com/new](https://vercel.com/new), importe este repositório e clique em Deploy. Não há build nem variáveis de ambiente. Cada push na branch `main` publica o site sozinho.
-
-## Como os formulários chegam
-
-Tudo gratuito e sem cadastro. A configuração fica em `assets/config.js`.
-
-- **E-mail:** pelo [FormSubmit](https://formsubmit.co). No primeiro envio chega ao e-mail configurado uma mensagem de ativação: clique em **Activate Form**. Depois disso cada formulário chega como e-mail, e o botão Responder vai direto para o cliente. Após ativar, o FormSubmit mostra um código aleatório que pode substituir o e-mail em `config.js`, para o endereço não ficar visível no código.
-- **WhatsApp:** preencha `whatsapp` em `config.js` (DDI + DDD, só números). Depois de enviar, o cliente vê um botão que abre o WhatsApp com as respostas prontas para o seu número.
-
-## Editar conteúdo
-
-- **Cases**: lista `cases` em `assets/site.js`. Para usar uma imagem, coloque o arquivo em `assets/cases/` e adicione `img: '/assets/cases/nome.jpg'` ao case.
-- **Textos**: direto no `index.html`.
-- **Preços**: lista `layers` em `assets/site.js`.
-
-## Atualizar sem cache
-
-Ao mudar `style.css` ou algum `.js`, troque o `?v=` desses arquivos no `index.html` e no `briefing.html` (por exemplo `?v=4`), para os navegadores baixarem a versão nova.
-
-## Testar localmente
-
-Abra o projeto com qualquer servidor estático, por exemplo:
+## Desenvolvimento
 
 ```bash
-npx serve .
+node scripts/build.mjs
 ```
+
+```bash
+node scripts/test.mjs
+```
+
+Os testes usam o Playwright instalado na máquina e simulam computador e iPhone (menu, Método, cases, formulário, páginas de case, 404 e rolagem lateral).
+
+## Formulários
+
+Os formulários enviam para o e-mail definido em **Textos do site → Contato**, via FormSubmit (gratuito). No primeiro envio chega um e-mail de ativação do FormSubmit: clique em **Activate Form**.
