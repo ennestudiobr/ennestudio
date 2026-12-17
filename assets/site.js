@@ -61,6 +61,17 @@ var EN = document.documentElement.lang === 'en';
     }
   });
 
+  // ---------- "e-mail" nunca quebra no hífen ----------
+  {
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => /e-mail/i.test(n.nodeValue) && !n.parentElement.closest('script,style,textarea,option,.nw') ? 1 : 2 });
+    const hits = []; while (tw.nextNode()) hits.push(tw.currentNode);
+    hits.forEach(n => {
+      const f = document.createDocumentFragment();
+      n.nodeValue.split(/(e-mail)/i).forEach((s, k) => { if (!s) return; if (k % 2) { const sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = s; f.appendChild(sp); } else f.appendChild(document.createTextNode(s)); });
+      n.replaceWith(f);
+    });
+  }
+
   // ---------- rolagem suave ----------
   let lenis = null;
   if (!calm && window.Lenis) {
@@ -177,11 +188,12 @@ var EN = document.documentElement.lang === 'en';
 {
   const box = document.querySelector('.dna[data-dna]');
   const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; } })();
+  if (box && !(gl && 'IntersectionObserver' in window)) box.classList.add('no3d');
   if (box && gl && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      import(box.dataset.dna).then(m => m.mount(box)).catch(() => {});
+      import(box.dataset.dna).then(m => m.mount(box)).catch(() => box.classList.add('no3d'));
     }, { rootMargin: '600px 0px' });
     io.observe(box);
   }

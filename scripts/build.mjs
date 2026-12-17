@@ -75,7 +75,7 @@ const T = {
     challenge: 'O desafio', done: 'O que foi feito', result: 'Resultado',
     before: 'Antes', after: 'Depois', beforeAfter: 'Antes e depois', drag: 'Arraste para comparar antes e depois',
     image: 'imagem', next: 'Próximo case', soonImg: 'Imagens em breve', cta: 'Tem um negócio assim?', caseTitle: 'Case ennestudio',
-    briefLabel: 'Método enne · Entender', briefDesc: 'Briefing de projeto da ennestudio.',
+    briefLabel: 'Método enne<span class="lx"> · Entender</span>', briefDesc: 'Briefing de projeto da ennestudio.',
     nfTitle: 'Página não encontrada', nfLabel: 'Erro 404', nfH: 'Essa página ainda não nasceu.',
     nfP: 'O endereço pode ter mudado ou nunca existiu. O resto do site está onde sempre esteve.', nfHome: 'Voltar ao início', seeCases: 'Ver cases',
   },
@@ -93,7 +93,7 @@ const T = {
     challenge: 'The challenge', done: 'What we did', result: 'Result',
     before: 'Before', after: 'After', beforeAfter: 'Before and after', drag: 'Drag to compare before and after',
     image: 'image', next: 'Next case', soonImg: 'Images coming soon', cta: 'Got a business like this?', caseTitle: 'ennestudio case',
-    briefLabel: 'enne Method · Explore', briefDesc: 'ennestudio project briefing.',
+    briefLabel: 'enne Method<span class="lx"> · Explore</span>', briefDesc: 'ennestudio project briefing.',
     nfTitle: 'Page not found', nfLabel: 'Error 404', nfH: "This page hasn't been born yet.",
     nfP: "The address may have changed or never existed. The rest of the site is right where it's always been.", nfHome: 'Back to home', seeCases: 'See cases',
   },
@@ -145,10 +145,8 @@ function layout(lang, { title, desc, image, path: pg, body, home = false, noinde
 <html lang="${t.html}">
 <head>
 <meta charset="utf-8">
-<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('enne-pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('pl');sessionStorage.setItem('enne-pl','1');setTimeout(function(){d.classList.remove('pl','pl-out')},7000)}}catch(e){}})(document.documentElement)</script>
-<link rel="preload" href="/assets/logo-claro.svg" as="image" type="image/svg+xml">
-<link rel="preload" href="/assets/simbolo-claro.svg" as="image" type="image/svg+xml">
-<link rel="preload" href="/assets/pl-logo-glow.webp" as="image" type="image/webp">
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('enne-pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('pl');sessionStorage.setItem('enne-pl','1');['/assets/logo-claro.svg','/assets/simbolo-claro.svg','/assets/pl-logo-glow.webp','/assets/pl-mark-glow.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});setTimeout(function(){d.classList.remove('pl','pl-out')},7000)}}catch(e){}})(document.documentElement)</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">

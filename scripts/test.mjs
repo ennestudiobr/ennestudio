@@ -271,6 +271,64 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   ok('imagem de compartilhamento sempre presente', /og:image" content="https:\/\/[^"]+\.(png|jpe?g|webp)"/.test(html));
 }
 
+// ---------------- varredura de layout em vários tamanhos ----------------
+{
+  const sizes = [[320, 568], [320, 640], [360, 740], [390, 664], [390, 844], [430, 932], [768, 1024], [1024, 768], [1280, 720], [1920, 1080], [2560, 1440]];
+  const bad = { overflow: [], cue: [], met: [], label: [], tap: [], dna: [] };
+  for (const [w, h] of sizes) {
+    const touch = w <= 1024 && h >= w;
+    const c = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch && w < 700 }); await c.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
+    const p = await c.newPage(); await p.goto(BASE + '/'); await p.waitForTimeout(400);
+    await settle(p); await noAnim(p);
+    const r = await p.evaluate(() => {
+      const ov = (a, b) => a && b && a.width && b.width && !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+      const cue = document.querySelector('.hero .cue'), cs = cue && getComputedStyle(cue).display !== 'none' ? cue.getBoundingClientRect() : null;
+      const btns = [...document.querySelectorAll('.hero .ctas .btn')].map(b => b.getBoundingClientRect());
+      const sig = document.querySelector('.metodo .head h2 .sig'); const i = sig.querySelector('i').getBoundingClientRect(), bb = sig.querySelector('b').getBoundingClientRect();
+      const dna = document.querySelector('.sobre .dna').getBoundingClientRect();
+      return { overflow: document.documentElement.scrollWidth - innerWidth, cue: !!cs && btns.some(b => ov(cs, b)), gap: bb.left - i.right, dnaLeft: dna.left };
+    });
+    if (r.overflow > 0) bad.overflow.push(`${w}x${h}:${r.overflow}`);
+    if (r.cue) bad.cue.push(`${w}x${h}`);
+    if (r.gap < 2) bad.met.push(`${w}x${h}:${r.gap.toFixed(1)}`);
+    if (w >= 2000 && r.dnaLeft < 40) bad.dna.push(`${w}x${h}:${Math.round(r.dnaLeft)}`);
+    if (touch) {
+      const small = await p.evaluate(() => [...document.querySelectorAll('footer nav a, footer .top-link, .top nav a')].filter(a => getComputedStyle(a).display !== 'none' && a.getBoundingClientRect().width && a.getBoundingClientRect().height < 40).map(a => a.textContent.trim()));
+      if (small.length) bad.tap.push(`${w}x${h}:${small.join(',')}`);
+    }
+    if (w <= 400) {
+      await p.goto(BASE + '/briefing'); await p.waitForTimeout(300);
+      const lab = await p.$eval('.top-label', e => e.scrollWidth <= e.clientWidth + 1);
+      if (!lab) bad.label.push(`${w}x${h}`);
+    }
+    await c.close();
+  }
+  {
+    const c = await browser.newContext({ viewport: { width: 320, height: 640 } }); await c.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
+    const p = await c.newPage(); await p.goto(BASE + '/briefing'); await p.waitForTimeout(400);
+    const broken = await p.evaluate(() => [...document.querySelectorAll('.nw')].filter(s => s.getClientRects().length > 1).length + (document.querySelectorAll('.nw').length ? 0 : 99));
+    ok('"e-mail" não quebra no hífen', broken === 0, broken);
+    await c.close();
+  }
+  ok('varredura: nenhuma rolagem lateral em 11 tamanhos de tela', !bad.overflow.length, bad.overflow.join(' '));
+  ok('varredura: "Role" nunca cobre os botões do topo', !bad.cue.length, bad.cue.join(' '));
+  ok('varredura: "Método" e "enne" com espaço entre si', !bad.met.length, bad.met.join(' '));
+  ok('varredura: rótulo do briefing cabe inteiro no celular pequeno', !bad.label.length, bad.label.join(' '));
+  ok('varredura: links do rodapé e da navegação com área de toque ≥ 40px em telas de toque', !bad.tap.length, bad.tap.join(' '));
+  ok('varredura: DNA não encosta na borda em telas muito largas', !bad.dna.length, bad.dna.join(' '));
+}
+
+// ---------------- downloads só quando necessários ----------------
+{
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await c.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
+  const p = await c.newPage(); const got = []; p.on('request', r => got.push(r.url()));
+  await p.goto(BASE + '/'); await p.waitForTimeout(1200);
+  ok('sem pré-carregamento, não baixa os arquivos dele', !got.some(u => /pl-(logo|mark)-glow/.test(u)), got.filter(u => /glow/.test(u)).join(' '));
+  await p.$eval('.dna', e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(1500);
+  ok('com 3D, não baixa a imagem reserva do DNA', !got.some(u => /dna-poster/.test(u)));
+  await c.close();
+}
+
 // ---------------- pré-carregamento ----------------
 {
   for (const [label, opt] of [['computador', { viewport: { width: 1440, height: 900 } }], ['celular', { ...devices['iPhone 13'], deviceScaleFactor: 1 }]]) {
@@ -278,7 +336,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
     await p.goto(BASE + '/'); await p.waitForTimeout(400);
     const during = await p.evaluate(() => ({ pl: document.documentElement.classList.contains('pl'), vis: getComputedStyle(document.querySelector('.pl-screen')).display !== 'none', heroIn: document.querySelector('.hero .split').classList.contains('in'), mask: getComputedStyle(document.querySelector('.pl-logo .pl-shape')).maskImage || getComputedStyle(document.querySelector('.pl-logo .pl-shape')).webkitMaskImage }));
     ok(`pré-carregamento (${label}): logo na tela e conteúdo esperando`, during.pl && during.vis && !during.heroIn && /logo-claro\.svg/.test(during.mask), JSON.stringify(during));
-    const pl = await p.evaluate(async () => { const h = document.querySelector('.pl-logo .pl-halo'), m = document.querySelector('.pl-mark'); const g = getComputedStyle(h).maskImage || getComputedStyle(h).webkitMaskImage; const ok = await new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = '/assets/pl-logo-glow.webp'; }); return { g, ok, filter: getComputedStyle(h).filter, mark: m.getBoundingClientRect().width }; });
+    const pl = await p.evaluate(async () => { const h = document.querySelector('.pl-logo .pl-halo'), m = document.querySelector('.pl-mark'); const g = getComputedStyle(h).maskImage || getComputedStyle(h).webkitMaskImage; const ok = await new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = '/assets/pl-logo-glow.webp'; }); return { g, ok, filter: getComputedStyle(h).filter, mark: m.offsetWidth }; });
     ok(`pré-carregamento (${label}): brilho por máscara pronta, sem filtro CSS (funciona no iPhone)`, /pl-logo-glow\.webp/.test(pl.g) && pl.ok && pl.filter === 'none', JSON.stringify(pl));
     ok(`pré-carregamento (${label}): símbolo em tamanho visível`, pl.mark >= 56, pl.mark);
     if (label === 'computador' && SHOTS) { await p.waitForTimeout(1300); await shot(p, 'preload'); }
