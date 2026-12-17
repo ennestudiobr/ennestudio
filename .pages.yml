@@ -16,6 +16,15 @@ content:
         fields:
           - { name: rotulo, label: Rótulo, type: string }
           - { name: rotulo_extra, label: Rótulo (complemento, só no computador), type: string }
+          - name: paises
+            label: Países com projetos (bandeiras ao lado do rótulo)
+            type: select
+            list: true
+            options:
+              values:
+                - { value: br, label: Brasil }
+                - { value: de, label: Alemanha }
+                - { value: pt, label: Portugal }
           - { name: titulo, label: Título, type: string, description: "Termine com ponto final: ele aparece em laranja." }
           - { name: texto, label: Texto, type: text }
           - { name: botao, label: Botão principal, type: string }
@@ -78,6 +87,7 @@ content:
           - { name: imagem, label: Imagem, type: image }
           - { name: imagem_descricao, label: Descrição da imagem (acessibilidade), type: string }
           - { name: manifesto, label: Parágrafos do manifesto, type: text, list: true }
+          - { name: foto, label: Sua foto (quadrada; aparece em círculo ao lado do nome), type: image }
           - { name: assinatura, label: Assinatura, type: string }
           - { name: cargo, label: Cargo, type: string }
       - name: contato

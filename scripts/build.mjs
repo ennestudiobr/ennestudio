@@ -141,6 +141,20 @@ ${body}
 }
 
 // ---------- página inicial ----------
+// bandeiras em círculo (ao lado do rótulo do topo)
+const FLAGS = {
+  br: ['no Brasil', '<rect width="24" height="24" fill="#229e45"/><path d="M12 4.2 21.6 12 12 19.8 2.4 12z" fill="#f8e509"/><circle cx="12" cy="12" r="4.3" fill="#2b49a3"/><path d="M7.9 11.1c2.8-.5 5.6.1 8 1.7" stroke="#fff" stroke-width=".9" fill="none"/>'],
+  de: ['na Alemanha', '<rect width="24" height="8" fill="#000"/><rect y="8" width="24" height="8" fill="#dd0000"/><rect y="16" width="24" height="8" fill="#ffce00"/>'],
+  pt: ['em Portugal', '<rect width="24" height="24" fill="#ff0000"/><rect width="9.6" height="24" fill="#006600"/><circle cx="9.6" cy="12" r="3.6" fill="#ffcc00"/><circle cx="9.6" cy="12" r="2.1" fill="#ff0000"/>'],
+};
+function flags(list) {
+  const items = (list || []).filter(c => FLAGS[c]);
+  if (!items.length) return '';
+  const names = items.map(c => FLAGS[c][0]);
+  const label = `Projetos ${names.length > 1 ? names.slice(0, -1).join(', ') + ' e ' + names.at(-1) : names[0]}`;
+  return `<span class="flags" role="img" aria-label="${label}" title="${label}">${items.map(c => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLAGS[c][1]}</svg>`).join('')}</span>`;
+}
+
 function home() {
   const h = site.hero, pr = site.prova, m = site.metodo, s = site.servicos, so = site.sobre, c = site.contato;
   const caseRows = cases.map((k, i) => `
@@ -161,7 +175,7 @@ function home() {
   const body = `
   <section class="hero">
     <div class="wrap">
-      <p class="label kicker"><span>${esc(h.rotulo)}</span>${has(h.rotulo_extra) ? `<span class="extra"><span class="sep" aria-hidden="true"> · </span>${esc(h.rotulo_extra)}</span>` : ''}</p>
+      <p class="label kicker">${flags(h.paises)}<span>${esc(h.rotulo)}</span>${has(h.rotulo_extra) ? `<span class="extra"><span class="sep" aria-hidden="true"> · </span>${esc(h.rotulo_extra)}</span>` : ''}</p>
       <h1 class="split">${split(h.titulo)}</h1>
       <p class="lead">${esc(h.texto)}</p>
       <div class="ctas">
@@ -222,7 +236,7 @@ function home() {
         <p class="label">${esc(so.rotulo)}</p>
         <h2 class="split">${split(so.titulo)}</h2>
         ${(so.manifesto || []).map((t, i) => `<p${i === 0 ? ' class="first"' : ''}>${esc(t)}</p>`).join('\n        ')}
-        <div class="sign"><b>${esc(so.assinatura)}</b><span>${esc(so.cargo)}</span></div>
+        <div class="sign"><span class="avatar">${has(so.foto) ? `<img src="${esc(so.foto)}" alt="${esc(so.assinatura)}" width="64" height="64" loading="lazy">` : '<i aria-hidden="true"></i>'}</span><div><b>${esc(so.assinatura)}</b><span>${esc(so.cargo)}</span></div></div>
       </div>
     </div>
   </section>
