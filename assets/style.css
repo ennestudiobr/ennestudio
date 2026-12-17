@@ -473,7 +473,13 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
 /* ---------- DNA 3D (seção Sobre) ----------
    Computador: fixo na coluna esquerda do início do manifesto até logo abaixo da assinatura.
    Celular: acima do texto, nunca atrás dele. */
-.sobre{overflow:clip}
+.sobre{position:relative;overflow-x:clip}
+/* seta pequena na passagem para a seção Sobre, onde o efeito começa */
+.sec-cue{position:absolute;left:50%;top:0;z-index:3;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:var(--bg);color:var(--ink-2);transform:translate(-50%,-50%);transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.sec-cue svg{width:16px;height:16px;animation:cueBob 2.4s var(--ease) infinite}
+.sec-cue:hover,.sec-cue:focus-visible{color:var(--orange);border-color:rgba(255,138,0,.5)}
+@keyframes cueBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.sec-cue svg{animation:none}}
 .sobre .grid{align-items:start}
 .sobre .dna{position:sticky;top:0;height:100vh;height:100svh;min-height:0;background:url(/assets/dna-poster.webp) center/contain no-repeat;z-index:0}
 .sobre .dna.live{background:none}
@@ -484,6 +490,6 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
 @media (min-width:901px){.sobre .txt{padding-top:calc(var(--section) + 12vh);padding-bottom:var(--s7)}}
 @media (max-width:900px){
   .sobre .grid{display:block}
-  .sobre .dna{position:relative;height:72vh;height:72svh}
+  .sobre .dna{position:relative;height:46vh;height:46svh}
   .sobre .txt{padding-top:var(--s4)}
 }

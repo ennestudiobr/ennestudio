@@ -60,7 +60,7 @@ O site tem português (raiz, `/`) e inglês (`/en/`). A troca fica na navbar (PT
 
 ## DNA 3D (seção Sobre)
 
-O DNA é uma hélice de vidro laranja translúcido em 3D (three.js), com poeira de luz, brilho volumétrico e feixes suaves, sem fundo próprio. No computador ele fica fixo na coluna esquerda da seção Sobre, do início do manifesto até logo abaixo da assinatura, e gira com a rolagem. No celular fica acima do texto, nunca atrás dele. O arquivo `assets/dna.js` é gerado a partir de `scripts/dna/dna.src.js` e só carrega quando a pessoa chega perto da seção. Com "reduzir movimento" ativado, ele fica parado.
+O DNA é uma hélice horizontal de vidro laranja translúcido em 3D (three.js), com pouca poeira de luz, brilho volumétrico e feixes suaves, sem fundo próprio. Uma seta pequena marca a passagem para a seção. No computador ele fica fixo na coluna esquerda da seção Sobre, do início do manifesto até logo abaixo da assinatura, e gira com a rolagem. No celular fica acima do texto, nunca atrás dele. O arquivo `assets/dna.js` é gerado a partir de `scripts/dna/dna.src.js` e só carrega quando a pessoa chega perto da seção. Com "reduzir movimento" ativado, ele fica parado.
 
 Em aparelhos sem 3D aparece uma imagem estática do próprio DNA, com fundo transparente (`assets/dna-poster.webp`).
 

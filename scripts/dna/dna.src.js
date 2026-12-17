@@ -30,8 +30,10 @@ const GFRAG = /* glsl */`
     float s2 = pow(max(dot(n, normalize(l2 + v)), 0.), 36.);
     vec3 irid = .5 + .5 * cos(6.2831 * (f * 1.3 + vY * .05 + vec3(0., .33, .67)));
     float band = .5 + .5 * sin(vY * 1.4 - uTime * 1.2);
-    vec3 col = uTint * (.35 + f * 2.1) + uHot * band * .35 + irid * f * .35 + vec3(1., .96, .9) * (s1 * 2.2 + s2 * .8);
-    float a = (.1 + f * .9 + s1 * .9 + s2 * .35 + band * .06) * uOpacity;
+    vec3 r = reflect(-v, n);
+    float strip = smoothstep(.9, .94, r.y) * (1. - smoothstep(.97, .995, r.y)) + smoothstep(.95, .985, -r.x) * .5 + smoothstep(.96, .99, r.x) * .35;
+    vec3 col = uTint * (.3 + f * 2.2) + uHot * band * .25 + irid * f * .55 + vec3(1., .97, .92) * (s1 * 2.4 + s2 * .9 + strip * .7);
+    float a = (.05 + f * .85 + s1 * .95 + s2 * .4 + strip * .3 + band * .04) * uOpacity;
     gl_FragColor = vec4(col, clamp(a, 0., 1.));
   }`;
 
@@ -86,7 +88,7 @@ export function mount(box) {
 
   // faixas de vidro (achatadas, voltadas para fora, como na referência)
   const ribbon = ph => {
-    const SEG = 260, RAD = 24, w = 0.26, h = 0.055, pos = [], idx = [];
+    const SEG = 320, RAD = 28, w = 0.3, h = 0.06, pos = [], idx = [];
     for (let i = 0; i <= SEG; i++) {
       const t = i / SEG, c = at(t, ph), a = ang(t) + ph;
       const N = new Vector3(Math.cos(a), 0, Math.sin(a));
@@ -111,10 +113,10 @@ export function mount(box) {
   for (let i = 1; i < RUNGS; i++) {
     const t = i / RUNGS, a = at(t, 0), b = at(t, Math.PI);
     const dir = b.clone().sub(a), len = dir.length(), mid = a.clone().add(b).multiplyScalar(0.5);
-    const c = new CylinderGeometry(0.04, 0.04, len * 0.86, 16, 1, true);
+    const c = new CylinderGeometry(0.05, 0.05, len * 0.86, 20, 1, true);
     c.applyMatrix4(new Matrix4().compose(mid, new Quaternion().setFromUnitVectors(up, dir.normalize()), new Vector3(1, 1, 1)));
     rods.push(c.toNonIndexed());
-    for (const e of [a.clone().lerp(b, 0.07), b.clone().lerp(a, 0.07)]) { const s = new SphereGeometry(0.065, 16, 12); s.translate(e.x, e.y, e.z); rods.push(s.toNonIndexed()); }
+    for (const e of [a.clone().lerp(b, 0.07), b.clone().lerp(a, 0.07)]) { const s = new SphereGeometry(0.08, 20, 14); s.translate(e.x, e.y, e.z); rods.push(s.toNonIndexed()); }
   }
   for (const g of rods) g.deleteAttribute('uv');
 
@@ -127,9 +129,9 @@ export function mount(box) {
   const P = [], S = [], SEED = [];
   const dust = (v, s) => { P.push(v.x, v.y, v.z); S.push(s); SEED.push(Math.random()); };
   const rnd = k => (Math.random() - 0.5) * k;
-  for (const ph of [0, Math.PI]) for (let i = 0; i < 2600; i++) { const t = Math.random(), c = at(t, ph); dust(c.add(new Vector3(rnd(0.5), rnd(0.3), rnd(0.5))), 0.3 + Math.random() * 0.8); }
-  for (let i = 1; i < RUNGS; i++) { const t = i / RUNGS, a = at(t, 0), b = at(t, Math.PI); for (let k = 0; k < 40; k++) dust(a.clone().lerp(b, Math.random()).add(new Vector3(rnd(0.12), rnd(0.12), rnd(0.12))), 0.25 + Math.random() * 0.4); }
-  for (let i = 0; i < 260; i++) dust(new Vector3(rnd(5), rnd(H * 1.05), rnd(4)), 0.2 + Math.random() * 0.5);
+  for (const ph of [0, Math.PI]) for (let i = 0; i < 520; i++) { const t = Math.random(), c = at(t, ph); dust(c.add(new Vector3(rnd(0.55), rnd(0.35), rnd(0.55))), 0.25 + Math.random() * 0.6); }
+  for (let i = 1; i < RUNGS; i++) { const t = i / RUNGS, a = at(t, 0), b = at(t, Math.PI); for (let k = 0; k < 6; k++) dust(a.clone().lerp(b, Math.random()).add(new Vector3(rnd(0.12), rnd(0.12), rnd(0.12))), 0.25 + Math.random() * 0.4); }
+  for (let i = 0; i < 70; i++) dust(new Vector3(rnd(5), rnd(H * 1.05), rnd(4)), 0.2 + Math.random() * 0.4);
   const pg = new BufferGeometry();
   pg.setAttribute('position', new Float32BufferAttribute(P, 3));
   pg.setAttribute('aSize', new Float32BufferAttribute(S, 1));
@@ -141,7 +143,7 @@ export function mount(box) {
   for (const ph of [0, Math.PI]) for (let i = 0; i <= 70; i++) { const c = at(i / 70, ph); G.push(c.x, c.y, c.z); GS.push(1); GSEED.push(Math.random()); }
   const gg = new BufferGeometry();
   gg.setAttribute('position', new Float32BufferAttribute(G, 3)); gg.setAttribute('aSize', new Float32BufferAttribute(GS, 1)); gg.setAttribute('aSeed', new Float32BufferAttribute(GSEED, 1));
-  const GU = { uTime: U.uTime, uPR: PU.uPR, uSize: { value: 95 }, uA: { value: ORANGE }, uK: { value: 0.1 } };
+  const GU = { uTime: U.uTime, uPR: PU.uPR, uSize: { value: 95 }, uA: { value: ORANGE }, uK: { value: 0.075 } };
   helix.add(new Points(gg, new ShaderMaterial({ uniforms: GU, vertexShader: PVERT, fragmentShader: PFRAG, transparent: true, depthWrite: false, blending: AdditiveBlending })));
 
   // feixes de luz atrás da hélice, bem sutis
@@ -150,14 +152,16 @@ export function mount(box) {
     const m = new Mesh(new PlaneGeometry(w, H * 1.6), new ShaderMaterial({ uniforms: { uA: { value: HOT }, uO: { value: o } }, vertexShader: RVERT, fragmentShader: RFRAG, transparent: true, depthWrite: false, blending: AdditiveBlending }));
     m.position.set(x, 0, -2.5); m.rotation.z = rz; rays.add(m);
   }
-  scene.add(rays, helix);
+  const axis = new Group(); axis.rotation.z = Math.PI / 2 - 0.14; axis.add(rays, helix);   // hélice deitada (horizontal)
+  scene.add(axis);
 
   // ---------- tamanho, rolagem, mouse ----------
   const size = () => {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     const k = Math.tan((camera.fov * Math.PI) / 360);
-    camera.position.z = Math.max((H * 0.56) / k, (R * 2.2) / k / camera.aspect);
+    camera.position.z = Math.max((H * 0.56) / k / camera.aspect, (R * 2.6) / k);   // cabe na largura
+    PU.uSize.value = w < 700 ? 8 : 13;   // menos brilho de partículas em telas pequenas
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(size).observe(box); size();
@@ -176,8 +180,8 @@ export function mount(box) {
     mx += (tmx - mx) * 0.04;
     U.uTime.value = t;
     helix.rotation.y = progress * Math.PI * 2.6 + t * 0.12 + mx * 0.5;
-    helix.rotation.z = 0.12 + mx * 0.05;
-    helix.position.y = Math.sin(t * 0.5) * 0.12;
+    helix.position.x = Math.sin(t * 0.5) * 0.1;
+    axis.rotation.x = mx * 0.15;
     rays.rotation.z = Math.sin(t * 0.2) * 0.05 + progress * 0.2;
     renderer.render(scene, camera);
     if (visible && !calm) raf = requestAnimationFrame(frame);

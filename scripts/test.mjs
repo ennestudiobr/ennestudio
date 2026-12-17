@@ -227,6 +227,8 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   const tops = [];
   for (const f of [0.15, 0.45]) { await page.evaluate(y => window.enneLenis ? window.enneLenis.scrollTo(y, { immediate: true }) : scrollTo(0, y), sob.top + (sob.h - 900) * f); await page.waitForTimeout(400); tops.push(await page.$eval('.dna', e => Math.round(e.getBoundingClientRect().top))); }
   ok('DNA fica fixo na seção enquanto o texto rola', tops.every(x => x === 0) && sob.h > 1000, `${tops} / seção ${sob.h}px`);
+  const cue = await page.$eval('.sobre .sec-cue', e => { const r = e.getBoundingClientRect(), s = e.parentElement.getBoundingClientRect(); return { mid: Math.round(r.top + r.height / 2 - s.top), w: r.width, href: e.getAttribute('href') }; });
+  ok('seta pequena na passagem para a seção Sobre', Math.abs(cue.mid) <= 1 && cue.w >= 40 && cue.href === '#sobre', JSON.stringify(cue));
   ok('DNA sem fundo próprio (transparente)', await page.$eval('.dna', e => getComputedStyle(e).backgroundImage === 'none' && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)'));
   ok('sem erros de JavaScript nas páginas em inglês', errs.length === 0, errs.join(' | '));
   await ctx.close();

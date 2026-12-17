@@ -67,7 +67,7 @@ const T = {
     nav: [['cases', 'Cases'], ['metodo', 'Método'], ['servicos', 'Serviços'], ['sobre', 'Sobre']],
     talk: 'Vamos conversar', menu: 'Menu', contact: 'Contato', footNav: 'Rodapé', mainNav: 'Principal',
     rights: 'Todos os direitos reservados.', clock: 'Horário de Brasília', country: 'Brasil', top: 'Voltar ao topo',
-    langLabel: 'Idioma', scroll: 'Role', scrollTo: 'Rolar para os cases',
+    langLabel: 'Idioma', scroll: 'Role', toAbout: 'Ir para o manifesto', scrollTo: 'Rolar para os cases',
     allProjects: 'Ver todos os projetos', fullProject: 'Ver projeto completo', soon: 'Portfólio completo em preparação',
     method: 'Método', methodSteps: 'Etapas do Método enne', email: 'Prefere e-mail?', copy: 'Copiar',
     flagsIn: 'Projetos', and: 'e', flags: { br: 'no Brasil', de: 'na Alemanha', pt: 'em Portugal' },
@@ -85,7 +85,7 @@ const T = {
     nav: [['cases', 'Cases'], ['metodo', 'Method'], ['servicos', 'Services'], ['sobre', 'About']],
     talk: "Let's talk", menu: 'Menu', contact: 'Contact', footNav: 'Footer', mainNav: 'Main',
     rights: 'All rights reserved.', clock: 'Brasília time', country: 'Brazil', top: 'Back to top',
-    langLabel: 'Language', scroll: 'Scroll', scrollTo: 'Scroll to the cases',
+    langLabel: 'Language', scroll: 'Scroll', toAbout: 'Go to the manifesto', scrollTo: 'Scroll to the cases',
     allProjects: 'See all projects', fullProject: 'See the full project', soon: 'Full portfolio coming soon',
     method: 'Method', methodSteps: 'Stages of the enne Method', email: 'Prefer email?', copy: 'Copy',
     flagsIn: 'Projects in', and: 'and', flags: { br: 'Brazil', de: 'Germany', pt: 'Portugal' },
@@ -312,6 +312,7 @@ function home(lang) {
   </section>
 
   <section class="sobre" id="sobre">
+    <a class="sec-cue" href="#sobre" aria-label="${t.toAbout}"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.4"/></svg></a>
     <div class="grid">
       <div class="img dna" role="img" aria-label="${esc(so.imagem_descricao)}" data-dna="/assets/dna.js?v=${v}"></div>
       <div class="txt">
