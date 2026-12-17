@@ -1,9 +1,4 @@
 {
-  "seo": {
-    "titulo": "ennestudio — Brand & Web Design",
-    "descricao": "Estúdio de branding para negócios de autocuidado e marcas modernas. Identidade visual, sites e presença de marca pelo Método enne.",
-    "imagem": "/assets/og.png"
-  },
   "hero": {
     "rotulo": "Estúdio de branding",
     "rotulo_extra": "Brand & Web Design",
@@ -24,8 +19,7 @@
   },
   "cases": {
     "titulo": "Cases",
-    "texto": "Negócios que já eram bons e precisavam que a imagem contasse isso.",
-    "behance": ""
+    "texto": "Negócios que já eram bons e precisavam que a imagem contasse isso."
   },
   "metodo": {
     "texto": "Quatro etapas entre entender um negócio e entregar uma marca pronta para ser usada. O logo é a última coisa a aparecer.",
@@ -68,8 +62,7 @@
           },
           {
             "nome": "Branding completo",
-            "texto": "O Método enne completo: estratégia, identidade, manual de marca e aplicações.",
-            "preco": ""
+            "texto": "O Método enne completo: estratégia, identidade, manual de marca e aplicações."
           }
         ]
       },
@@ -80,13 +73,11 @@
         "itens": [
           {
             "nome": "Site institucional",
-            "texto": "A identidade aplicada num site pensado para apresentar o negócio e gerar contato.",
-            "preco": ""
+            "texto": "A identidade aplicada num site pensado para apresentar o negócio e gerar contato."
           },
           {
             "nome": "Páginas e landing pages",
-            "texto": "Para lançamentos, serviços específicos e campanhas.",
-            "preco": ""
+            "texto": "Para lançamentos, serviços específicos e campanhas."
           }
         ]
       },
@@ -97,18 +88,15 @@
         "itens": [
           {
             "nome": "Social media mensal",
-            "texto": "Posts, carrosséis e direção de arte do perfil.",
-            "preco": ""
+            "texto": "Posts, carrosséis e direção de arte do perfil."
           },
           {
             "nome": "Papelaria e embalagens",
-            "texto": "A identidade aplicada em materiais físicos.",
-            "preco": ""
+            "texto": "A identidade aplicada em materiais físicos."
           },
           {
             "nome": "Consultoria",
-            "texto": "Acompanhamento da aplicação e da evolução da marca.",
-            "preco": ""
+            "texto": "Acompanhamento da aplicação e da evolução da marca."
           }
         ]
       }
@@ -119,21 +107,22 @@
     "titulo": "Manifesto",
     "imagem_descricao": "Hélice de DNA em vidro âmbar sobre fundo escuro com brilho laranja",
     "manifesto": [
-      "Tem negócio que é muito melhor do que parece. Quem já é cliente sabe. Quem olha de fora ainda não percebeu.",
+      "Tem negócio que é muito melhor do que parece.",
       "Meu trabalho é diminuir essa distância. Começo ouvindo a história de quem está por trás, porque é nela, quase sempre num detalhe que o próprio dono já nem repara, que a marca nasce.",
       "O logo é a última coisa que eu desenho. Quando ele chega, cada decisão já tem motivo.",
       "Sou eu do primeiro contato ao arquivo final. Se o seu negócio já é bom e a imagem ainda não conta isso, vamos conversar."
     ],
-    "foto": "",
     "assinatura": "Alesandro do Nascimento Lopes",
-    "cargo": "Diretor criativo, ennestudio"
+    "cargo": "Diretor Criativo, ennestudio"
   },
   "contato": {
     "titulo": "Vamos conversar sobre a sua marca?",
     "texto": "Leva uns três minutos. Eu leio cada resposta pessoalmente e volto a falar com você pelo contato que deixar.",
     "disponibilidade": "Agenda aberta para novos projetos",
-    "email": "contatoennestudio@gmail.com",
-    "whatsapp": "",
-    "instagram": ""
+    "email": "contatoennestudio@gmail.com"
+  },
+  "seo": {
+    "titulo": "ennestudio — Brand & Web Design",
+    "descricao": "Estúdio de branding para negócios de autocuidado e marcas modernas. Identidade visual, sites e presença de marca pelo Método enne."
   }
 }
