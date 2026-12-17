@@ -230,6 +230,8 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   ok('sem linha nem seta entre Serviços e Sobre', !(await page.$('#sobre .sec-cue, #servicos .sec-cue')) && (await page.$eval('#sobre', e => getComputedStyle(e).borderTopWidth)) === '0px');
   {
     const cue = await page.$eval('#contato .sec-cue', e => { const r = e.getBoundingClientRect(), s = e.closest('section').getBoundingClientRect(); return { mid: r.top + r.height / 2 - s.top, cx: r.left + r.width / 2, w: innerWidth, path: e.querySelector('path').getAttribute('d'), line: getComputedStyle(e.closest('section')).borderTopWidth }; });
+    const st = await page.$eval('#contato .sec-cue', e => ({ svgAnim: getComputedStyle(e.querySelector('svg')).animationName, glass: getComputedStyle(e).backdropFilter, spin: getComputedStyle(e, '::before').animationName }));
+    ok('seta parada, círculo de vidro com cores girando', st.svgAnim === 'none' && /blur/.test(st.glass) && st.spin === 'cueSpin', JSON.stringify(st));
     ok('seta V e linha entre Manifesto e Formulário', Math.abs(cue.mid) < 2 && Math.abs(cue.cx - cue.w / 2) < 2 && !/v10/.test(cue.path) && cue.line === '1px');
   }
   ok('DNA sem fundo próprio (transparente)', await page.$eval('.dna', e => getComputedStyle(e).backgroundImage === 'none' && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)'));

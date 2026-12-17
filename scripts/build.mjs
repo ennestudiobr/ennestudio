@@ -326,7 +326,7 @@ function home(lang) {
   </section>
 
   <section class="contato" id="contato">
-    <a class="sec-cue" href="#contato" aria-label="${t.toForm}"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="sec-cue" href="#contato" aria-label="${t.toForm}"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 5.75l4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap">
       <div class="head">
         <div>
