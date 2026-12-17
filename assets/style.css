@@ -214,7 +214,7 @@ section{padding:var(--section) 0}
 @media(max-width:960px){.layers{grid-template-columns:1fr}}
 
 /* sobre */
-.sobre{padding:0;border-top:1px solid var(--line);overflow-x:clip}
+.sobre{padding:0;overflow-x:clip}
 .sobre .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .sobre .img{background:center/cover no-repeat;min-height:560px}
 .sobre .txt{padding:var(--section) var(--gutter);max-width:680px;display:flex;flex-direction:column;gap:var(--s3)}
@@ -474,12 +474,6 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
    Computador: fixo na coluna esquerda do início do manifesto até logo abaixo da assinatura.
    Celular: acima do texto, nunca atrás dele. */
 .sobre{position:relative;overflow-x:clip}
-/* seta pequena na passagem para a seção Sobre, onde o efeito começa */
-.sec-cue{position:absolute;left:50%;top:0;z-index:3;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:var(--bg);color:var(--ink-2);transform:translate(-50%,-50%);transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
-.sec-cue svg{width:16px;height:16px;animation:cueBob 2.4s var(--ease) infinite}
-.sec-cue:hover,.sec-cue:focus-visible{color:var(--orange);border-color:rgba(255,138,0,.5)}
-@keyframes cueBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
-@media (prefers-reduced-motion:reduce){.sec-cue svg{animation:none}}
 .sobre .grid{align-items:start}
 .sobre .dna{position:sticky;top:0;height:100vh;height:100svh;min-height:0;background:url(/assets/dna-poster.webp) center/contain no-repeat;z-index:0}
 .sobre .dna.live{background:none}
