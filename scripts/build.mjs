@@ -175,7 +175,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${T[l].html}" href="${SITE_URL
 
 <header class="top${headerLabel ? ' dark' : ''}" id="top">
   <div class="wrap">
-    <a class="brand" href="${home ? '#' : homeUrl(lang)}" aria-label="ennestudio, ${home ? t.home : t.goHome}"><img src="/assets/simbolo-claro.svg" alt="" width="40" height="22"></a>
+    <a class="brand" href="${homeUrl(lang)}" aria-label="ennestudio, ${home ? t.home : t.goHome}"><img src="/assets/simbolo-claro.svg" alt="" width="40" height="22"></a>
     ${headerLabel ? `<span class="label top-label">${headerLabel}</span>${switcher}` : `<nav aria-label="${t.mainNav}">${t.nav.map(([id, n]) => `<a href="${p}#${id}">${n}</a>`).join('')}</nav>
     ${switcher}
     <a class="btn" href="${p}#contato">${t.talk}</a>
@@ -194,7 +194,7 @@ ${body}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="${home ? '#' : homeUrl(lang)}" aria-label="ennestudio, ${home ? t.home : t.goHome}"><img src="/assets/logo-claro.svg" alt="ennestudio Creative Lab" width="120" height="29"></a>
+    <a class="brand" href="${homeUrl(lang)}" aria-label="ennestudio, ${home ? t.home : t.goHome}"><img src="/assets/logo-claro.svg" alt="ennestudio Creative Lab" width="120" height="29"></a>
     <nav aria-label="${t.footNav}">${t.nav.map(([id, n]) => `<a href="${p}#${id}">${n}</a>`).join('')}<a href="${p}#contato">${t.contact}</a>${ig}</nav>
     <div class="legal">
       <span>© <span data-year>${year}</span> ennestudio. ${t.rights}</span>

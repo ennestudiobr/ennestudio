@@ -302,6 +302,19 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
     ok('link com âncora de fora ainda leva à seção e limpa o endereço', arr.h === '' && arr.top >= 0 && arr.top < 140, JSON.stringify(arr));
     await c.close();
   }
+  {
+    const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await c.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
+    const p = await c.newPage(); await p.goto(BASE + '/#sobre'); await p.waitForTimeout(2000);
+    await p.click('.top .brand'); await p.waitForTimeout(1800);
+    const s = await p.evaluate(() => ({ url: location.pathname + location.hash, y: scrollY }));
+    await p.reload(); await p.waitForTimeout(1200);
+    const y2 = await p.evaluate(() => scrollY);
+    ok('ícone da navegação: volta ao topo, endereço da home e recarrega no topo', s.url === '/' && s.y < 5 && y2 < 5, JSON.stringify({ ...s, y2 }));
+    await p.goto(BASE + '/cases/' + cases[0]); await p.waitForTimeout(800);
+    await p.click('.top .brand'); await p.waitForURL(BASE + '/'); await p.waitForTimeout(800);
+    ok('ícone na página de case leva à home, no topo', (await p.evaluate(() => location.pathname + location.hash)) === '/' && (await p.evaluate(() => scrollY)) < 5);
+    await c.close();
+  }
   const r = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const rp = await r.newPage();
   await rp.goto(BASE + '/');
   ok('pré-carregamento desligado com "reduzir movimento"', !(await rp.evaluate(() => document.documentElement.classList.contains('pl'))));

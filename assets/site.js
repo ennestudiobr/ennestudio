@@ -81,6 +81,14 @@ var EN = document.documentElement.lang === 'en';
     const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
     const href = a.getAttribute('href');
     let id = null;
+    // o ícone/logo sempre leva ao início: na própria home, sobe até o topo e limpa o endereço
+    if (a.classList.contains('brand') && a.pathname === location.pathname) {
+      e.preventDefault();
+      if (root.classList.contains('menu-open')) document.querySelector('.menu-btn')?.click();
+      goTo('#', true);
+      history.replaceState(null, '', location.pathname);
+      return;
+    }
     if (href.startsWith('#')) id = href;
     else if (href.startsWith('/#') && location.pathname === '/') id = href.slice(1);
     if (!id) return;
