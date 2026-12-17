@@ -278,6 +278,9 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
     await p.goto(BASE + '/'); await p.waitForTimeout(400);
     const during = await p.evaluate(() => ({ pl: document.documentElement.classList.contains('pl'), vis: getComputedStyle(document.querySelector('.pl-screen')).display !== 'none', heroIn: document.querySelector('.hero .split').classList.contains('in'), mask: getComputedStyle(document.querySelector('.pl-logo .pl-shape')).maskImage || getComputedStyle(document.querySelector('.pl-logo .pl-shape')).webkitMaskImage }));
     ok(`pré-carregamento (${label}): logo na tela e conteúdo esperando`, during.pl && during.vis && !during.heroIn && /logo-claro\.svg/.test(during.mask), JSON.stringify(during));
+    const pl = await p.evaluate(async () => { const h = document.querySelector('.pl-logo .pl-halo'), m = document.querySelector('.pl-mark'); const g = getComputedStyle(h).maskImage || getComputedStyle(h).webkitMaskImage; const ok = await new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = '/assets/pl-logo-glow.webp'; }); return { g, ok, filter: getComputedStyle(h).filter, mark: m.getBoundingClientRect().width }; });
+    ok(`pré-carregamento (${label}): brilho por máscara pronta, sem filtro CSS (funciona no iPhone)`, /pl-logo-glow\.webp/.test(pl.g) && pl.ok && pl.filter === 'none', JSON.stringify(pl));
+    ok(`pré-carregamento (${label}): símbolo em tamanho visível`, pl.mark >= 56, pl.mark);
     if (label === 'computador' && SHOTS) { await p.waitForTimeout(1300); await shot(p, 'preload'); }
     await p.waitForFunction(() => !document.documentElement.classList.contains('pl'), null, { timeout: 8000 }).catch(() => {});
     await p.waitForTimeout(600);
