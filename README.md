@@ -60,12 +60,16 @@ O site tem português (raiz, `/`) e inglês (`/en/`). A troca fica na navbar (PT
 
 ## DNA 3D (seção Sobre)
 
-O DNA de vidro em 3D usa three.js e fica em `assets/dna.js`, gerado a partir de `scripts/dna/dna.src.js`. Ele só carrega quando a pessoa chega perto da seção. Em aparelhos sem 3D, aparece uma imagem estática do próprio DNA (`assets/dna-poster.jpg` no computador e `assets/dna-poster-wide.jpg` no celular). Depois de mudar o DNA, gere essas imagens de novo com `node scripts/build.mjs && node scripts/dna/poster.mjs`. Com "reduzir movimento" ativado, ele fica parado.
+O DNA é uma hélice de partículas de luz em 3D (three.js), sem fundo próprio. Ele fica fixo na seção Sobre enquanto o manifesto rola: as partículas se juntam ao entrar, a hélice gira e torce com a rolagem e um pulso de luz percorre os filamentos. O arquivo `assets/dna.js` é gerado a partir de `scripts/dna/dna.src.js` e só carrega quando a pessoa chega perto da seção. Com "reduzir movimento" ativado, ele fica parado.
 
-Para mudar cores, velocidade ou formato, edite `scripts/dna/dna.src.js` e gere de novo:
+Em aparelhos sem 3D aparece uma imagem estática do próprio DNA, com fundo transparente (`assets/dna-poster.webp`).
+
+Para mudar cores, velocidade ou formato, edite `scripts/dna/dna.src.js` e gere de novo o 3D e a imagem:
 
     npm i --no-save three@0.187.0 esbuild@0.24
     npx esbuild scripts/dna/dna.src.js --bundle --format=esm --minify --target=es2020 --outfile=assets/dna.js
+    node scripts/build.mjs && node scripts/dna/poster.mjs
+    python3 -c "from PIL import Image; Image.open('assets/dna-poster.png').resize((720,1000)).save('assets/dna-poster.webp', quality=82)" && rm assets/dna-poster.png
 
 ## Desenvolvimento
 

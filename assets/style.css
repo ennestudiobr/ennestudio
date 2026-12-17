@@ -214,7 +214,7 @@ section{padding:var(--section) 0}
 @media(max-width:960px){.layers{grid-template-columns:1fr}}
 
 /* sobre */
-.sobre{padding:0;border-top:1px solid var(--line)}
+.sobre{padding:0;border-top:1px solid var(--line);overflow-x:clip}
 .sobre .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .sobre .img{background:center/cover no-repeat;min-height:560px}
 .sobre .txt{padding:var(--section) var(--gutter);max-width:680px;display:flex;flex-direction:column;gap:var(--s3)}
@@ -470,8 +470,21 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
 .top.dark{background:rgba(7,7,7,.94);border-color:rgba(255,255,255,.06)}
 .top-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ---------- DNA 3D (seção Sobre) ---------- */
-.sobre .dna{position:relative;overflow:hidden;background:#070707 url(/assets/dna-poster.jpg) center/cover no-repeat}
-@media (max-width:900px){.sobre .dna{background-image:url(/assets/dna-poster-wide.jpg)}}
-.dna canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
+/* ---------- DNA 3D (seção Sobre): fixo na seção enquanto o manifesto passa ---------- */
+.sobre .grid{align-items:start}
+.sobre .dna{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:visible;background:url(/assets/dna-poster.webp) center/contain no-repeat;z-index:0}
+.sobre .dna.live{background:none}
+.sobre .dna::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,110,20,.26),rgba(255,70,0,.1) 55%,transparent);filter:blur(30px);pointer-events:none}
+.dna canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s var(--ease)}
 .dna.live canvas{opacity:1}
+.sobre .txt{position:relative;z-index:1}
+@media (min-width:901px){.sobre .txt{padding-block:calc(var(--section) + 14vh)}}
+@media (max-width:900px){
+  .sobre .grid{display:block}
+  .sobre .dna{margin-bottom:-100vh;margin-bottom:-100svh}
+  .sobre .dna::before{inset:15% -10%;opacity:.8}
+  .sobre .dna{opacity:.45}
+  .sobre .dna.live{opacity:1}
+  .sobre .dna.live canvas{opacity:.38}
+  .sobre .txt{padding-top:calc(var(--section) + 30svh)}
+}

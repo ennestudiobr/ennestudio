@@ -147,7 +147,8 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await page.goto(BASE + '/cases/' + cases[0]); await page.waitForTimeout(800); await settle(page); await noAnim(page); await shot(page, 'm-case-full', true);
   // Títulos: nenhuma letra (descendentes como j/g, acentos) pode ser cortada pela máscara da animação.
   for (const u of ['/', '/404', ...cases.map(c => '/cases/' + c)]) {
-    await page.goto(BASE + u); await page.waitForTimeout(1800); await settle(page); await noAnim(page); await page.waitForTimeout(100);
+    await page.goto(BASE + u); await page.waitForTimeout(1800); await settle(page); await noAnim(page);
+    await page.addStyleTag({ content: '.dna{visibility:hidden!important}' }); await page.waitForTimeout(100); // o DNA atrás do texto confundiria a medição
     const hs = await page.$$('h1.split, h2.split');
     let cut = [];
     for (const h of hs) {
@@ -221,6 +222,12 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await page.mouse.wheel(0, 300); await page.waitForTimeout(1200);
   const a2 = await (await page.$('.dna')).screenshot();
   ok('DNA 3D se movimenta com a rolagem', Buffer.compare(a1, a2) !== 0);
+  // fixo na seção: enquanto o texto passa, o DNA continua no mesmo lugar da tela
+  const sob = await page.$eval('#sobre', e => ({ top: e.getBoundingClientRect().top + scrollY, h: e.offsetHeight }));
+  const tops = [];
+  for (const f of [0.15, 0.45]) { await page.evaluate(y => window.enneLenis ? window.enneLenis.scrollTo(y, { immediate: true }) : scrollTo(0, y), sob.top + (sob.h - 900) * f); await page.waitForTimeout(400); tops.push(await page.$eval('.dna', e => Math.round(e.getBoundingClientRect().top))); }
+  ok('DNA fica fixo na seção enquanto o texto rola', tops.every(x => x === 0) && sob.h > 1100, `${tops} / seção ${sob.h}px`);
+  ok('DNA sem fundo próprio (transparente)', await page.$eval('.dna', e => getComputedStyle(e).backgroundImage === 'none' && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)'));
   ok('sem erros de JavaScript nas páginas em inglês', errs.length === 0, errs.join(' | '));
   await ctx.close();
 
@@ -239,7 +246,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
 // ---------------- aparelho sem 3D: imagem estática do DNA ----------------
 {
   const no3d = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] });
-  for (const [label, opt, img] of [['computador', { viewport: { width: 1440, height: 900 } }, 'dna-poster.jpg'], ['celular', { ...devices['iPhone 13'], deviceScaleFactor: 1 }, 'dna-poster-wide.jpg']]) {
+  for (const [label, opt, img] of [['computador', { viewport: { width: 1440, height: 900 } }, 'dna-poster.webp'], ['celular', { ...devices['iPhone 13'], deviceScaleFactor: 1 }, 'dna-poster.webp']]) {
     const p = await (await no3d.newContext(opt)).newPage();
     await p.goto(BASE + '/'); await p.$eval('.dna', e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(1500);
     const st = await p.$eval('.dna', e => ({ bg: getComputedStyle(e).backgroundImage, canvas: !!e.querySelector('canvas') }));
