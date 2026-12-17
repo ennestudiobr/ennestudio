@@ -75,6 +75,25 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
 
   // Contato: copiar e-mail e envio do formulário.
   await page.evaluate(() => document.querySelector('#contato').scrollIntoView()); await page.waitForTimeout(800);
+  // design system: todo texto usa um dos tamanhos da escala
+  const scale = await page.evaluate(() => {
+    const cs = getComputedStyle(document.documentElement);
+    const probe = document.createElement('div'); document.body.appendChild(probe);
+    const px = ['graphic','display','h2','h3','lead','body','ui','small','label'].map(k => { probe.style.fontSize = `var(--t-${k})`; return parseFloat(getComputedStyle(probe).fontSize); });
+    probe.remove(); return px;
+  });
+  const stray = await page.evaluate(({ scale }) => {
+    const bad = new Set();
+    for (const el of document.querySelectorAll('body *')) {
+      if (!el.childNodes.length || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+      if (el.closest('.giant, .sig i, svg, script, style, [aria-hidden=true]') || el.offsetParent === null) continue;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (!scale.some(s => Math.abs(s - fs) < .6)) bad.add(`${el.tagName.toLowerCase()}.${el.className}:${fs}`);
+    }
+    return [...bad];
+  }, { scale });
+  ok('todos os textos seguem a escala tipográfica', stray.length === 0, stray.slice(0, 6).join(' | '));
+  ok('agenda aberta sem caixa', await page.$eval('.status', e => { const s = getComputedStyle(e); return s.borderTopWidth === '0px' && s.backgroundColor === 'rgba(0, 0, 0, 0)'; }));
   ok('aviso de agenda e e-mail no contato', (await page.$('.status')) && (await page.$('.copy')));
   await page.click('#form button[type=submit]'); await page.waitForTimeout(300);
   ok('formulário vazio mostra erro', /obrigat|preencha|nome/i.test(await page.$eval('#form .msg', e => e.textContent)), await page.$eval('#form .msg', e => e.textContent));

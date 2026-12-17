@@ -28,6 +28,26 @@ Imagens: prefira JPG ou WebP com até ~500 KB. Capa horizontal (ideal 2400×1500
 | `scripts/test.mjs` | Testes de computador e celular antes de publicar |
 | `.pages.yml` | Configuração do painel de edição |
 
+## Design system: tipografia
+
+Todo texto do site usa um destes nove tamanhos, definidos em `assets/style.css` (`:root`). Não crie tamanhos novos: escolha o nível mais próximo. O teste automático falha se algum texto sair da escala.
+
+| Token | Celular → computador | Uso |
+|---|---|---|
+| `--t-graphic` | 64 → 152 px | Números e letras gráficas (+100, E N N E) |
+| `--t-display` | 40 → 116 px | Título principal da página (topo, nome do case) |
+| `--t-h2` | 32 → 60 px | Título de seção |
+| `--t-h3` | 22 → 28 px | Subtítulo, nome de case na lista, título de serviço |
+| `--t-lead` | 17 → 19 px | Texto de abertura de seção e manifesto |
+| `--t-body` | 16 px | Texto corrido e campos de formulário |
+| `--t-ui` | 15 px | Botões, menu, rótulos de formulário, links |
+| `--t-small` | 14 px | Informação de apoio (segmento, preço, avisos, rodapé) |
+| `--t-label` | 11 px | Rótulos em caixa alta na 42dot Sans |
+
+Exceções: o "ennestudio" gigante do rodapé (dimensionado pela largura da tela) e a palavra "Método" em script, que acompanha o título em que está.
+
+Regras de hierarquia: um único `--t-display` por página; títulos em Manrope Light com espaçamento negativo; o laranja aparece só no ponto final dos títulos e em detalhes (preço, bolinha de agenda).
+
 ## Desenvolvimento
 
 ```bash
