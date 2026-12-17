@@ -124,7 +124,7 @@ const casesPT = fs.readdirSync(path.join(ROOT, 'content/cases'))
 const CASES = { pt: casesPT, en: casesPT.map(c => merge(c, c.en || {})) };
 
 // Versão dos arquivos (o navegador baixa de novo quando algo muda).
-const v = crypto.createHash('md5').update(['assets/style.css', 'assets/site.js', 'assets/form.js'].map(read).join('')).digest('hex').slice(0, 8);
+const v = crypto.createHash('md5').update(['assets/style.css', 'assets/site.js', 'assets/form.js', 'assets/dna.js'].map(read).join('')).digest('hex').slice(0, 8);
 const year = new Date().getFullYear();
 const ext = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5"/></svg>';
 const homeUrl = lang => T[lang].base + '/';
@@ -313,7 +313,7 @@ function home(lang) {
 
   <section class="sobre" id="sobre">
     <div class="grid">
-      <div class="img" role="img" aria-label="${esc(so.imagem_descricao)}" style="background-image:url('${esc(so.imagem)}')"></div>
+      <div class="img dna" role="img" aria-label="${esc(so.imagem_descricao)}" style="background-image:url('${esc(so.imagem)}')" data-dna="/assets/dna.js?v=${v}"></div>
       <div class="txt">
         <p class="label">${esc(so.rotulo)}</p>
         <h2 class="split">${split(so.titulo)}</h2>

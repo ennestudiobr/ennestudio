@@ -211,6 +211,16 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await page.goto(BASE + '/');
   const av = await page.$eval('.avatar', e => { const a = e.getBoundingClientRect(); const m = new DOMMatrix(getComputedStyle(e, '::before').transform); return { tx: m.m41, ty: m.m42, w: a.width }; });
   ok('foto: círculo laranja centralizado e deslocado para a esquerda', av.ty === 0 && av.tx < 0, JSON.stringify(av));
+  // DNA 3D na seção Sobre: carrega ao chegar perto e acompanha a rolagem.
+  await page.goto(BASE + '/'); await page.waitForTimeout(300);
+  ok('DNA 3D só carrega perto da seção', !(await page.$('.dna canvas')));
+  await page.$eval('.dna', e => e.scrollIntoView({ block: 'center' }));
+  await page.waitForFunction(() => document.querySelector('.dna.live canvas'), null, { timeout: 15000 }).catch(() => {});
+  ok('DNA 3D aparece no lugar da imagem', await page.$eval('.dna', e => e.classList.contains('live') && e.querySelector('canvas').width > 0));
+  const a1 = await (await page.$('.dna')).screenshot();
+  await page.mouse.wheel(0, 300); await page.waitForTimeout(1200);
+  const a2 = await (await page.$('.dna')).screenshot();
+  ok('DNA 3D se movimenta com a rolagem', Buffer.compare(a1, a2) !== 0);
   ok('sem erros de JavaScript nas páginas em inglês', errs.length === 0, errs.join(' | '));
   await ctx.close();
 

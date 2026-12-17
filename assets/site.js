@@ -144,3 +144,17 @@ var EN = document.documentElement.lang === 'en';
     r.addEventListener('input', set); set();
   });
 }
+
+// DNA em 3D na seção Sobre: carrega só quando a seção se aproxima; sem WebGL, a imagem continua.
+{
+  const box = document.querySelector('.dna[data-dna]');
+  const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; } })();
+  if (box && gl && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      import(box.dataset.dna).then(m => m.mount(box)).catch(() => {});
+    }, { rootMargin: '600px 0px' });
+    io.observe(box);
+  }
+}

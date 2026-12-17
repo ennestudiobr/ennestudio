@@ -58,6 +58,15 @@ O site tem português (raiz, `/`) e inglês (`/en/`). A troca fica na navbar (PT
 - Textos fixos da interface (menu, botões, rodapé): objeto `T` em `scripts/build.mjs`.
 - Para um novo idioma: acrescente o código em `LANGS` e um bloco em `T`, crie `content/<código>/site.json` e os dois templates.
 
+## DNA 3D (seção Sobre)
+
+O DNA de vidro em 3D usa three.js e fica em `assets/dna.js`, gerado a partir de `scripts/dna/dna.src.js`. Ele só carrega quando a pessoa chega perto da seção. Em aparelhos sem 3D, aparece a imagem da seção Sobre (editável no painel). Com "reduzir movimento" ativado, ele fica parado.
+
+Para mudar cores, velocidade ou formato, edite `scripts/dna/dna.src.js` e gere de novo:
+
+    npm i --no-save three@0.187.0 esbuild@0.24
+    npx esbuild scripts/dna/dna.src.js --bundle --format=esm --minify --target=es2020 --outfile=assets/dna.js
+
 ## Desenvolvimento
 
 ```bash
