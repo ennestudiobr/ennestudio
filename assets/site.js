@@ -64,9 +64,9 @@
     </button>`).join('');
     const sync = (el, on) => { el.classList.toggle('open', on); el.setAttribute('aria-expanded', on); };
     st.querySelectorAll('.step').forEach(el => {
-      el.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) sync(el, true); });
-      el.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) sync(el, false); });
-      el.addEventListener('click', () => sync(el, !el.classList.contains('open')));
+      el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sync(el, true); });
+      el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') sync(el, false); });
+      el.addEventListener('click', e => { if (e.pointerType === 'mouse') return; sync(el, !el.classList.contains('open')); });
     });
   }
 
@@ -96,7 +96,7 @@
 
   const mb = document.querySelector('.menu-btn'), mn = document.getElementById('mnav');
   if (mb && mn) {
-    const set = open => { mn.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); mb.firstChild.textContent = open ? 'Fechar' : 'Menu'; };
+    const set = open => { mn.classList.toggle('open', open); document.documentElement.classList.toggle('menu-open', open); if (window.enneLenis) open ? enneLenis.stop() : enneLenis.start(); mb.setAttribute('aria-expanded', open); mb.firstChild.textContent = open ? 'Fechar' : 'Menu'; };
     mb.addEventListener('click', () => set(!mn.classList.contains('open')));
     mn.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('open')) { set(false); mb.focus(); } });
@@ -114,7 +114,7 @@
   // Rolagem suave (Lenis) com âncoras respeitando a altura da navegação.
   let lenis = null;
   if (!calm && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis = window.enneLenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
