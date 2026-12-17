@@ -313,7 +313,7 @@ function home(lang) {
 
   <section class="sobre" id="sobre">
     <div class="grid">
-      <div class="img dna" role="img" aria-label="${esc(so.imagem_descricao)}" style="background-image:url('${esc(so.imagem)}')" data-dna="/assets/dna.js?v=${v}"></div>
+      <div class="img dna" role="img" aria-label="${esc(so.imagem_descricao)}" data-dna="/assets/dna.js?v=${v}"></div>
       <div class="txt">
         <p class="label">${esc(so.rotulo)}</p>
         <h2 class="split">${split(so.titulo)}</h2>

@@ -84,7 +84,6 @@ content:
         fields:
           - { name: rotulo, label: Rótulo, type: string }
           - { name: titulo, label: Título, type: string }
-          - { name: imagem, label: Imagem, type: image }
           - { name: imagem_descricao, label: Descrição da imagem (acessibilidade), type: string }
           - { name: manifesto, label: Parágrafos do manifesto, type: text, list: true }
           - { name: foto, label: Sua foto (quadrada; aparece em círculo ao lado do nome), type: image }

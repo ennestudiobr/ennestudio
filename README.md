@@ -60,7 +60,7 @@ O site tem português (raiz, `/`) e inglês (`/en/`). A troca fica na navbar (PT
 
 ## DNA 3D (seção Sobre)
 
-O DNA de vidro em 3D usa three.js e fica em `assets/dna.js`, gerado a partir de `scripts/dna/dna.src.js`. Ele só carrega quando a pessoa chega perto da seção. Em aparelhos sem 3D, aparece a imagem da seção Sobre (editável no painel). Com "reduzir movimento" ativado, ele fica parado.
+O DNA de vidro em 3D usa three.js e fica em `assets/dna.js`, gerado a partir de `scripts/dna/dna.src.js`. Ele só carrega quando a pessoa chega perto da seção. Em aparelhos sem 3D, aparece uma imagem estática do próprio DNA (`assets/dna-poster.jpg` no computador e `assets/dna-poster-wide.jpg` no celular). Depois de mudar o DNA, gere essas imagens de novo com `node scripts/build.mjs && node scripts/dna/poster.mjs`. Com "reduzir movimento" ativado, ele fica parado.
 
 Para mudar cores, velocidade ou formato, edite `scripts/dna/dna.src.js` e gere de novo:
 

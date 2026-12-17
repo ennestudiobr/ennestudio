@@ -471,6 +471,7 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
 .top-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- DNA 3D (seção Sobre) ---------- */
-.dna{position:relative;overflow:hidden}
+.sobre .dna{position:relative;overflow:hidden;background:#070707 url(/assets/dna-poster.jpg) center/cover no-repeat}
+@media (max-width:900px){.sobre .dna{background-image:url(/assets/dna-poster-wide.jpg)}}
 .dna canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
 .dna.live canvas{opacity:1}

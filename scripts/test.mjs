@@ -236,6 +236,19 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await m.close();
 }
 
+// ---------------- aparelho sem 3D: imagem estática do DNA ----------------
+{
+  const no3d = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl'] });
+  for (const [label, opt, img] of [['computador', { viewport: { width: 1440, height: 900 } }, 'dna-poster.jpg'], ['celular', { ...devices['iPhone 13'], deviceScaleFactor: 1 }, 'dna-poster-wide.jpg']]) {
+    const p = await (await no3d.newContext(opt)).newPage();
+    await p.goto(BASE + '/'); await p.$eval('.dna', e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(1500);
+    const st = await p.$eval('.dna', e => ({ bg: getComputedStyle(e).backgroundImage, canvas: !!e.querySelector('canvas') }));
+    const loaded = await p.evaluate(src => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth > 0); i.onerror = () => res(false); i.src = src; }), '/assets/' + img);
+    ok(`sem 3D (${label}): mostra a imagem estática do DNA`, !st.canvas && st.bg.includes(img) && loaded, st.bg);
+  }
+  await no3d.close();
+}
+
 await browser.close(); server.close();
 const fail = results.filter(r => !r[0]);
 for (const [pass, name, info] of results) console.log(`${pass ? '✔' : '✘'} ${name}${!pass && info !== '' ? `  [${info}]` : ''}`);
