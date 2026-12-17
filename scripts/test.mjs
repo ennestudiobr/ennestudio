@@ -265,6 +265,12 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await no3d.close();
 }
 
+// ---------------- compartilhamento ----------------
+{
+  const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  ok('imagem de compartilhamento sempre presente', /og:image" content="https:\/\/[^"]+\.(png|jpe?g|webp)"/.test(html));
+}
+
 // ---------------- pré-carregamento ----------------
 {
   for (const [label, opt] of [['computador', { viewport: { width: 1440, height: 900 } }], ['celular', { ...devices['iPhone 13'], deviceScaleFactor: 1 }]]) {

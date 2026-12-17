@@ -161,7 +161,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${T[l].html}" href="${SITE_URL
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE_URL}${url}">
-<meta property="og:image" content="${SITE_URL}${esc(image || site.seo.imagem)}">
+<meta property="og:image" content="${SITE_URL}${esc(image || site.seo.imagem || "/assets/og.png")}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
