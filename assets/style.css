@@ -470,21 +470,20 @@ footer .brand{display:inline-flex;align-items:center;min-height:44px}
 .top.dark{background:rgba(7,7,7,.94);border-color:rgba(255,255,255,.06)}
 .top-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ---------- DNA 3D (seção Sobre): fixo na seção enquanto o manifesto passa ---------- */
+/* ---------- DNA 3D (seção Sobre) ----------
+   Computador: fixo na coluna esquerda do início do manifesto até logo abaixo da assinatura.
+   Celular: acima do texto, nunca atrás dele. */
+.sobre{overflow:clip}
 .sobre .grid{align-items:start}
-.sobre .dna{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:visible;background:url(/assets/dna-poster.webp) center/contain no-repeat;z-index:0}
+.sobre .dna{position:sticky;top:0;height:100vh;height:100svh;min-height:0;background:url(/assets/dna-poster.webp) center/contain no-repeat;z-index:0}
 .sobre .dna.live{background:none}
-.sobre .dna::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,110,20,.26),rgba(255,70,0,.1) 55%,transparent);filter:blur(30px);pointer-events:none}
+.sobre .dna::before{content:"";position:absolute;inset:14% 18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,100,20,.2),rgba(255,70,0,.07) 60%,transparent);filter:blur(24px);pointer-events:none}
 .dna canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s var(--ease)}
 .dna.live canvas{opacity:1}
 .sobre .txt{position:relative;z-index:1}
-@media (min-width:901px){.sobre .txt{padding-block:calc(var(--section) + 14vh)}}
+@media (min-width:901px){.sobre .txt{padding-top:calc(var(--section) + 12vh);padding-bottom:var(--s7)}}
 @media (max-width:900px){
   .sobre .grid{display:block}
-  .sobre .dna{margin-bottom:-100vh;margin-bottom:-100svh}
-  .sobre .dna::before{inset:15% -10%;opacity:.8}
-  .sobre .dna{opacity:.45}
-  .sobre .dna.live{opacity:1}
-  .sobre .dna.live canvas{opacity:.38}
-  .sobre .txt{padding-top:calc(var(--section) + 30svh)}
+  .sobre .dna{position:relative;height:72vh;height:72svh}
+  .sobre .txt{padding-top:var(--s4)}
 }

@@ -226,7 +226,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   const sob = await page.$eval('#sobre', e => ({ top: e.getBoundingClientRect().top + scrollY, h: e.offsetHeight }));
   const tops = [];
   for (const f of [0.15, 0.45]) { await page.evaluate(y => window.enneLenis ? window.enneLenis.scrollTo(y, { immediate: true }) : scrollTo(0, y), sob.top + (sob.h - 900) * f); await page.waitForTimeout(400); tops.push(await page.$eval('.dna', e => Math.round(e.getBoundingClientRect().top))); }
-  ok('DNA fica fixo na seção enquanto o texto rola', tops.every(x => x === 0) && sob.h > 1100, `${tops} / seção ${sob.h}px`);
+  ok('DNA fica fixo na seção enquanto o texto rola', tops.every(x => x === 0) && sob.h > 1000, `${tops} / seção ${sob.h}px`);
   ok('DNA sem fundo próprio (transparente)', await page.$eval('.dna', e => getComputedStyle(e).backgroundImage === 'none' && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)'));
   ok('sem erros de JavaScript nas páginas em inglês', errs.length === 0, errs.join(' | '));
   await ctx.close();
@@ -236,6 +236,8 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await mp.goto(BASE + '/en/');
   const pos = await mp.evaluate(() => { const l = document.querySelector('.top .lang').getBoundingClientRect(), b = document.querySelector('.menu-btn').getBoundingClientRect(); return { lr: l.right, bl: b.left, h: Math.min(...[...document.querySelectorAll('.top .lang>*')].map(x => x.getBoundingClientRect().height)) }; });
   ok('celular: troca de idioma ao lado do Menu, com área de toque', pos.lr <= pos.bl && pos.bl - pos.lr < 40 && pos.h >= 40, JSON.stringify(pos));
+  const lay = await mp.evaluate(() => { const d = document.querySelector('.sobre .dna').getBoundingClientRect(), x = document.querySelector('.sobre .txt').getBoundingClientRect(); return { dnaBottom: Math.round(d.bottom), txtTop: Math.round(x.top) }; });
+  ok('celular: DNA acima do texto, nunca atrás', lay.dnaBottom <= lay.txtTop, JSON.stringify(lay));
   ok('celular: /en/ sem rolagem lateral', await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   if (SHOTS) { await mp.waitForTimeout(1800); await shot(mp, 'en-mobile-hero'); }
   await mp.goto(BASE + '/en/briefing');
