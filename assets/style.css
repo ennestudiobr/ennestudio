@@ -230,7 +230,13 @@ section{padding:var(--section) 0}
 @media(max-width:900px){.sobre .grid{grid-template-columns:1fr}.sobre .img{min-height:360px}}
 
 /* formulários (fundo claro) */
-.contato{background:var(--paper);color:var(--paper-ink)}
+.contato{position:relative;background:var(--paper);color:var(--paper-ink);border-top:1px solid var(--line-2)}
+/* seta minimalista na passagem Manifesto → Formulário */
+.sec-cue{position:absolute;left:50%;top:0;z-index:3;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:var(--bg);color:var(--ink-2);transform:translate(-50%,-50%);transition:color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.sec-cue svg{width:16px;height:16px;animation:cueBob 2.4s var(--ease) infinite}
+.sec-cue:hover,.sec-cue:focus-visible{color:var(--orange);border-color:rgba(255,138,0,.5)}
+@keyframes cueBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.sec-cue svg{animation:none}}
 .contato .head p{color:var(--paper-mute)}
 .form{background:var(--paper-2);border:1px solid var(--paper-line);border-radius:var(--r-lg);padding:clamp(var(--s3),5vw,var(--s6))}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3)}

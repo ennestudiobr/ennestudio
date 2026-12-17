@@ -227,7 +227,11 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   const tops = [];
   for (const f of [0.15, 0.45]) { await page.evaluate(y => window.enneLenis ? window.enneLenis.scrollTo(y, { immediate: true }) : scrollTo(0, y), sob.top + (sob.h - 900) * f); await page.waitForTimeout(400); tops.push(await page.$eval('.dna', e => Math.round(e.getBoundingClientRect().top))); }
   ok('DNA fica fixo na seção enquanto o texto rola', tops.every(x => x === 0) && sob.h > 1000, `${tops} / seção ${sob.h}px`);
-  ok('sem linha nem seta entre Serviços e Sobre', !(await page.$('.sec-cue')) && (await page.$eval('#sobre', e => getComputedStyle(e).borderTopWidth)) === '0px');
+  ok('sem linha nem seta entre Serviços e Sobre', !(await page.$('#sobre .sec-cue, #servicos .sec-cue')) && (await page.$eval('#sobre', e => getComputedStyle(e).borderTopWidth)) === '0px');
+  {
+    const cue = await page.$eval('#contato .sec-cue', e => { const r = e.getBoundingClientRect(), s = e.closest('section').getBoundingClientRect(); return { mid: r.top + r.height / 2 - s.top, cx: r.left + r.width / 2, w: innerWidth, path: e.querySelector('path').getAttribute('d'), line: getComputedStyle(e.closest('section')).borderTopWidth }; });
+    ok('seta V e linha entre Manifesto e Formulário', Math.abs(cue.mid) < 2 && Math.abs(cue.cx - cue.w / 2) < 2 && !/v10/.test(cue.path) && cue.line === '1px');
+  }
   ok('DNA sem fundo próprio (transparente)', await page.$eval('.dna', e => getComputedStyle(e).backgroundImage === 'none' && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)'));
   ok('sem erros de JavaScript nas páginas em inglês', errs.length === 0, errs.join(' | '));
   await ctx.close();
