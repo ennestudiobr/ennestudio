@@ -14,6 +14,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 
 // Servidor igual ao da Vercel com cleanUrls: /cases/x -> cases/x.html; o resto -> 404.html.
 const server = http.createServer((req, res) => {
+  // imitação local do otimizador de imagens da Vercel: devolve o arquivo original
+  if (req.url.startsWith('/_vercel/image?')) { const u = new URL(req.url, 'http://x').searchParams.get('url'); const f = path.join(DIST, u); if (!f.startsWith(DIST) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': 'image/jpeg' }); return fs.createReadStream(f).pipe(res); }
   let p = decodeURIComponent(req.url.split('?')[0]);
   if (p.endsWith('/')) p += 'index.html';
   let f = path.join(DIST, p);
@@ -326,6 +328,21 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   ok('sem pré-carregamento, não baixa os arquivos dele', !got.some(u => /pl-(logo|mark)-glow/.test(u)), got.filter(u => /glow/.test(u)).join(' '));
   await p.$eval('.dna', e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(1500);
   ok('com 3D, não baixa a imagem reserva do DNA', !got.some(u => /dna-poster/.test(u)));
+  await c.close();
+}
+
+// ---------------- pronto para apresentar ----------------
+{
+  const placeholder = /ainda vai ser escrito|still being written|Imagens em breve|Images coming soon|lorem ipsum|>\s*undefined\s*<|>\s*null\s*<|\bTODO\b|\bFIXME\b/;
+  const files = [];
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') && files.push(path.join(d, e.name)));
+  walk(DIST);
+  const hits = files.filter(f => placeholder.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(DIST, f));
+  ok('nenhum texto provisório nas páginas publicadas', !hits.length, hits.join(' '));
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await c.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
+  const p = await c.newPage(); await p.goto(BASE + '/'); await p.$eval('.sign', e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(800);
+  const av = await p.$eval('.avatar', e => { const i = e.querySelector('img'); return i ? { src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 } : { src: '', ok: true }; });
+  ok('foto do painel entregue reduzida (otimizador de imagens) e carregando', (!av.src || /^\/_vercel\/image\?url=%2Fassets%2Fuploads%2F/.test(av.src) || !/uploads/.test(av.src)) && av.ok, JSON.stringify(av));
   await c.close();
 }
 

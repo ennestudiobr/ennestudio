@@ -233,11 +233,15 @@ function firstPrice(site) {
   return '';
 }
 
+// Imagens enviadas pelo painel: a Vercel entrega reduzidas e em WebP (a foto original pode ter vários MB).
+const opt = (src, w) => /^\/assets\/uploads\//.test(src || '') ? `/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=80` : src;
+const srcset = src => /^\/assets\/uploads\//.test(src || '') ? ` srcset="${[640, 1080, 1920].map(w => `${esc(opt(src, w))} ${w}w`).join(', ')}" sizes="(max-width: 900px) 100vw, 1200px"` : '';
+
 function home(lang) {
   const t = T[lang], site = SITE[lang], cases = CASES[lang], base = t.base;
   const h = site.hero, pr = site.prova, m = site.metodo, s = site.servicos, so = site.sobre, c = site.contato;
   const caseRows = cases.map((k, i) => `
-        <li class="case"><a class="row" href="${base}/cases/${k.slug}"${has(k.capa) ? ` data-img="${esc(k.capa)}"` : ''}>
+        <li class="case"><a class="row" href="${base}/cases/${k.slug}"${has(k.capa) ? ` data-img="${esc(opt(k.capa, 640))}"` : ''}>
           <span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(k.nome)}</h3><span class="seg">${esc(k.segmento)}</span><span class="job">${esc(k.entrega)}</span><i class="go" aria-hidden="true">${arrow}</i>
         </a></li>`).join('');
   const steps = (m.etapas || []).map((e, i) => `
@@ -320,7 +324,7 @@ function home(lang) {
         <p class="label">${esc(so.rotulo)}</p>
         <h2 class="split">${split(so.titulo)}</h2>
         ${(so.manifesto || []).map((x, i) => `<p${i === 0 ? ' class="first"' : ''}>${esc(x)}</p>`).join('\n        ')}
-        <div class="sign"><span class="avatar">${has(so.foto) ? `<img src="${esc(so.foto)}" alt="${esc(so.assinatura)}" width="64" height="64" loading="lazy">` : '<i aria-hidden="true"></i>'}</span><div><b>${esc(so.assinatura)}</b><span>${esc(so.cargo)}</span></div></div>
+        <div class="sign"><span class="avatar">${has(so.foto) ? `<img src="${esc(opt(so.foto, 128))}" alt="${esc(so.assinatura)}" width="64" height="64" loading="lazy" decoding="async">` : '<i aria-hidden="true"></i>'}</span><div><b>${esc(so.assinatura)}</b><span>${esc(so.cargo)}</span></div></div>
       </div>
     </div>
   </section>
@@ -355,8 +359,8 @@ function casePage(lang, k, i) {
   const next = cases[(i + 1) % cases.length];
   const meta = [[t.seg, k.segmento], [t.job, k.entrega], [t.year, k.ano]].filter(([, x]) => has(x));
   const cover = has(k.capa)
-    ? `<figure class="cover"><img src="${esc(k.capa)}" alt="${esc(k.nome)}" fetchpriority="high" decoding="async"></figure>`
-    : `<figure class="cover empty"><img src="/assets/simbolo-claro.svg" alt="" width="80" height="44"><figcaption class="label">${t.soonImg}</figcaption></figure>`;
+    ? `<figure class="cover"><img src="${esc(opt(k.capa, 1920))}"${srcset(k.capa)} alt="${esc(k.nome)}" fetchpriority="high" decoding="async"></figure>`
+    : '';
   const compare = has(k.antes) && has(k.depois) ? `
     <section class="cs-compare">
       <div class="wrap">
@@ -386,13 +390,13 @@ function casePage(lang, k, i) {
           </div>
         </div>
       </div>
-      <div class="wrap">${cover}</div>
+      ${cover ? `<div class="wrap">${cover}</div>` : ''}
     </section>
     ${blocks.length ? `<section class="cs-text"><div class="wrap">${blocks.map(([h, x]) => `
       <div class="cs-block"><h2>${h}</h2><div class="rich">${x}</div></div>`).join('')}
     </div></section>` : ''}
     ${compare}
-    ${gallery.length ? `<section class="cs-gallery"><div class="wrap"><div class="gal">${gallery.map((g, j) => `<figure><img src="${esc(g)}" alt="${esc(k.nome)}, ${t.image} ${j + 1}" loading="lazy" decoding="async"></figure>`).join('')}</div></div></section>` : ''}
+    ${gallery.length ? `<section class="cs-gallery"><div class="wrap"><div class="gal">${gallery.map((g, j) => `<figure><img src="${esc(opt(g, 1080))}"${srcset(g)} alt="${esc(k.nome)}, ${t.image} ${j + 1}" loading="lazy" decoding="async"></figure>`).join('')}</div></div></section>` : ''}
     ${cases.length > 1 ? `<nav class="cs-next" aria-label="${t.next}"><a href="${base}/cases/${next.slug}" class="wrap"><span class="label">${t.next}</span><span class="name">${esc(next.nome)}${arrow}</span></a></nav>` : ''}
     <section class="cs-cta"><div class="wrap"><h2>${t.cta}</h2><a class="btn solid" href="${base}/#contato">${t.talk}${arrow}</a></div></section>
   </article>`;
