@@ -66,9 +66,10 @@ content:
             fields:
               - { name: titulo, label: Nome do serviço, type: string }
               - { name: frase, label: Frase grande, type: string }
-              - { name: resumo, label: O que inclui, type: text }
-              - { name: preco, label: Preço (opcional), type: string }
-              - { name: nota, label: Observação do preço (opcional), type: string }
+              - { name: resumo, label: O que é (uma linha), type: text }
+              - { name: detalhe, label: "Resumo do que é feito (até 3 linhas, cerca de 130 letras)", type: text }
+              - { name: preco, label: Preço (aparece só no formulário), type: string }
+              - { name: nota, label: Observação do preço (aparece só no formulário), type: string }
               - { name: botao, label: Texto do botão, type: string }
       - name: sobre
         label: Sobre e manifesto
@@ -146,9 +147,10 @@ content:
             fields:
               - { name: titulo, label: Nome do serviço, type: string }
               - { name: frase, label: Frase grande, type: string }
-              - { name: resumo, label: O que inclui, type: text }
-              - { name: preco, label: Preço (opcional), type: string }
-              - { name: nota, label: Observação do preço (opcional), type: string }
+              - { name: resumo, label: O que é (uma linha), type: text }
+              - { name: detalhe, label: "Resumo do que é feito (até 3 linhas, cerca de 130 letras)", type: text }
+              - { name: preco, label: Preço (aparece só no formulário), type: string }
+              - { name: nota, label: Observação do preço (aparece só no formulário), type: string }
               - { name: botao, label: Texto do botão, type: string }
       - name: sobre
         label: Sobre e manifesto

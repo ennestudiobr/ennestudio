@@ -411,6 +411,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
       await s.waitForTimeout(2600);
       const fotos = await s.evaluate(async () => (await Promise.all(['l0', 'l1', 'l2', 'l3', 'brasa', 'icone', 'prova'].map(n => fetch('/assets/teclas/' + n + '.webp')))).every(r => r.ok));
       ok(`serviços em ${u}: a tecla troca a frase e as fotos carregam`, (await s.$eval('.tk-t.on .tk-frase', e => e.textContent)) === frase && (await s.$$('.tk-t.on')).length === 1 && fotos && !erros.length, erros.join(' | '));
+      ok(`serviços em ${u}: cada um tem resumo de até 3 linhas`, await s.$$eval('.tk-t small', es => es.length === 3 && es.every(e => e.textContent.trim().length > 40 && e.offsetHeight / parseFloat(getComputedStyle(e).lineHeight) < 3.2)));
       ok(`serviços em ${u}: um clique de som por tecla`, n.join() === '1,1,1', n.join());
       await s.click('.tk-t.on .btn'); await s.waitForTimeout(1700);
       ok(`serviços em ${u}: o botão leva ao formulário com a opção marcada`, await s.$eval('#of3', e => e.checked) && Math.abs(await s.$eval('#contato', e => e.getBoundingClientRect().top)) < 160);

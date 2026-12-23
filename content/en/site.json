@@ -42,6 +42,7 @@
         "titulo": "Norte",
         "frase": "To know what to change.",
         "resumo": "Brand diagnosis and direction.",
+        "detalhe": "An in-depth conversation, a review of your brand and competitors, and a document with positioning, priorities and next steps.",
         "preco": "From R$ 1,800",
         "nota": "The fee is deducted if you commission Essência or Presença within 30 days.",
         "botao": "Start with Norte"
@@ -50,6 +51,7 @@
         "titulo": "Essência",
         "frase": "To look as good as you are.",
         "resumo": "Strategy, visual identity and brand guidelines.",
+        "detalhe": "Positioning, tone of voice and messages. Logo, symbol, colours, typography and applications, with the usage rules in one manual.",
         "preco": "",
         "nota": "",
         "botao": "Start with Essência"
@@ -58,6 +60,7 @@
         "titulo": "Presença",
         "frase": "To relaunch in full.",
         "resumo": "Everything in Essência, plus a website and launch materials.",
+        "detalhe": "The complete brand, a website that brings enquiries and that you can edit, and the pieces to introduce it to your clients.",
         "preco": "",
         "nota": "",
         "botao": "Start with Presença"

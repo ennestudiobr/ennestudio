@@ -234,7 +234,7 @@ function flags(lang, list) {
   return `<span class="flags" role="img" aria-label="${label}">${items.map(c => `<span style="--c:${FLAGS[c][1]}" aria-hidden="true"><svg viewBox="0 0 24 24">${FLAGS[c][0]}</svg><em>${t.countries[c]}</em></span>`).join('')}</span>`;
 }
 function firstPrice(site) {
-  for (const g of site.servicos.grupos || []) if (has(g.preco)) return `${g.titulo}: ${g.preco.charAt(0).toLowerCase()}${g.preco.slice(1)}.`;
+  for (const g of site.servicos.grupos || []) if (has(g.preco)) return `${g.titulo}: ${g.preco.charAt(0).toLowerCase()}${g.preco.slice(1)}.${has(g.nota) ? ` ${g.nota}` : ''}`;
   return '';
 }
 
@@ -312,7 +312,7 @@ function home(lang) {
         <div class="tk-txt">${servs.map((g, i) => `
           <div class="tk-t${i ? '' : ' on'}" role="tabpanel" id="sv-p${i}" aria-labelledby="sv-b${i}">
             <div class="tk-e"><h3>${esc(g.titulo)}</h3><p class="tk-frase">${esc(g.frase)}</p></div>
-            <div><p>${esc(g.resumo)}${has(g.preco) ? `<small>${esc(g.preco)}. ${esc(g.nota || '')}</small>` : ''}</p><a class="btn solid" href="#contato" data-of="of${i + 1}">${esc(g.botao)}${arrowServ}</a></div>
+            <div><p>${esc(g.resumo)}${has(g.detalhe) ? `<small>${esc(g.detalhe)}</small>` : ''}</p><a class="btn solid" href="#contato" data-of="of${i + 1}">${esc(g.botao)}${arrowServ}</a></div>
           </div>`).join('')}
         </div>
       </div>

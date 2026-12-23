@@ -50,6 +50,7 @@
         "titulo": "Norte",
         "frase": "Para saber o que mudar.",
         "resumo": "Diagnóstico e direção da marca.",
+        "detalhe": "Conversa de imersão, análise da marca atual e dos concorrentes, e um documento com posicionamento, prioridades e próximos passos.",
         "preco": "A partir de R$ 1.800",
         "nota": "O valor é abatido se você contratar Essência ou Presença em até 30 dias.",
         "botao": "Começar pelo Norte"
@@ -58,12 +59,14 @@
         "titulo": "Essência",
         "frase": "Para parecer tão bom quanto é.",
         "resumo": "Estratégia, identidade visual e manual de marca.",
+        "detalhe": "Posicionamento, tom de voz e mensagens. Logotipo, símbolo, cores, tipografia e aplicações, com as regras de uso reunidas em um manual.",
         "botao": "Começar pela Essência"
       },
       {
         "titulo": "Presença",
         "frase": "Para relançar por inteiro.",
         "resumo": "Tudo da Essência + site e materiais de lançamento.",
+        "detalhe": "A marca completa, um site que gera contato e que você mesmo edita, e as peças para apresentar a novidade aos clientes.",
         "botao": "Começar pela Presença"
       }
     ]

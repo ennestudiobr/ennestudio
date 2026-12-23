@@ -14,16 +14,21 @@ function ondaTecla(sr, t, s) {
 }
 function sonsEnne() {
   const AC = window.AudioContext || window.webkitAudioContext, mudo = { toca() {}, mao() {} }; if (!AC) return mudo;
-  let ac = null, sai, tk = {}, at, ab, ag, nome = 'seco', ult = 0;
+  let ac = null, sai, tk = {}, at, ab, ag, nome = 'seco', ult = 0, quer = null;
   const buf = x => { const b = ac.createBuffer(1, x.length, ac.sampleRate); b.copyToChannel(x, 0); return b; }, solta = (b, v, pan = 0, rt = 1, corte = 0) => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rt; g.gain.value = v; let u = s.connect(g); if (corte) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = corte; u = u.connect(f); } if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; u = u.connect(p); } u.connect(sai); s.start(); };
   const teclas = () => tk[nome] || (tk[nome] = Array.from({ length: 11 }, (_, i) => buf(ondaTecla(ac.sampleRate, TIMBRES[nome], i / 10))));
-  const libera = () => { if (!ac) { ac = new AC(); sai = ac.createGain(); sai.gain.value = .55; sai.connect(ac.destination); teclas(); const r = new Float32Array(ac.sampleRate * 2).map(() => Math.random() * 2 - 1); at = ac.createBufferSource(); at.buffer = buf(r); at.loop = true; ab = ac.createBiquadFilter(); ab.type = 'lowpass'; ab.Q.value = .2; ab.frequency.value = 420; ag = ac.createGain(); ag.gain.value = 0; at.connect(ab).connect(ag).connect(sai); at.start(); } if (ac.state !== 'running') ac.resume(); };
-  for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, libera, { passive: true, capture: true });
+  // tudo é preparado junto com a página; o primeiro toque só precisa ligar a saída
+  const prepara = () => { if (ac) return; { ac = new AC(); ac.onstatechange = () => { const q = quer; quer = null; if (ac.state === 'running' && q && performance.now() - q[2] < 500) api.toca(q[0], q[1]); }; sai = ac.createGain(); sai.gain.value = .55; sai.connect(ac.destination); teclas(); const r = new Float32Array(ac.sampleRate * 2).map(() => Math.random() * 2 - 1); at = ac.createBufferSource(); at.buffer = buf(r); at.loop = true; ab = ac.createBiquadFilter(); ab.type = 'lowpass'; ab.Q.value = .2; ab.frequency.value = 420; ag = ac.createGain(); ag.gain.value = 0; at.connect(ab).connect(ag).connect(sai); at.start(); } };
+  const libera = () => { prepara(); if (ac.state !== 'running') ac.resume().catch(() => {}); };
+  // depois de recarregar, alguns navegadores já deixam o som ligado: tenta sem esperar o primeiro toque
+  const cedo = () => setTimeout(libera, 150); document.readyState === 'complete' ? cedo() : addEventListener('load', cedo, { once: true });
+  for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend', 'click']) addEventListener(e, libera, { passive: true, capture: true });
   document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
-  return {
-    toca(tipo, s = .5) { if (!ac) return; const t = ac.currentTime, v = { toca: .55, onda: .22, passa: .30, clique: .75 }[tipo] || .4; if (v < .5 && t - ult < .04) return; ult = t; const l = teclas(); solta(l[Math.random() * l.length | 0], v * (.9 + Math.random() * .2), (s - .5) * .3, 1 + (Math.random() - .5) * .04, v < .5 ? 2600 : 0); },
-    mao(v, p) { if (!ac) return; const t = ac.currentTime; ag.gain.cancelScheduledValues(t); ag.gain.setTargetAtTime(Math.pow(v, 1.4) * .085, t, .16); ag.gain.setTargetAtTime(0, t + .16, .38); ab.frequency.setTargetAtTime(300 + p * 220 + v * 380, t, .18); },
+  const api = {
+    toca(tipo, s = .5) { if (!ac) return; if (ac.state !== 'running') { quer = [tipo, s, performance.now()]; return; } const t = ac.currentTime, v = { toca: .55, onda: .22, passa: .30, clique: .75 }[tipo] || .4; if (v < .5 && t - ult < .04) return; ult = t; const l = teclas(); solta(l[Math.random() * l.length | 0], v * (.9 + Math.random() * .2), (s - .5) * .3, 1 + (Math.random() - .5) * .04, v < .5 ? 2600 : 0); },
+    mao(v, p) { if (!ac || ac.state !== 'running') return; const t = ac.currentTime; ag.gain.cancelScheduledValues(t); ag.gain.setTargetAtTime(Math.pow(v, 1.4) * .085, t, .16); ag.gain.setTargetAtTime(0, t + .16, .38); ab.frequency.setTargetAtTime(300 + p * 220 + v * 380, t, .18); },
   };
+  return api;
 }
 const som = sonsEnne();
 // a mão nos fios: ao passar o mouse sobre o DNA ou a figura do topo, ouve-se só o atrito leve, sem notas

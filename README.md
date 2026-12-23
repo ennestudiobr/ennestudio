@@ -102,9 +102,9 @@ Ao recarregar, a página volta para onde a pessoa parou: os links internos (#cas
 
 ## Serviços, sons e texto escrito pela luz
 
-- **Serviços** (`assets/servicos.js`): três teclas em imagens (`assets/teclas/`), somadas em WebGL conforme a luz e o serviço escolhido. As frases, o resumo, o preço e o botão são editados no painel; são sempre três serviços. O preço do primeiro que tiver preço também aparece no formulário.
+- **Serviços** (`assets/servicos.js`): três teclas em imagens (`assets/teclas/`), somadas em WebGL conforme a luz e o serviço escolhido. A frase, a linha do que é, o resumo (até 3 linhas) e o botão são editados no painel; são sempre três serviços. O preço e a observação aparecem só no formulário.
 - **Refazer as imagens das teclas**: `scripts/teclas/render.mjs` e `scripts/teclas/webp.mjs` (precisam do Playwright e de placa de vídeo).
-- **Sons**: calculados na hora, sem arquivo de áudio. Um clique curto por tecla e um atrito leve nos fios. O navegador só libera som depois do primeiro clique, toque ou tecla.
+- **Sons**: calculados na hora, sem arquivo de áudio. Um clique curto por tecla e um atrito leve nos fios. São preparados junto com a página; o navegador só libera a saída depois do primeiro clique, toque ou tecla.
 - **Texto escrito pela luz**: `enneMove.writeLight`, em `assets/site.js`, no título do topo e nas frases dos serviços.
 - **Recarregar** começa no topo; o "voltar" do navegador devolve ao ponto em que a pessoa estava.
 - Sem WebGL ou com movimento reduzido, as teclas viram uma imagem parada e os textos aparecem prontos.
