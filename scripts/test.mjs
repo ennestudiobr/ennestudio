@@ -294,6 +294,9 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
 // ---------------- varredura de layout em vários tamanhos ----------------
 {
   const sizes = [[320, 568], [320, 640], [360, 740], [390, 664], [390, 844], [430, 932], [768, 1024], [1024, 768], [1280, 720], [1920, 1080], [2560, 1440]];
+  const larga = await browser.newPage({ viewport: { width: 1920, height: 935 } }); await larga.addInitScript(() => sessionStorage.setItem('enne-pl', '1')); await larga.goto(BASE + '/'); await larga.waitForTimeout(2500);
+  const eq = await larga.evaluate(() => { const x = q => document.querySelector(q).getBoundingClientRect(); return { logo: x('.top .wrap > a :is(svg,img)').left, h1: x('.hero h1').left, fim: innerWidth - x('.top .btn').right }; });
+  ok('topo em tela larga: menu e título na mesma margem, igual dos dois lados', Math.abs(eq.logo - eq.h1) < 8 && Math.abs(eq.h1 - eq.fim) < 8 && eq.h1 < 260, JSON.stringify(eq)); await larga.close();
   const bad = { overflow: [], cue: [], met: [], label: [], tap: [], dna: [] };
   for (const [w, h] of sizes) {
     const touch = w <= 1024 && h >= w;

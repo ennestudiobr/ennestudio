@@ -6,7 +6,8 @@
   // onde a figura fica: à direita do título no computador, abaixo dos botões no celular → [x, y, escala, giro, inclinação]
   const mede = (w, a) => {
     const c = caixa.getBoundingClientRect();
-    if (w > 900) { const fim = Math.max(...[...caixa.querySelectorAll('h1 .w')].map(e => e.getBoundingClientRect().right)) - c.left, e = Math.min((a - 60) / 3.75, (w - fim) / 2.5, 300); return [Math.min(fim + (w - fim) * .55, w - 1.15 * e), 84 + 1.16 * e, e, -.62, .05]; }
+    if (w > 900) { const fim = Math.max(...[...caixa.querySelectorAll('h1 .w')].map(e => e.getBoundingClientRect().right)) - c.left, e = Math.min((a - 60) / 3.75, (w - fim) / 2.5, 300); const m = caixa.querySelector('h1').getBoundingClientRect().left - c.left; // mesma margem dos dois lados
+      return [Math.max(w - m - .76 * e, fim + 1.02 * e), 84 + 1.16 * e, e, -.62, .05]; }
     const b = caixa.querySelector('.ctas').getBoundingClientRect().bottom - c.top, e = Math.min((a - b - 20) / 3.1, w / 3); return [w * .52, b + 26 + 1.12 * e, e, -.38, -.26]; };
   const cv = document.createElement('canvas'); cv.className = 'figura'; cv.setAttribute('aria-hidden', 'true');
   const gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' }); if (!gl) return some();
