@@ -58,16 +58,12 @@
         "titulo": "Essência",
         "frase": "Para parecer tão bom quanto é.",
         "resumo": "Estratégia, identidade visual e manual de marca.",
-        "preco": "",
-        "nota": "",
         "botao": "Começar pela Essência"
       },
       {
         "titulo": "Presença",
         "frase": "Para relançar por inteiro.",
-        "resumo": "Tudo da Essência, mais site e materiais de lançamento.",
-        "preco": "",
-        "nota": "",
+        "resumo": "Tudo da Essência + site e materiais de lançamento.",
         "botao": "Começar pela Presença"
       }
     ]
