@@ -51,13 +51,13 @@
   for (let i = 0; i < 50 * q; i++) { const a = rnd() * 6.283, l = Math.cos(a) < 0 ? -1 : 1; fila.push(() => vaso([Math.cos(a) * .44, -.95 - rnd() * .45, -.28 + Math.sin(a) * .44], [0, -1, 0], 54 + rnd() * 26 | 0, p => p[1] > -1.4 ? [0, -1.4, 0] : [l * 1.25, -.62 - .5 * Math.max(0, Math.abs(p[0]) - 1.1), .05], 1.1 + rnd() * .9, 0, 0, rnd() < .1 ? .07 : 0)); }
   for (let i = 0; i < 48 * q; i++) { const l = lado(); fila.push(() => vaso(nasce([0, -2.5, -.2], [1.9, .7, .7]), [l, -.4, 0], 24 + rnd() * 30 | 0, () => [l * .7, -.7, 0], .7 + rnd() * .7, 0, .2 + rnd() * .3, 0)); }
   // ---- desenho
-  const VS = `attribute vec3 a,d,m;attribute vec4 b;attribute float br;uniform vec2 R,C,G,Mz;uniform float E,T,L,X,K;varying float c,i,h;varying float o;
+  const VS = `attribute vec3 a,d,m;attribute vec4 b;attribute float br;uniform vec2 R,C,G,Mz;uniform vec3 Hu;uniform float E,T,L,X,K;varying float c,i,h;varying float o;
     mat3 M,Bc;const vec3 O=vec3(0.,-.95,-.18);
-    void prepara(float w){float y=G.x*.16,cy=cos(y),sy=sin(y);Bc=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy);y=G.x*w;float x=-G.y*w,cx=cos(x),sx=sin(x);cy=cos(y);sy=sin(y);M=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy)*mat3(1.,0.,0., 0.,cx,-sx, 0.,sx,cx);}
+    void prepara(float w){float y=Hu.y*.16,cy=cos(y),sy=sin(y);Bc=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy);y=G.x*w;float x=-G.y*w,cx=cos(x),sx=sin(x);cy=cos(y);sy=sin(y);M=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy)*mat3(1.,0.,0., 0.,cx,-sx, 0.,sx,cx);float z=Hu.x*w,cz=cos(z),sz=sin(z);M=M*mat3(cz,sz,0., -sz,cz,0., 0.,0.,1.);}
     vec3 pos(vec3 p,vec3 v){return M*(Bc*(p+v)-O)+O;}
     vec2 tela(vec3 p){return C+p.xy*vec2(1.,-1.)*E/(1.-p.z*.13);}
     void main(){float w=smoothstep(-1.75,-.55,a.y);prepara(w*w*(3.-2.*w)*.5+w*.5);
-      vec3 v=vec3(.014*sin(T*.7+b.z+b.y*7.),.012*sin(T*.9)*(1.-w)+.014*sin(T*.6+b.z*2.+b.y*6.),0.),p=pos(a,v),q=pos(a+d*.5,v);vec2 s=tela(p),e=tela(q)-s;float l=length(e);e=l>1e-4?e/l:vec2(1.,0.);
+      vec3 v=vec3(.014*sin(T*.7+b.z+b.y*7.),(.012*sin(T*.9)+Hu.z)*(1.-w)+Hu.z*.6*w+.014*sin(T*.6+b.z*2.+b.y*6.),0.),p=pos(a,v),q=pos(a+d*.5,v);vec2 s=tela(p),e=tela(q)-s;float l=length(e);e=l>1e-4?e/l:vec2(1.,0.);
       vec3 N=M*m;
       vec3 t=normalize(q-p+1e-5),l1=normalize(vec3(-.55,.62,.56)),l2=normalize(vec3(.92,.05,.25)),H=normalize(l1+vec3(0.,0.,1.));
       float frente=smoothstep(-.55,.45,N.z),k=dot(t,H),br1=pow(max(0.,1.-k*k),9.),dif=max(0.,dot(N,l1)),cont=max(0.,dot(N,l2));
@@ -74,7 +74,7 @@
   function monta() {
   const pr = gl.createProgram(); for (const [t, f] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(t); gl.shaderSource(s, t === gl.FRAGMENT_SHADER ? f.replace('uniform float L;', 'uniform highp float L;') : f); gl.compileShader(s); gl.attachShader(pr, s); }
   ['a', 'd', 'm', 'b', 'br'].forEach((n, i) => gl.bindAttribLocation(pr, i, n)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { return false; }
-  gl.useProgram(pr); U = {}; for (const k of ['R', 'C', 'G', 'Mz', 'E', 'T', 'L', 'X', 'K']) U[k] = gl.getUniformLocation(pr, k);
+  gl.useProgram(pr); U = {}; for (const k of ['R', 'C', 'G', 'Mz', 'Hu', 'E', 'T', 'L', 'X', 'K']) U[k] = gl.getUniformLocation(pr, k);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); [[3, 0], [3, 12], [3, 24], [4, 36], [1, 52]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 56, o); });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (dados) gl.bufferData(gl.ARRAY_BUFFER, dados, gl.STATIC_DRAW); return true;
   }
@@ -82,18 +82,34 @@
   // tece aos poucos, sem travar a página
   let pronto = false, nT = 0, falta = fila.length; const tece = () => { const t = performance.now(); while (fila.length && performance.now() - t < 9) { fila.shift()(); if (--falta === 0) nT = nv; } if (fila.length) return setTimeout(tece, 0); dados = new Float32Array(V); gl.bufferData(gl.ARRAY_BUFFER, dados, gl.STATIC_DRAW); V.length = 0; pronto = true; cv.dataset.pronto = 1; liga(); };
   let nivel = 0, par = false, nit = 2, qn = 0, qt = 0, lg = null, lw = 0, lh = 0, lt = 0, W = 0, H = 0, t0 = -1, ta = 0, id = 0, vis = false; const g = { on: 0, x: 0, y: 0, k: 0, mx: 0, my: 0, yaw: null, pit: 0, vy: 0, vp: 0 };
+  // celular: move-se como gente. Olha para o canto de cima de um lado, depois do outro, e para em três quartos, olhando para a pessoa; a altura do olhar
+  // chega um instante depois do giro, a cabeça inclina junto, o corpo vem atrás e a respiração nunca para.
+  const POSES = [[-.30, -.03, 3.2], [-.64, -.42, 1.0], [.46, -.42, 1.0]], // giro, altura, pausa
+    hu = { de: POSES[0], pa: POSES[0], t: 0, dur: 1, fica: 1.6, n: 0, corpo: null, rol: 0 };
+  const suave = u => { u = Math.max(0, Math.min(1, u)); return u * u * u * (u * (u * 6 - 15) + 10); }, sorte = (a, b) => a + Math.random() * (b - a);
+  function gente(t, dt) {
+    hu.t += dt;
+    if (hu.t > hu.dur + hu.fica) {
+      const n = hu.n = (hu.n + 1) % 3, p = POSES[n]; hu.de = hu.pa; hu.pa = [p[0] + sorte(-.04, .04), p[1] + sorte(-.03, .03)];
+      hu.dur = 1.2 + Math.hypot(hu.pa[0] - hu.de[0], hu.pa[1] - hu.de[1]) * 1.5 + sorte(0, .35); hu.fica = p[2] + sorte(0, .7); hu.t = 0;
+    }
+    const a = t / 1000, gx = suave(hu.t / hu.dur), gy = suave((hu.t - .16) / hu.dur), ar = Math.sin(a * 1.45);
+    return [hu.de[0] + (hu.pa[0] - hu.de[0]) * gx + .010 * Math.sin(a * .83) + .006 * Math.sin(a * 1.9 + 2), hu.de[1] + (hu.pa[1] - hu.de[1]) * gy + .035 * Math.sin(3.1416 * gx) * Math.min(1, Math.abs(hu.pa[0] - hu.de[0]) * 4) - .012 * ar + .006 * Math.sin(a * 1.1)];
+  }
   function desenha(t) {
     const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; const q = Math.min(nit, devicePixelRatio || 1); if (W !== (w * q | 0) || H !== (h * q | 0)) { W = cv.width = w * q | 0; H = cv.height = h * q | 0; gl.viewport(0, 0, W, H); }
     if (!lg || w !== lw || h !== lh || t - lt > 600) { lg = mede(w, h); lw = w; lh = h; lt = t; }
     const [cx, cy, e, oy, op] = lg, dt = Math.min(.05, (t - ta) / 1000); ta = t; if (t0 < 0) t0 = t;
     // olhar: mira no cursor; sem cursor, volta para o título. No celular: olha para cima, para o título, e passeia bem devagar
-    const so = toque.matches, a = calmo ? 0 : (t - t0) / 1000, ry = so ? -.46 + .17 * Math.sin(a * .42) + .05 * Math.sin(a * .23) : oy, rp = so ? -.36 + .06 * Math.sin(a * .31) : op;
+    const so = toque.matches, hm = so && !calmo ? gente(t, dt) : null, ry = hm ? hm[0] : so ? -.30 : oy, rp = hm ? hm[1] : so ? -.03 : op;
     const lim = (v, a) => a * Math.tanh(v / a), ty = g.on && !calmo ? lim((g.x - cx) / (e * 1.7), 1.0) : ry, tp = g.on && !calmo ? lim((g.y - cy) / (e * 3.4), .42) : rp;
     if (g.yaw === null) { g.yaw = ry; g.pit = rp; } const mola = 13, atr = 6.6; g.vy += ((ty - g.yaw) * mola - g.vy * atr) * dt; g.vp += ((tp - g.pit) * mola - g.vp * atr) * dt; g.yaw += g.vy * dt; g.pit += g.vp * dt;
     const s = r => 1 - Math.pow(1 - r, dt * 60); g.k += ((g.on ? 1 : 0) - g.k) * s(.05); g.mx += (g.x - g.mx) * s(.1); g.my += (g.y - g.my) * s(.1); const T = calmo ? 0 : t / 1000, X = calmo ? 1 : Math.min(1, (t - t0) / 2800);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.R, w, h); gl.uniform2f(U.C, cx, cy); gl.uniform1f(U.E, e); gl.uniform1f(U.T, T); gl.uniform1f(U.X, 1 - (1 - X) ** 2); gl.uniform1f(U.K, calmo ? 0 : g.k); gl.uniform2f(U.Mz, g.mx, g.my);
-    cv.dataset.olhar = g.yaw.toFixed(3) + ' ' + g.pit.toFixed(3);
-    gl.uniform2f(U.G, g.yaw + .03 * Math.sin(T * .45), g.pit + .018 * Math.sin(T * .6)); const passe = l => { gl.uniform1f(U.L, l); gl.drawArrays(gl.TRIANGLE_STRIP, 0, l > 1 ? nT : nv); };
+    if (hu.corpo === null) hu.corpo = g.yaw; hu.corpo += (g.yaw - hu.corpo) * (1 - Math.exp(-dt * 1.7)); hu.rol += ((g.yaw + .30) * .15 - hu.rol) * (1 - Math.exp(-dt * 3.2));
+    if (hm) gl.uniform3f(U.Hu, hu.rol + .012 * Math.sin(T * .52), hu.corpo * 1.5, .020 * Math.sin(T * 1.45)); else gl.uniform3f(U.Hu, 0, g.yaw + .03 * Math.sin(T * .45), 0);
+    cv.dataset.olhar = g.yaw.toFixed(3) + ' ' + g.pit.toFixed(3) + ' ' + g.on;
+    gl.uniform2f(U.G, g.yaw + (hm ? 0 : .03 * Math.sin(T * .45)), g.pit + (hm ? 0 : .018 * Math.sin(T * .6))); const passe = l => { gl.uniform1f(U.L, l); gl.drawArrays(gl.TRIANGLE_STRIP, 0, l > 1 ? nT : nv); };
      if (nivel < 3) passe(7); passe(1);
   }
   // aparelho lento: a cada meio segundo ruim, baixa um pouco a nitidez e corta os brilhos; no fim, desenha um quadro sim, um não

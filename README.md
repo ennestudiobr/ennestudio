@@ -62,7 +62,7 @@ O site tem português (raiz, `/`) e inglês (`/en/`). A troca fica na navbar (PT
 
 O fundo do topo é um véu de luz que atravessa a tela devagar (`assets/hero.js`, WebGL sem biblioteca). O preto domina e o laranja é só apoio; a luz enfraquece atrás dos textos. Com "reduzir movimento" ativado, a luz fica parada; sem WebGL, fica o degradê do `style.css`.
 
-Na frente do véu fica a figura de fios (`assets/figura.js`, WebGL sem biblioteca, sem foto): um busto anônimo que começa olhando para o título e vira a cabeça na direção do mouse. No celular ela fica abaixo dos botões, ignora o dedo (que está rolando a página) e se move sozinha, bem devagar, olhando para cima, para o título. Para tirar a figura, remova a classe `com-figura` do topo em `scripts/build.mjs`.
+Na frente do véu fica a figura de fios (`assets/figura.js`, WebGL sem biblioteca, sem foto): um busto anônimo que começa olhando para o título e vira a cabeça na direção do mouse. No celular ela fica abaixo dos botões, ignora o dedo (que está rolando a página) e se move sozinha, como gente: olha para o canto de cima de um lado, depois do outro, e para em três quartos olhando para a pessoa (`gente()` e `POSES`). Para tirar a figura, remova a classe `com-figura` do topo em `scripts/build.mjs`.
 
 O DNA é uma hélice horizontal tecida em fios de luz, no mesmo estilo da figura do topo (`assets/dna.js`, WebGL sem biblioteca), sem fundo próprio. No computador ele fica fixo na coluna esquerda da seção Sobre, do início do manifesto até logo abaixo da assinatura, gira com a rolagem e se acende de leve perto do mouse. No celular fica acima do texto, nunca atrás dele. O arquivo só carrega quando a pessoa chega perto da seção. Com "reduzir movimento" ativado, ele fica parado.
 
