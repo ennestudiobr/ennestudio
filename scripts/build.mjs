@@ -221,9 +221,9 @@ ${body}
 // ---------- página inicial ----------
 // bandeiras em círculo (ao lado do rótulo do topo)
 const FLAGS = { // desenho e cor do brilho
-  br: ['<path fill="#12934a" d="M0 0h24v24H0z"/><path fill="#ffd02e" d="M12 4.4 21.6 12 12 19.6 2.4 12z"/><circle cx="12" cy="12" r="4.4" fill="#1d3f9c"/>', 'rgba(0,190,90,.55)'],
-  de: ['<path fill="#17171a" d="M0 0h24v8H0z"/><path fill="#d91f2b" d="M0 8h24v8H0z"/><path fill="#ffc21a" d="M0 16h24v8H0z"/>', 'rgba(255,170,0,.5)'],
-  pt: ['<path fill="#0f7a45" d="M0 0h10v24H0z"/><path fill="#dc2430" d="M9.6 0H24v24H9.6z"/><circle cx="9.6" cy="12" r="3.7" fill="none" stroke="#ffd02e" stroke-width="1.8"/><circle cx="9.6" cy="12" r="1.6" fill="#fff"/>', 'rgba(255,50,50,.55)'],
+  br: ['<path fill="#00a850" d="M0 0h24v24H0z"/><path fill="#ffde00" d="M12 4.4 21.6 12 12 19.6 2.4 12z"/><circle cx="12" cy="12" r="4.4" fill="#1c3fc4"/>', 'rgba(0,190,90,.55)'],
+  de: ['<path fill="#17171a" d="M0 0h24v8H0z"/><path fill="#f2202e" d="M0 8h24v8H0z"/><path fill="#ffd000" d="M0 16h24v8H0z"/>', 'rgba(255,170,0,.5)'],
+  pt: ['<path fill="#009a4e" d="M0 0h10v24H0z"/><path fill="#fa2330" d="M9.6 0H24v24H9.6z"/><circle cx="9.6" cy="12" r="3.7" fill="none" stroke="#ffde00" stroke-width="1.8"/><circle cx="9.6" cy="12" r="1.6" fill="#fff"/>', 'rgba(255,50,50,.55)'],
 };
 function flags(lang, list) {
   const t = T[lang];

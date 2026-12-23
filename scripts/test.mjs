@@ -121,7 +121,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   ok('clique no case abre a página do case', page.url().endsWith(first), page.url());
   ok('página do case tem título e próximo case', (await page.$('.cs-hero h1')) && (await page.$('.cs-next a')));
   await settle(page); await noAnim(page); await shot(page, 'd-case-full', true);
-  await page.click('.back'); await page.waitForTimeout(2000);
+  await page.click('.back'); await page.waitForURL(u => u.pathname === '/' && !u.hash, { timeout: 8000 }).catch(() => {}); await page.waitForTimeout(600);
   ok('voltar leva à lista de cases', /\/$/.test(page.url()) && Math.abs(await page.$eval('#cases', e => e.getBoundingClientRect().top) - 68) < 40, page.url());
 
   for (const c of cases) { const r = await page.goto(`${BASE}/cases/${c}`); ok(`case /cases/${c} abre`, r.status() === 200); }
@@ -446,6 +446,27 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await rp.goto(BASE + '/');
   ok('pré-carregamento desligado com "reduzir movimento"', !(await rp.evaluate(() => document.documentElement.classList.contains('pl'))));
   await r.close();
+}
+
+// ---------------- celular: som ao tocar nas teclas ----------------
+// Alguns navegadores de celular informam o clique de um toque como se fosse de mouse; o som não pode depender disso.
+for (const comoMouse of [false, true]) {
+  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await c.addInitScript(m => {
+    sessionStorage.setItem('enne-pl', '1'); window.sons = 0;
+    const f = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { if (!this.loop) window.sons++; return f.apply(this, a); };
+    if (m) { const d = Object.getOwnPropertyDescriptor(PointerEvent.prototype, 'pointerType'); Object.defineProperty(PointerEvent.prototype, 'pointerType', { get() { return this.type === 'click' ? 'mouse' : d.get.call(this); } }); }
+  }, comoMouse);
+  const p = await c.newPage(); await p.goto(BASE + '/'); await p.waitForTimeout(900);
+  await p.evaluate(() => { const y = document.querySelector('.tk-foto').getBoundingClientRect().top + scrollY - 200; window.enneLenis ? enneLenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); }); await p.waitForTimeout(1200);
+  const n = [];
+  for (const i of [1, 2, 3, 3]) {
+    const a = await p.evaluate(() => sons), q = await p.evaluate(i => { const r = document.querySelector(`.tk-bs button:nth-child(${i})`).getBoundingClientRect(), e = Math.max(r.left, 4), d = Math.min(r.right, innerWidth - 4); return { x: (e + d) / 2, y: r.top + r.height / 2, livre: d - e > 8 }; }, i);
+    if (q.livre) await p.touchscreen.tap(q.x, q.y); await p.waitForTimeout(900);
+    n.push(await p.evaluate(() => sons) - a);
+  }
+  ok(`celular: um som por toque na tecla${comoMouse ? ' (clique informado como mouse)' : ''}`, n.join() === '1,1,1,1', n.join());
+  await c.close();
 }
 
 await browser.close(); server.close();
