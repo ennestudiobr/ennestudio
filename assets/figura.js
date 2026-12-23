@@ -65,16 +65,16 @@
       float dm=distance(s,Mz)/(E*.75);i*=1.+.45*K*exp(-dm*dm);h=clamp(i*1.15-.42,0.,1.);
       i*=smoothstep(b.y*.8-.03,b.y*.8+.07,X*1.25);i*=smoothstep(-3.1,-2.1,a.y);
       float g=max(.42,b.w*E*.0088)*L*(1.+p.z*.16);c=b.x;o=g;s+=vec2(-e.y,e.x)*b.x*(g+.5);gl_Position=vec4((s/R*2.-1.)*vec2(1.,-1.),0.,1.);}`;
-  const FS = `precision mediump float;varying float c,i,h,o;uniform float L;uniform float S;
-    void main(){float r=abs(c);if(S>.5){float f=1.-r;gl_FragColor=vec4(.02,.005,.005,1.)*f*f*min(1.,i*4.)*.26;return;}
+  const FS = `precision mediump float;varying float c,i,h,o;uniform float L;
+    void main(){float r=abs(c);
       if(L>1.5){float f=1.-r;f*=f;gl_FragColor=vec4(vec3(.90,.07,.025)*f*i*.10,0.);return;}
       float f=1.-smoothstep(max(0.,1.-1./(o+.5)),1.,r),j=clamp(i,0.,1.3);vec3 k=mix(vec3(.30,.014,.014),vec3(.86,.115,.045),smoothstep(.03,.60,j));k=mix(k,vec3(1.,.50,.24),h*h*.8);
-      float v=f*min(1.,.08+j*.98);gl_FragColor=vec4(k*v,v*.55);}`;
+      float v=f*min(1.,.08+j*.98);gl_FragColor=vec4(k*v*.84,v*.16);}`;
   let U, dados;
   function monta() {
   const pr = gl.createProgram(); for (const [t, f] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(t); gl.shaderSource(s, t === gl.FRAGMENT_SHADER ? f.replace('uniform float L;', 'uniform highp float L;') : f); gl.compileShader(s); gl.attachShader(pr, s); }
   ['a', 'd', 'm', 'b', 'br'].forEach((n, i) => gl.bindAttribLocation(pr, i, n)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { return false; }
-  gl.useProgram(pr); U = {}; for (const k of ['R', 'C', 'G', 'Mz', 'E', 'T', 'L', 'X', 'K', 'S']) U[k] = gl.getUniformLocation(pr, k);
+  gl.useProgram(pr); U = {}; for (const k of ['R', 'C', 'G', 'Mz', 'E', 'T', 'L', 'X', 'K']) U[k] = gl.getUniformLocation(pr, k);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); [[3, 0], [3, 12], [3, 24], [4, 36], [1, 52]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 56, o); });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (dados) gl.bufferData(gl.ARRAY_BUFFER, dados, gl.STATIC_DRAW); return true;
   }
@@ -91,8 +91,8 @@
     if (g.yaw === null) { g.yaw = oy; g.pit = op; } const mola = 13, atr = 6.6; g.vy += ((ty - g.yaw) * mola - g.vy * atr) * dt; g.vp += ((tp - g.pit) * mola - g.vp * atr) * dt; g.yaw += g.vy * dt; g.pit += g.vp * dt;
     const s = r => 1 - Math.pow(1 - r, dt * 60); g.k += ((g.on ? 1 : 0) - g.k) * s(.05); g.mx += (g.x - g.mx) * s(.1); g.my += (g.y - g.my) * s(.1); const T = calmo ? 0 : t / 1000, X = calmo ? 1 : Math.min(1, (t - t0) / 2800);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.R, w, h); gl.uniform2f(U.C, cx, cy); gl.uniform1f(U.E, e); gl.uniform1f(U.T, T); gl.uniform1f(U.X, 1 - (1 - X) ** 2); gl.uniform1f(U.K, calmo ? 0 : g.k); gl.uniform2f(U.Mz, g.mx, g.my);
-    gl.uniform2f(U.G, g.yaw + .03 * Math.sin(T * .45), g.pit + .018 * Math.sin(T * .6)); const passe = (l, z) => { gl.uniform1f(U.L, l); gl.uniform1f(U.S, z); gl.drawArrays(gl.TRIANGLE_STRIP, 0, l > 1 ? nT : nv); };
-    if (nivel < 2) passe(11, 1); if (nivel < 3) passe(7, 0); passe(1, 0);
+    gl.uniform2f(U.G, g.yaw + .03 * Math.sin(T * .45), g.pit + .018 * Math.sin(T * .6)); const passe = l => { gl.uniform1f(U.L, l); gl.drawArrays(gl.TRIANGLE_STRIP, 0, l > 1 ? nT : nv); };
+     if (nivel < 3) passe(7); passe(1);
   }
   // aparelho lento: a cada meio segundo ruim, baixa um pouco a nitidez e corta os brilhos; no fim, desenha um quadro sim, um não
   const passo = t => {
