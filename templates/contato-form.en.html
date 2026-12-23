@@ -12,11 +12,11 @@
 
           <div class="full" role="group" aria-labelledby="l-precisa"><span class="lbl" id="l-precisa">What do you need? <span class="opt">(optional)</span></span>
             <div class="opts" data-label="Precisa de" data-multi>
-              <label><input type="checkbox" id="p1" value="Visual identity"><span>Visual identity</span></label>
-              <label><input type="checkbox" id="p2" value="Full branding"><span>Full branding</span></label>
-              <label><input type="checkbox" id="p3" value="Website"><span>Website</span></label>
-              <label><input type="checkbox" id="p4" value="Social media"><span>Social media</span></label>
-              <label><input type="checkbox" id="p5" value="Not sure yet"><span>Not sure yet</span></label>
+              <label><input type="checkbox" id="of1" value="Norte: diagnosis"><span>Norte: diagnosis</span></label>
+              <label><input type="checkbox" id="of2" value="Essência: full brand"><span>Essência: full brand</span></label>
+              <label><input type="checkbox" id="of3" value="Presença: brand and website"><span>Presença: brand and website</span></label>
+              <label><input type="checkbox" id="of4" value="Monthly support"><span>Monthly support</span></label>
+              <label><input type="checkbox" id="of5" value="Not sure yet"><span>Not sure yet</span></label>
             </div></div>
 
           <div class="full" role="group" aria-labelledby="l-momento"><span class="lbl" id="l-momento">Where is the business right now? <span class="opt">(optional)</span></span>
@@ -26,12 +26,12 @@
               <label><input type="radio" name="momento" id="m3" value="Has a brand but struggles to use it well"><span>Has a brand but struggles to use it well</span></label>
             </div></div>
 
-          <div class="full" role="group" aria-labelledby="l-inv"><span class="lbl" id="l-inv">Expected budget <span class="opt">(optional)</span><span class="hint">__PRICE__</span></span>
-            <div class="opts" data-label="Investimento">
-              <label><input type="radio" name="inv" id="i1" value="Up to R$ 2k"><span>Up to R$ 2k</span></label>
-              <label><input type="radio" name="inv" id="i2" value="R$ 2k to 4k"><span>R$ 2k to 4k</span></label>
-              <label><input type="radio" name="inv" id="i3" value="R$ 4k to 7k"><span>R$ 4k to 7k</span></label>
-              <label><input type="radio" name="inv" id="i4" value="Over R$ 7k"><span>Over R$ 7k</span></label>
+          <div class="full" role="group" aria-labelledby="l-inv"><span class="lbl" id="l-inv">Expected budget<span class="hint">__PRICE__</span></span>
+            <div class="opts" data-label="Investimento" data-required>
+              <label><input type="radio" name="inv" id="fx1" value="R$ 1.8k to 8k"><span>R$ 1.8k to 8k</span></label>
+              <label><input type="radio" name="inv" id="fx2" value="R$ 8k to 15k"><span>R$ 8k to 15k</span></label>
+              <label><input type="radio" name="inv" id="fx3" value="Over R$ 15k"><span>Over R$ 15k</span></label>
+              <label><input type="radio" name="inv" id="fx4" value="I'd rather talk first"><span>I'd rather talk first</span></label>
             </div></div>
 
           <div><label for="prazo">When do you need it? <span class="opt">(optional)</span></label>
@@ -43,7 +43,7 @@
         <div class="hp" aria-hidden="true"><label for="site_empresa">Leave blank</label><input type="text" id="site_empresa" name="site_empresa" tabindex="-1" autocomplete="off"></div>
         <div class="send">
           <button class="btn dark" type="submit">Send<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
-          <small>Your answers go straight to my inbox. I don't use your data for anything else.</small>
+          <small>Your answers go straight to the studio and aren't used for anything else.</small>
         </div>
         <p class="msg" role="status" aria-live="polite"></p>
       </form>

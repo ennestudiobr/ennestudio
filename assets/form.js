@@ -41,6 +41,9 @@ const L = (pt, en) => (EN ? en : pt);
       const email = form.querySelector('#email');
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { msg.className = 'msg err'; msg.textContent = L('Confira o e-mail.', 'Please check your email address.'); email.focus(); return; }
 
+      const semEscolha = [...form.querySelectorAll('.opts[data-required]')].find(g => !g.querySelector('input:checked'));
+      if (semEscolha) { msg.className = 'msg err'; msg.textContent = L('Escolha uma faixa de investimento. Se tiver dúvida, marque “Prefiro conversar antes”.', 'Please choose a budget range. If unsure, pick “I\'d rather talk first”.'); semEscolha.querySelector('input').focus(); return; }
+
       btn.disabled = true; btn.textContent = L('Enviando...', 'Sending...');
       // O serviço de e-mail às vezes demora mais de um minuto: avisa, sem cancelar o envio.
       const slow = setTimeout(() => { msg.textContent = L('Ainda enviando. Está demorando mais que o normal; deixe esta página aberta até a confirmação.', "Still sending. It's taking longer than usual; please keep this page open until it's confirmed."); msg.scrollIntoView({ block: 'center' }); }, 8000);

@@ -2,7 +2,7 @@
   "hero": {
     "rotulo": "Branding  & Web Design studio",
     "titulo": "Reveal the essence of your brand.",
-    "texto": "Visual identity, websites and brand presence for self-care businesses and modern brands. It all starts with the story of the people behind it.",
+    "texto": "For businesses that are already good and don't look it yet. Positioning, identity and websites for self-care and modern brands, starting from the story of the people behind them.",
     "botao": "Start a project",
     "botao_secundario": "See cases"
   },
@@ -20,12 +20,12 @@
       {
         "letra": "E",
         "nome": "Explore",
-        "texto": "A long conversation about the business, its history, its audience and its market. This is where the briefing begins."
+        "texto": "A long conversation about the business, its history, its audience and its market. It all starts with listening."
       },
       {
         "letra": "N",
         "nome": "Navigate",
-        "texto": "With what I've learned, I set the direction: positioning, concept and the brand's place in its market."
+        "texto": "What we hear becomes direction: positioning, concept and the brand's place in its market."
       },
       {
         "letra": "N",
@@ -41,52 +41,60 @@
   },
   "servicos": {
     "titulo": "Services",
-    "texto": "Identity is the starting point. The website and ongoing work come after, built on the same foundation.",
+    "texto": "Three ways to start, depending on where the business is. After delivery, the brand can continue with monthly support.",
     "grupos": [
       {
-        "rotulo": "Identity",
-        "titulo": "The starting point",
+        "rotulo": "To get clarity",
+        "titulo": "Norte",
         "itens": [
           {
-            "nome": "Essential identity",
-            "texto": "Logo, colour palette, typography and essential applications.",
+            "nome": "Brand diagnosis",
+            "texto": "An in-depth conversation and a review of the current brand, its touchpoints and its competitors.",
             "preco": "From R$ 1,800"
           },
           {
-            "nome": "Full branding",
-            "texto": "The complete enne Method: strategy, identity, brand guidelines and applications."
+            "nome": "Direction in one document",
+            "texto": "Positioning, priorities and next steps, presented in conversation."
+          },
+          {
+            "nome": "The fee goes towards the project",
+            "texto": "Fully deducted if you commission Essência or Presença within 30 days."
           }
         ]
       },
       {
-        "rotulo": "Digital",
-        "titulo": "Website",
+        "rotulo": "To reposition",
+        "titulo": "Essência",
         "itens": [
           {
-            "nome": "Business website",
-            "texto": "Your identity applied to a website built to present the business and bring in enquiries."
+            "nome": "Strategy and language",
+            "texto": "The complete enne Method: positioning, tone of voice and key messages."
           },
           {
-            "nome": "Pages and landing pages",
-            "texto": "For launches, specific services and campaigns."
+            "nome": "Visual identity",
+            "texto": "Logo, symbol, colour palette, typography and applications for everyday use."
+          },
+          {
+            "nome": "Brand guidelines",
+            "texto": "How to use the brand and the reason behind each decision, so it stays consistent."
           }
         ]
       },
       {
-        "rotulo": "For identity clients",
-        "titulo": "Ongoing",
+        "rotulo": "To relaunch in full",
+        "titulo": "Presença",
         "itens": [
           {
-            "nome": "Monthly social media",
-            "texto": "Posts, carousels and art direction for your profile."
+            "nome": "Everything in Essência",
+            "texto": "From strategy to guidelines, built first."
           },
           {
-            "nome": "Stationery and packaging",
-            "texto": "Your identity applied to physical materials."
+            "nome": "Website",
+            "texto": "Your identity applied to a site that presents the business and brings in enquiries, with a panel you can edit."
           },
           {
-            "nome": "Consulting",
-            "texto": "Support as the brand is applied and evolves."
+            "nome": "Launch materials",
+            "texto": "The pieces that introduce the new brand to current and future clients."
           }
         ]
       }
@@ -106,11 +114,11 @@
   },
   "contato": {
     "titulo": "Shall we talk about your brand?",
-    "texto": "It takes about three minutes. I read every answer myself and get back to you through the contact you leave.",
-    "disponibilidade": "Currently taking new projects"
+    "texto": "It takes about three minutes. Alesandro reads every answer personally and gets back to you through the contact you leave.",
+    "disponibilidade": "Up to two new projects a month"
   },
   "seo": {
     "titulo": "ennestudio — Brand & Web Design",
-    "descricao": "Branding studio for self-care businesses and modern brands. Visual identity, websites and brand presence through the enne Method."
+    "descricao": "Branding studio for businesses that are already good and don't look it yet. Positioning, visual identity and websites for self-care and modern brands."
   }
 }

@@ -260,7 +260,7 @@ function home(lang) {
   // Método enne: em português "Método enne", em inglês "enne Method" (mesmo estilo: script desfocado + Manrope).
   const sig = `<i><span class="s0">${t.method}</span><span class="s1" aria-hidden="true">${t.method}</span><span class="s2" aria-hidden="true">${t.method}</span></i>`;
   const form = lang === 'pt'
-    ? read('templates/contato-form.html').replace('A identidade visual começa em R$ 1.800.', esc(firstPrice(site)))
+    ? read('templates/contato-form.html').replace('__PRICE__', esc(firstPrice(site)))
     : read(`templates/contato-form.${lang}.html`).replace('__PRICE__', esc(firstPrice(site)));
   const body = `
   <section class="hero">

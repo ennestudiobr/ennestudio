@@ -12,11 +12,11 @@
 
           <div class="full" role="group" aria-labelledby="l-precisa"><span class="lbl" id="l-precisa">Do que você precisa? <span class="opt">(opcional)</span></span>
             <div class="opts" data-label="Precisa de" data-multi>
-              <label><input type="checkbox" id="p1" value="Identidade visual"><span>Identidade visual</span></label>
-              <label><input type="checkbox" id="p2" value="Branding completo"><span>Branding completo</span></label>
-              <label><input type="checkbox" id="p3" value="Site"><span>Site</span></label>
-              <label><input type="checkbox" id="p4" value="Social media"><span>Social media</span></label>
-              <label><input type="checkbox" id="p5" value="Ainda não sei"><span>Ainda não sei</span></label>
+              <label><input type="checkbox" id="of1" value="Norte: diagnóstico"><span>Norte: diagnóstico</span></label>
+              <label><input type="checkbox" id="of2" value="Essência: marca completa"><span>Essência: marca completa</span></label>
+              <label><input type="checkbox" id="of3" value="Presença: marca e site"><span>Presença: marca e site</span></label>
+              <label><input type="checkbox" id="of4" value="Acompanhamento mensal"><span>Acompanhamento mensal</span></label>
+              <label><input type="checkbox" id="of5" value="Ainda não sei"><span>Ainda não sei</span></label>
             </div></div>
 
           <div class="full" role="group" aria-labelledby="l-momento"><span class="lbl" id="l-momento">Em que momento o negócio está? <span class="opt">(opcional)</span></span>
@@ -26,12 +26,12 @@
               <label><input type="radio" name="momento" id="m3" value="Tem marca, mas não consegue aplicar bem"><span>Tem marca, mas não consegue aplicar bem</span></label>
             </div></div>
 
-          <div class="full" role="group" aria-labelledby="l-inv"><span class="lbl" id="l-inv">Investimento previsto <span class="opt">(opcional)</span><span class="hint">A identidade visual começa em R$ 1.800.</span></span>
-            <div class="opts" data-label="Investimento">
-              <label><input type="radio" name="inv" id="i1" value="Até R$ 2 mil"><span>Até R$ 2 mil</span></label>
-              <label><input type="radio" name="inv" id="i2" value="R$ 2 a 4 mil"><span>R$ 2 a 4 mil</span></label>
-              <label><input type="radio" name="inv" id="i3" value="R$ 4 a 7 mil"><span>R$ 4 a 7 mil</span></label>
-              <label><input type="radio" name="inv" id="i4" value="Acima de R$ 7 mil"><span>Acima de R$ 7 mil</span></label>
+          <div class="full" role="group" aria-labelledby="l-inv"><span class="lbl" id="l-inv">Investimento previsto<span class="hint">__PRICE__</span></span>
+            <div class="opts" data-label="Investimento" data-required>
+              <label><input type="radio" name="inv" id="fx1" value="R$ 1.800 a 8 mil"><span>R$ 1.800 a 8 mil</span></label>
+              <label><input type="radio" name="inv" id="fx2" value="R$ 8 a 15 mil"><span>R$ 8 a 15 mil</span></label>
+              <label><input type="radio" name="inv" id="fx3" value="Acima de R$ 15 mil"><span>Acima de R$ 15 mil</span></label>
+              <label><input type="radio" name="inv" id="fx4" value="Prefiro conversar antes"><span>Prefiro conversar antes</span></label>
             </div></div>
 
           <div><label for="prazo">Para quando você precisa? <span class="opt">(opcional)</span></label>
@@ -43,7 +43,7 @@
         <div class="hp" aria-hidden="true"><label for="site_empresa">Não preencha</label><input type="text" id="site_empresa" name="site_empresa" tabindex="-1" autocomplete="off"></div>
         <div class="send">
           <button class="btn dark" type="submit">Enviar<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
-          <small>Suas respostas vão direto para o meu e-mail. Não uso seus dados para mais nada.</small>
+          <small>Suas respostas vão direto para o estúdio e não são usadas para mais nada.</small>
         </div>
         <p class="msg" role="status" aria-live="polite"></p>
       </form>

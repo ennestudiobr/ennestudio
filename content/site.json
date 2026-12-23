@@ -7,7 +7,7 @@
       "pt"
     ],
     "titulo": "Revele a essência da sua marca.",
-    "texto": "Identidade visual, site e presença de marca para negócios de autocuidado e marcas modernas. Tudo começa pela história de quem está por trás.",
+    "texto": "Para negócios que já são bons e ainda não parecem. Posicionamento, identidade e site para autocuidado e marcas modernas, a partir da história de quem está por trás.",
     "botao": "Começar um projeto",
     "botao_secundario": "Ver cases"
   },
@@ -26,12 +26,12 @@
       {
         "letra": "E",
         "nome": "Entender",
-        "texto": "Uma conversa longa sobre o negócio, a história, o público e o mercado. É aqui que começa o briefing."
+        "texto": "Uma conversa longa sobre o negócio, a história, o público e o mercado. Tudo começa ouvindo."
       },
       {
         "letra": "N",
         "nome": "Nortear",
-        "texto": "Com o que aprendi, defino o norte: posicionamento, conceito e o lugar da marca no mercado."
+        "texto": "O que ouvimos vira direção: posicionamento, conceito e o lugar da marca no mercado."
       },
       {
         "letra": "N",
@@ -47,55 +47,63 @@
   },
   "servicos": {
     "titulo": "Serviços",
-    "texto": "A identidade é o ponto de partida. O site e a continuidade vêm depois, construídos sobre a mesma base.",
+    "texto": "Três formas de começar, conforme o momento do negócio. Depois da entrega, a marca pode seguir com acompanhamento mensal.",
     "grupos": [
       {
-        "rotulo": "Identidade",
-        "titulo": "O ponto de partida",
-        "destaque": true,
+        "rotulo": "Para ter clareza",
+        "titulo": "Norte",
+        "destaque": false,
         "itens": [
           {
-            "nome": "Identidade essencial",
-            "texto": "Logotipo, paleta, tipografia e aplicações essenciais.",
+            "nome": "Diagnóstico da marca",
+            "texto": "Conversa de imersão e leitura da marca atual, dos pontos de contato e dos concorrentes.",
             "preco": "A partir de R$ 1.800"
           },
           {
-            "nome": "Branding completo",
-            "texto": "O Método enne completo: estratégia, identidade, manual de marca e aplicações."
+            "nome": "Direção em um documento",
+            "texto": "Posicionamento, prioridades e próximos passos, apresentados em conversa."
+          },
+          {
+            "nome": "O valor volta para o projeto",
+            "texto": "Abatido por inteiro se você contratar Essência ou Presença em até 30 dias."
           }
         ]
       },
       {
-        "rotulo": "Digital",
-        "titulo": "Site",
-        "destaque": false,
+        "rotulo": "Para reposicionar",
+        "titulo": "Essência",
+        "destaque": true,
         "itens": [
           {
-            "nome": "Site institucional",
-            "texto": "A identidade aplicada num site pensado para apresentar o negócio e gerar contato."
+            "nome": "Estratégia e linguagem",
+            "texto": "O Método enne completo: posicionamento, tom de voz e mensagens principais."
           },
           {
-            "nome": "Páginas e landing pages",
-            "texto": "Para lançamentos, serviços específicos e campanhas."
+            "nome": "Identidade visual",
+            "texto": "Logotipo, símbolo, paleta, tipografia e aplicações para o dia a dia do negócio."
+          },
+          {
+            "nome": "Manual de marca",
+            "texto": "As regras de uso e o motivo de cada decisão, para a marca se manter coerente."
           }
         ]
       },
       {
-        "rotulo": "Para clientes de identidade",
-        "titulo": "Continuidade",
+        "rotulo": "Para relançar por inteiro",
+        "titulo": "Presença",
         "destaque": false,
         "itens": [
           {
-            "nome": "Social media mensal",
-            "texto": "Posts, carrosséis e direção de arte do perfil."
+            "nome": "Tudo o que está na Essência",
+            "texto": "Da estratégia ao manual, construído primeiro."
           },
           {
-            "nome": "Papelaria e embalagens",
-            "texto": "A identidade aplicada em materiais físicos."
+            "nome": "Site",
+            "texto": "A identidade aplicada num site que apresenta o negócio e gera contato, com painel para você editar."
           },
           {
-            "nome": "Consultoria",
-            "texto": "Acompanhamento da aplicação e da evolução da marca."
+            "nome": "Materiais de lançamento",
+            "texto": "As peças para apresentar a nova marca a quem já é cliente e a quem ainda vai ser."
           }
         ]
       }
@@ -117,12 +125,12 @@
   },
   "contato": {
     "titulo": "Vamos conversar sobre a sua marca?",
-    "texto": "Leva uns três minutos. Eu leio cada resposta pessoalmente e volto a falar com você pelo contato que deixar.",
-    "disponibilidade": "Agenda aberta para novos projetos",
+    "texto": "Leva uns três minutos. Alesandro lê cada resposta pessoalmente e volta a falar com você pelo contato que deixar.",
+    "disponibilidade": "Até dois projetos novos por mês",
     "email": "contatoennestudio@gmail.com"
   },
   "seo": {
     "titulo": "ennestudio — Brand & Web Design",
-    "descricao": "Estúdio de branding para negócios de autocuidado e marcas modernas. Identidade visual, sites e presença de marca pelo Método enne."
+    "descricao": "Estúdio de branding para negócios que já são bons e ainda não parecem. Posicionamento, identidade visual e sites para autocuidado e marcas modernas."
   }
 }

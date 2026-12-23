@@ -101,6 +101,9 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await page.click('#form button[type=submit]'); await page.waitForTimeout(300);
   ok('formulário vazio mostra erro', /obrigat|preencha|nome/i.test(await page.$eval('#form .msg', e => e.textContent)), await page.$eval('#form .msg', e => e.textContent));
   await page.fill('#nome', 'Teste'); await page.fill('#negocio', 'Negócio teste'); await page.fill('#email', 'teste@example.com');
+  await page.click('#form button[type=submit]'); await page.waitForTimeout(200);
+  ok('formulário pede a faixa de investimento', /faixa de investimento/.test(await page.$eval('#form .msg', e => e.textContent)));
+  await page.click('label:has(#fx2)');
   await page.waitForTimeout(3100);
   await page.click('#form button[type=submit]'); await page.waitForTimeout(1200);
   ok('formulário enviado com sucesso', await page.$('#form .done, .done'), await page.$eval('#form', e => e.innerText.slice(0, 80)));
@@ -209,6 +212,9 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await page.click('#form button[type=submit]');
   ok('inglês: erro do formulário em inglês', /fill in your name/.test(await page.textContent('#form .msg')));
   await page.fill('#nome', 'Test Person'); await page.fill('#negocio', 'Test Co'); await page.fill('#email', 'test@example.com');
+  await page.click('#form button[type=submit]');
+  ok('inglês: formulário pede a faixa de investimento', /budget range/.test(await page.textContent('#form .msg')));
+  await page.click('label:has(#fx2)');
   await page.waitForTimeout(3100); await page.click('#form button[type=submit]'); await page.waitForSelector('#form .done', { timeout: 5000 }).catch(() => {});
   ok('inglês: envio confirmado em inglês e marcado como inglês', /Received/.test(await page.textContent('#form')) && sent && /Ingl/.test(sent['Idioma'] || '') && /\(EN\)/.test(sent._subject || ''), JSON.stringify(sent || {}).slice(0, 120));
   // Foto do manifesto: círculo laranja centralizado e um pouco à esquerda.
