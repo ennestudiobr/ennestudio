@@ -125,7 +125,7 @@ const casesPT = fs.readdirSync(path.join(ROOT, 'content/cases'))
 const CASES = { pt: casesPT, en: casesPT.map(c => merge(c, c.en || {})) };
 
 // Versão dos arquivos (o navegador baixa de novo quando algo muda).
-const v = crypto.createHash('md5').update(['assets/style.css', 'assets/site.js', 'assets/form.js', 'assets/dna.js', 'assets/hero.js', 'assets/figura.js'].map(read).join('')).digest('hex').slice(0, 8);
+const v = crypto.createHash('md5').update(['assets/style.css', 'assets/site.js', 'assets/form.js', 'assets/dna.js', 'assets/hero.js', 'assets/figura.js', 'assets/servicos.js'].map(read).join('')).digest('hex').slice(0, 8);
 const year = new Date().getFullYear();
 const ext = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5"/></svg>';
 const homeUrl = lang => T[lang].base + '/';
@@ -146,6 +146,7 @@ function layout(lang, { title, desc, image, path: pg, body, home = false, noinde
 <html lang="${t.html}">
 <head>
 <meta charset="utf-8">
+<script>try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&location.hash.length<2)history.scrollRestoration='manual'}catch(e){}</script>
 <script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('enne-pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('pl');sessionStorage.setItem('enne-pl','1');['/assets/logo-claro.svg','/assets/simbolo-claro.svg','/assets/pl-logo-glow.webp','/assets/pl-mark-glow.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});setTimeout(function(){d.classList.remove('pl','pl-out')},7000)}}catch(e){}})(document.documentElement)</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -211,6 +212,7 @@ ${body}
 <script src="/assets/form.js?v=${v}" defer></script>
 <script src="/assets/hero.js?v=${v}" defer></script>
 <script src="/assets/figura.js?v=${v}" defer></script>
+<script src="/assets/servicos.js?v=${v}" defer></script>
 </body>
 </html>
 `;
@@ -232,7 +234,7 @@ function flags(lang, list) {
   return `<span class="flags" role="img" aria-label="${label}">${items.map(c => `<span style="--c:${FLAGS[c][1]}" aria-hidden="true"><svg viewBox="0 0 24 24">${FLAGS[c][0]}</svg><em>${t.countries[c]}</em></span>`).join('')}</span>`;
 }
 function firstPrice(site) {
-  for (const g of site.servicos.grupos || []) for (const x of g.itens || []) if (has(x.preco)) return `${x.nome}: ${x.preco.charAt(0).toLowerCase()}${x.preco.slice(1)}.`;
+  for (const g of site.servicos.grupos || []) if (has(g.preco)) return `${g.titulo}: ${g.preco.charAt(0).toLowerCase()}${g.preco.slice(1)}.`;
   return '';
 }
 
@@ -252,12 +254,8 @@ function home(lang) {
           <div class="card-top"><span class="L" aria-hidden="true">${esc(e.letra)}</span><span class="idx">0${i + 1} / 0${m.etapas.length}</span></div>
           <div class="card-body"><span class="capsule">${esc(e.nome)}</span><p>${esc(e.texto)}</p></div>
         </li>`).join('');
-  const groups = (s.grupos || []).map(g => `
-        <div class="layer${g.destaque ? ' main' : ''}">
-          <span class="label">${esc(g.rotulo)}</span>
-          <h3>${esc(g.titulo)}</h3>
-          <ul>${(g.itens || []).map(x => `<li><strong>${esc(x.nome)}</strong><span>${esc(x.texto)}</span>${has(x.preco) ? `<em>${esc(x.preco)}</em>` : ''}</li>`).join('')}</ul>
-        </div>`).join('');
+  const servs = (s.grupos || []).slice(0, 3); // três teclas fotografadas, uma por serviço
+  const arrowServ = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>';
   // Método enne: em português "Método enne", em inglês "enne Method" (mesmo estilo: script desfocado + Manrope).
   const sig = `<i><span class="s0">${t.method}</span><span class="s1" aria-hidden="true">${t.method}</span><span class="s2" aria-hidden="true">${t.method}</span></i>`;
   const form = lang === 'pt'
@@ -277,13 +275,6 @@ function home(lang) {
     <a class="cue" href="#cases" aria-label="${t.scrollTo}"><span class="label">${t.scroll}</span><i></i></a>
     <div class="moldura" aria-hidden="true"><div class="wrap"><span class="label">enne © ${year}</span><span class="label">${esc(pr.numero)} ${t.served}</span></div></div>
   </section>
-
-  <div class="proof">
-    <div class="wrap">
-      <div class="num">${esc(pr.numero)}</div>
-      <p><strong>${esc(pr.destaque)}</strong>${esc(pr.texto)}</p>
-    </div>
-  </div>
 
   <section id="cases">
     <div class="wrap">
@@ -310,13 +301,20 @@ function home(lang) {
     </div>
   </section>
 
-  <section id="servicos">
+  <section class="sv-sec" id="servicos">
     <div class="wrap">
-      <div class="head">
-        <h2 class="split">${split(s.titulo)}</h2>
-        <p>${esc(s.texto)}</p>
-      </div>
-      <div class="layers">${groups}
+      <div class="head"><h2 class="split">${split(s.titulo)}</h2></div>
+      <div class="tk">
+        <div class="tk-palco"><div class="tk-foto">
+          <img alt="" src="/assets/teclas/prova.webp?v=${v}" width="2000" height="727" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas>
+          <div class="tk-bs" role="tablist" aria-label="${esc(s.titulo)}">${servs.map((g, i) => `<button type="button" role="tab" id="sv-b${i}" aria-controls="sv-p${i}" aria-selected="${!i}" aria-label="${esc(g.titulo)}"></button>`).join('')}</div>
+        </div></div>
+        <div class="tk-txt">${servs.map((g, i) => `
+          <div class="tk-t${i ? '' : ' on'}" role="tabpanel" id="sv-p${i}" aria-labelledby="sv-b${i}">
+            <div class="tk-e"><h3>${esc(g.titulo)}</h3><p class="tk-frase">${esc(g.frase)}</p></div>
+            <div><p>${esc(g.resumo)}${has(g.preco) ? `<small>${esc(g.preco)}. ${esc(g.nota || '')}</small>` : ''}</p><a class="btn solid" href="#contato" data-of="of${i + 1}">${esc(g.botao)}${arrowServ}</a></div>
+          </div>`).join('')}
+        </div>
       </div>
     </div>
   </section>

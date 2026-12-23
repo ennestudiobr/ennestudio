@@ -4,11 +4,6 @@
           <div><label for="negocio">Nome do negócio</label><input type="text" id="negocio" name="negocio" autocomplete="organization" required data-label="Negócio"></div>
           <div><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required data-label="E-mail"></div>
           <div><label for="whats">WhatsApp <span class="opt">(opcional)</span></label><input type="tel" id="whats" name="whats" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" data-label="WhatsApp"></div>
-          <div><label for="segmento">Segmento <span class="opt">(opcional)</span></label>
-            <select id="segmento" name="segmento" data-label="Segmento">
-              <option value="">Escolha</option><option>Barbearia</option><option>Estética e beleza</option><option>Bem-estar</option><option>Moda</option><option>Outro</option>
-            </select></div>
-          <div><label for="link">Instagram ou site atual <span class="opt">(opcional)</span></label><input type="text" id="link" name="link" placeholder="@seunegocio" data-label="Instagram / site"></div>
 
           <div class="full" role="group" aria-labelledby="l-precisa"><span class="lbl" id="l-precisa">Do que você precisa? <span class="opt">(opcional)</span></span>
             <div class="opts" data-label="Precisa de" data-multi>
@@ -19,13 +14,6 @@
               <label><input type="checkbox" id="of5" value="Ainda não sei"><span>Ainda não sei</span></label>
             </div></div>
 
-          <div class="full" role="group" aria-labelledby="l-momento"><span class="lbl" id="l-momento">Em que momento o negócio está? <span class="opt">(opcional)</span></span>
-            <div class="opts" data-label="Momento">
-              <label><input type="radio" name="momento" id="m1" value="Vai abrir"><span>Vai abrir</span></label>
-              <label><input type="radio" name="momento" id="m2" value="Em operação, quer reposicionar"><span>Em operação, quer reposicionar</span></label>
-              <label><input type="radio" name="momento" id="m3" value="Tem marca, mas não consegue aplicar bem"><span>Tem marca, mas não consegue aplicar bem</span></label>
-            </div></div>
-
           <div class="full" role="group" aria-labelledby="l-inv"><span class="lbl" id="l-inv">Investimento previsto<span class="hint">__PRICE__</span></span>
             <div class="opts" data-label="Investimento" data-required>
               <label><input type="radio" name="inv" id="fx1" value="R$ 1.800 a 8 mil"><span>R$ 1.800 a 8 mil</span></label>
@@ -34,11 +22,25 @@
               <label><input type="radio" name="inv" id="fx4" value="Prefiro conversar antes"><span>Prefiro conversar antes</span></label>
             </div></div>
 
+          <div class="full"><button type="button" class="adianta" aria-expanded="false" aria-controls="mais">Adiantar detalhes <span class="opt">(opcional)</span><i></i></button></div>
+          <div class="full mais" id="mais"><div><div class="fgrid">
+          <div><label for="segmento">Segmento <span class="opt">(opcional)</span></label>
+            <select id="segmento" name="segmento" data-label="Segmento">
+              <option value="">Escolha</option><option>Barbearia</option><option>Estética e beleza</option><option>Bem-estar</option><option>Moda</option><option>Outro</option>
+            </select></div>
+          <div><label for="link">Instagram ou site atual <span class="opt">(opcional)</span></label><input type="text" id="link" name="link" placeholder="@seunegocio" data-label="Instagram / site"></div>
+          <div class="full" role="group" aria-labelledby="l-momento"><span class="lbl" id="l-momento">Em que momento o negócio está? <span class="opt">(opcional)</span></span>
+            <div class="opts" data-label="Momento">
+              <label><input type="radio" name="momento" id="m1" value="Vai abrir"><span>Vai abrir</span></label>
+              <label><input type="radio" name="momento" id="m2" value="Em operação, quer reposicionar"><span>Em operação, quer reposicionar</span></label>
+              <label><input type="radio" name="momento" id="m3" value="Tem marca, mas não consegue aplicar bem"><span>Tem marca, mas não consegue aplicar bem</span></label>
+            </div></div>
           <div><label for="prazo">Para quando você precisa? <span class="opt">(opcional)</span></label>
             <select id="prazo" name="prazo" data-label="Prazo">
               <option value="">Escolha</option><option>Neste mês</option><option>Em 1 a 2 meses</option><option>Em 3 meses ou mais</option><option>Sem pressa</option>
             </select></div>
           <div class="full"><label for="historia">Conte um pouco sobre o negócio <span class="opt">(opcional)</span><span class="hint">O que vende, há quanto tempo, o que te incomoda na imagem atual.</span></label><textarea id="historia" name="historia" data-label="Sobre o negócio"></textarea></div>
+          </div></div></div>
         </div>
         <div class="hp" aria-hidden="true"><label for="site_empresa">Não preencha</label><input type="text" id="site_empresa" name="site_empresa" tabindex="-1" autocomplete="off"></div>
         <div class="send">

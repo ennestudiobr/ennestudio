@@ -106,7 +106,7 @@
     const lim = (v, a) => a * Math.tanh(v / a), ty = g.on && !calmo ? lim((g.x - cx) / (e * 1.7), 1.0) : ry, tp = g.on && !calmo ? lim((g.y - cy) / (e * 3.4), .42) : rp;
     if (g.yaw === null) { g.yaw = ry; g.pit = rp; } const mola = 13, atr = 6.6; g.vy += ((ty - g.yaw) * mola - g.vy * atr) * dt; g.vp += ((tp - g.pit) * mola - g.vp * atr) * dt; g.yaw += g.vy * dt; g.pit += g.vp * dt;
     const s = r => 1 - Math.pow(1 - r, dt * 60); g.k += ((g.on ? 1 : 0) - g.k) * s(.05); g.mx += (g.x - g.mx) * s(.1); g.my += (g.y - g.my) * s(.1); const T = calmo ? 0 : t / 1000, X = calmo ? 1 : Math.min(1, (t - t0) / 2800);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.R, w, h); gl.uniform2f(U.C, cx, cy); gl.uniform1f(U.E, e); gl.uniform1f(U.T, T); gl.uniform1f(U.X, 1 - (1 - X) ** 2); gl.uniform1f(U.K, calmo ? 0 : g.k); gl.uniform2f(U.Mz, g.mx, g.my);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.R, w, h); cv.__g = [cx, cy, e, 1.15, 1.6]; gl.uniform2f(U.C, cx, cy); gl.uniform1f(U.E, e); gl.uniform1f(U.T, T); gl.uniform1f(U.X, 1 - (1 - X) ** 2); gl.uniform1f(U.K, calmo ? 0 : g.k); gl.uniform2f(U.Mz, g.mx, g.my);
     if (hu.corpo === null) hu.corpo = g.yaw; hu.corpo += (g.yaw - hu.corpo) * (1 - Math.exp(-dt * 1.7)); hu.rol += ((g.yaw + .30) * .15 - hu.rol) * (1 - Math.exp(-dt * 3.2));
     if (hm) gl.uniform3f(U.Hu, hu.rol + .012 * Math.sin(T * .52), hu.corpo * 1.5, .020 * Math.sin(T * 1.45)); else gl.uniform3f(U.Hu, 0, g.yaw + .03 * Math.sin(T * .45), 0);
     cv.dataset.olhar = g.yaw.toFixed(3) + ' ' + g.pit.toFixed(3) + ' ' + g.on;

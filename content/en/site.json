@@ -6,10 +6,6 @@
     "botao": "Start a project",
     "botao_secundario": "See cases"
   },
-  "prova": {
-    "destaque": "More than a hundred brands served",
-    "texto": ", from barbershops and beauty studios to fashion, wellness and specialised services."
-  },
   "cases": {
     "titulo": "Cases",
     "texto": "Businesses that were already good and needed their image to show it."
@@ -41,62 +37,30 @@
   },
   "servicos": {
     "titulo": "Services",
-    "texto": "Three ways to start, depending on where the business is. After delivery, the brand can continue with monthly support.",
     "grupos": [
       {
-        "rotulo": "To get clarity",
         "titulo": "Norte",
-        "itens": [
-          {
-            "nome": "Brand diagnosis",
-            "texto": "An in-depth conversation and a review of the current brand, its touchpoints and its competitors.",
-            "preco": "From R$ 1,800"
-          },
-          {
-            "nome": "Direction in one document",
-            "texto": "Positioning, priorities and next steps, presented in conversation."
-          },
-          {
-            "nome": "The fee goes towards the project",
-            "texto": "Fully deducted if you commission Essência or Presença within 30 days."
-          }
-        ]
+        "frase": "To know what to change.",
+        "resumo": "Brand diagnosis and direction.",
+        "preco": "From R$ 1,800",
+        "nota": "The fee is deducted if you commission Essência or Presença within 30 days.",
+        "botao": "Start with Norte"
       },
       {
-        "rotulo": "To reposition",
         "titulo": "Essência",
-        "itens": [
-          {
-            "nome": "Strategy and language",
-            "texto": "The complete enne Method: positioning, tone of voice and key messages."
-          },
-          {
-            "nome": "Visual identity",
-            "texto": "Logo, symbol, colour palette, typography and applications for everyday use."
-          },
-          {
-            "nome": "Brand guidelines",
-            "texto": "How to use the brand and the reason behind each decision, so it stays consistent."
-          }
-        ]
+        "frase": "To look as good as you are.",
+        "resumo": "Strategy, visual identity and brand guidelines.",
+        "preco": "",
+        "nota": "",
+        "botao": "Start with Essência"
       },
       {
-        "rotulo": "To relaunch in full",
         "titulo": "Presença",
-        "itens": [
-          {
-            "nome": "Everything in Essência",
-            "texto": "From strategy to guidelines, built first."
-          },
-          {
-            "nome": "Website",
-            "texto": "Your identity applied to a site that presents the business and brings in enquiries, with a panel you can edit."
-          },
-          {
-            "nome": "Launch materials",
-            "texto": "The pieces that introduce the new brand to current and future clients."
-          }
-        ]
+        "frase": "To relaunch in full.",
+        "resumo": "Everything in Essência, plus a website and launch materials.",
+        "preco": "",
+        "nota": "",
+        "botao": "Start with Presença"
       }
     ]
   },

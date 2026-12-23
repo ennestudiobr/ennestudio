@@ -12,9 +12,7 @@
     "botao_secundario": "Ver cases"
   },
   "prova": {
-    "numero": "+100",
-    "destaque": "Mais de cem marcas atendidas",
-    "texto": ", de barbearias e estúdios de estética a moda, bem-estar e serviços especializados."
+    "numero": "+100"
   },
   "cases": {
     "titulo": "Cases",
@@ -47,65 +45,30 @@
   },
   "servicos": {
     "titulo": "Serviços",
-    "texto": "Três formas de começar, conforme o momento do negócio. Depois da entrega, a marca pode seguir com acompanhamento mensal.",
     "grupos": [
       {
-        "rotulo": "Para ter clareza",
         "titulo": "Norte",
-        "destaque": false,
-        "itens": [
-          {
-            "nome": "Diagnóstico da marca",
-            "texto": "Conversa de imersão e leitura da marca atual, dos pontos de contato e dos concorrentes.",
-            "preco": "A partir de R$ 1.800"
-          },
-          {
-            "nome": "Direção em um documento",
-            "texto": "Posicionamento, prioridades e próximos passos, apresentados em conversa."
-          },
-          {
-            "nome": "O valor volta para o projeto",
-            "texto": "Abatido por inteiro se você contratar Essência ou Presença em até 30 dias."
-          }
-        ]
+        "frase": "Para saber o que mudar.",
+        "resumo": "Diagnóstico e direção da marca.",
+        "preco": "A partir de R$ 1.800",
+        "nota": "O valor é abatido se você contratar Essência ou Presença em até 30 dias.",
+        "botao": "Começar pelo Norte"
       },
       {
-        "rotulo": "Para reposicionar",
         "titulo": "Essência",
-        "destaque": true,
-        "itens": [
-          {
-            "nome": "Estratégia e linguagem",
-            "texto": "O Método enne completo: posicionamento, tom de voz e mensagens principais."
-          },
-          {
-            "nome": "Identidade visual",
-            "texto": "Logotipo, símbolo, paleta, tipografia e aplicações para o dia a dia do negócio."
-          },
-          {
-            "nome": "Manual de marca",
-            "texto": "As regras de uso e o motivo de cada decisão, para a marca se manter coerente."
-          }
-        ]
+        "frase": "Para parecer tão bom quanto é.",
+        "resumo": "Estratégia, identidade visual e manual de marca.",
+        "preco": "",
+        "nota": "",
+        "botao": "Começar pela Essência"
       },
       {
-        "rotulo": "Para relançar por inteiro",
         "titulo": "Presença",
-        "destaque": false,
-        "itens": [
-          {
-            "nome": "Tudo o que está na Essência",
-            "texto": "Da estratégia ao manual, construído primeiro."
-          },
-          {
-            "nome": "Site",
-            "texto": "A identidade aplicada num site que apresenta o negócio e gera contato, com painel para você editar."
-          },
-          {
-            "nome": "Materiais de lançamento",
-            "texto": "As peças para apresentar a nova marca a quem já é cliente e a quem ainda vai ser."
-          }
-        ]
+        "frase": "Para relançar por inteiro.",
+        "resumo": "Tudo da Essência, mais site e materiais de lançamento.",
+        "preco": "",
+        "nota": "",
+        "botao": "Começar pela Presença"
       }
     ]
   },

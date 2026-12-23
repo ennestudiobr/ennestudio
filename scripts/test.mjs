@@ -87,7 +87,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   const scale = await page.evaluate(() => {
     const cs = getComputedStyle(document.documentElement);
     const probe = document.createElement('div'); document.body.appendChild(probe);
-    const px = ['graphic','display','h2','h3','lead','body','ui','small','label'].map(k => { probe.style.fontSize = `var(--t-${k})`; return parseFloat(getComputedStyle(probe).fontSize); });
+    const px = ['graphic','display','frase','h2','h3','lead','body','ui','small','label'].map(k => { probe.style.fontSize = `var(--t-${k})`; return parseFloat(getComputedStyle(probe).fontSize); });
     probe.remove(); return px;
   });
   const stray = await page.evaluate(({ scale }) => {
@@ -395,7 +395,35 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
     await p.evaluate(() => { window.enneLenis && enneLenis.stop(); scrollTo(0, 1500); }); await p.waitForTimeout(300);
     await p.reload(); await p.waitForTimeout(1500);
     const y = await p.evaluate(() => scrollY);
-    ok('recarregar volta para onde a pessoa parou (não pula para o formulário)', hashAfterClick === '' && Math.abs(y - 1500) < 80, `hash=${hashAfterClick} y=${y}`);
+    ok('recarregar começa no topo (não pula para o formulário)', hashAfterClick === '' && y < 5, `hash=${hashAfterClick} y=${y}`);
+    // Serviços: teclas, frase, botão que marca o formulário, um clique de som por tecla; e o "voltar" depois de um case
+    for (const [u, frase] of [['/', 'Para relançar por inteiro.'], ['/en/', 'To relaunch in full.']]) {
+      const s = await c.newPage(), erros = []; s.on('pageerror', e => erros.push(e.message));
+      await s.addInitScript(() => { window.sons = 0; const f = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { window.sons++; return f.apply(this, a); }; });
+      await s.goto(BASE + u); await s.waitForTimeout(900); await s.mouse.click(700, 8);
+      await s.evaluate(() => window.enneLenis ? enneLenis.scrollTo('#servicos', { immediate: true }) : document.querySelector('#servicos').scrollIntoView()); await s.waitForTimeout(900);
+      const n = [];
+      for (const i of [1, 2, 3]) {
+        const q = await (await s.$(`.tk-bs button:nth-child(${i})`)).boundingBox(), a = await s.evaluate(() => sons);
+        await s.mouse.move(q.x + q.width / 2, q.y + q.height / 2, { steps: 5 }); await s.waitForTimeout(450);
+        n.push(await s.evaluate(() => sons) - a);
+      }
+      await s.waitForTimeout(2600);
+      const fotos = await s.evaluate(async () => (await Promise.all(['l0', 'l1', 'l2', 'l3', 'brasa', 'icone', 'prova'].map(n => fetch('/assets/teclas/' + n + '.webp')))).every(r => r.ok));
+      ok(`serviços em ${u}: a tecla troca a frase e as fotos carregam`, (await s.$eval('.tk-t.on .tk-frase', e => e.textContent)) === frase && (await s.$$('.tk-t.on')).length === 1 && fotos && !erros.length, erros.join(' | '));
+      ok(`serviços em ${u}: um clique de som por tecla`, n.join() === '1,1,1', n.join());
+      await s.click('.tk-t.on .btn'); await s.waitForTimeout(1700);
+      ok(`serviços em ${u}: o botão leva ao formulário com a opção marcada`, await s.$eval('#of3', e => e.checked) && Math.abs(await s.$eval('#contato', e => e.getBoundingClientRect().top)) < 160);
+      const antes = await s.isVisible('#historia'); await s.click('.adianta'); await s.waitForTimeout(700);
+      ok(`formulário em ${u}: detalhes opcionais abrem`, !antes && await s.isVisible('#historia'));
+      await s.close();
+    }
+    {
+      const s = await c.newPage(); await s.goto(BASE + '/'); await s.waitForTimeout(800);
+      await s.evaluate(() => window.enneLenis ? enneLenis.scrollTo(1300, { immediate: true }) : scrollTo(0, 1300)); await s.waitForTimeout(300);
+      await s.goto(BASE + '/cases/' + cases[0]); await s.waitForTimeout(500); await s.goBack(); await s.waitForTimeout(1500);
+      const y = await s.evaluate(() => scrollY); ok('voltar de um case devolve ao ponto em que a pessoa estava', Math.abs(y - 1300) < 120, 'y=' + y); await s.close();
+    }
     const p2 = await c.newPage(); await p2.goto(BASE + '/#contato'); await p2.waitForTimeout(2200);
     const arr = await p2.evaluate(() => ({ h: location.hash, top: Math.round(document.querySelector('#contato').getBoundingClientRect().top) }));
     ok('link com âncora de fora ainda leva à seção e limpa o endereço', arr.h === '' && arr.top >= 0 && arr.top < 140, JSON.stringify(arr));

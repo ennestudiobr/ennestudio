@@ -30,12 +30,10 @@ content:
           - { name: botao, label: Botão principal, type: string }
           - { name: botao_secundario, label: Botão secundário, type: string }
       - name: prova
-        label: Faixa +100
+        label: Marcas atendidas (aparece no topo)
         type: object
         fields:
           - { name: numero, label: Número, type: string }
-          - { name: destaque, label: Trecho em destaque, type: string }
-          - { name: texto, label: Continuação do texto, type: text }
       - name: cases
         label: Seção de cases
         type: object
@@ -61,23 +59,17 @@ content:
         type: object
         fields:
           - { name: titulo, label: Título, type: string }
-          - { name: texto, label: Texto, type: text }
           - name: grupos
-            label: Grupos
+            label: Serviços (três, na ordem das teclas)
             type: object
-            list: true
+            list: { min: 3, max: 3 }
             fields:
-              - { name: rotulo, label: Rótulo, type: string }
-              - { name: titulo, label: Título, type: string }
-              - { name: destaque, label: Destacar este grupo, type: boolean }
-              - name: itens
-                label: Serviços
-                type: object
-                list: true
-                fields:
-                  - { name: nome, label: Nome, type: string }
-                  - { name: texto, label: Descrição, type: text }
-                  - { name: preco, label: Preço (opcional), type: string }
+              - { name: titulo, label: Nome do serviço, type: string }
+              - { name: frase, label: Frase grande, type: string }
+              - { name: resumo, label: O que inclui, type: text }
+              - { name: preco, label: Preço (opcional), type: string }
+              - { name: nota, label: Observação do preço (opcional), type: string }
+              - { name: botao, label: Texto do botão, type: string }
       - name: sobre
         label: Sobre e manifesto
         type: object
@@ -123,12 +115,6 @@ content:
           - { name: texto, label: Texto, type: text }
           - { name: botao, label: Botão principal, type: string }
           - { name: botao_secundario, label: Botão secundário, type: string }
-      - name: prova
-        label: Faixa +100
-        type: object
-        fields:
-          - { name: destaque, label: Trecho em destaque, type: string }
-          - { name: texto, label: Continuação do texto, type: text }
       - name: cases
         label: Seção de cases
         type: object
@@ -153,22 +139,17 @@ content:
         type: object
         fields:
           - { name: titulo, label: Título, type: string }
-          - { name: texto, label: Texto, type: text }
           - name: grupos
-            label: Grupos (na mesma ordem do português)
+            label: Serviços (na mesma ordem do português)
             type: object
-            list: true
+            list: { min: 3, max: 3 }
             fields:
-              - { name: rotulo, label: Rótulo, type: string }
-              - { name: titulo, label: Título, type: string }
-              - name: itens
-                label: Serviços
-                type: object
-                list: true
-                fields:
-                  - { name: nome, label: Nome, type: string }
-                  - { name: texto, label: Descrição, type: text }
-                  - { name: preco, label: Preço (opcional), type: string }
+              - { name: titulo, label: Nome do serviço, type: string }
+              - { name: frase, label: Frase grande, type: string }
+              - { name: resumo, label: O que inclui, type: text }
+              - { name: preco, label: Preço (opcional), type: string }
+              - { name: nota, label: Observação do preço (opcional), type: string }
+              - { name: botao, label: Texto do botão, type: string }
       - name: sobre
         label: Sobre e manifesto
         type: object

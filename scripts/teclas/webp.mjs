@@ -1,0 +1,4 @@
+// Converte os PNG do render em WebP para a página. Uso: node webp.mjs <prefixo>
+import {createRequire} from 'node:module';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const A=path.dirname(fileURLToPath(import.meta.url)),{chromium}=createRequire(path.join(A,'../../x.js'))('playwright'),b=await chromium.launch(),p=await b.newPage();
+for(const n of ['l0','l1','l2','l3','brasa','icone','prova']){const d=await p.evaluate(async s=>{const i=new Image();i.src='data:image/png;base64,'+s;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);return c.toDataURL('image/webp',.9).split(',')[1]},fs.readFileSync(process.argv[2]+'-'+n+'.png').toString('base64'));fs.writeFileSync(path.join(A,'../../assets/teclas',n+'.webp'),Buffer.from(d,'base64'));console.log(n,(d.length*.75/1024|0)+' KB')}await b.close();
