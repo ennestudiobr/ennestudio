@@ -57,6 +57,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await page.hover('.hero .flags > span:nth-child(2)'); await page.waitForTimeout(600);
   ok('bandeiras: a apontada se destaca e mostra o país', await page.$eval('.hero .flags > span:nth-child(2)', e => e.classList.contains('on') && getComputedStyle(e.querySelector('em')).opacity === '1' && e.textContent === 'Alemanha'));
   await page.mouse.move(5, 500);
+  ok('"Role": o tracinho aparece, se move e parte da linha de detalhes', await page.evaluate(() => { const i = document.querySelector('.hero .cue i'), r = i.getBoundingClientRect(), h = document.querySelector('.hero').getBoundingClientRect(), m = document.querySelector('.moldura .wrap'), l = m.getBoundingClientRect().top + parseFloat(getComputedStyle(m, '::before').top); return r.height > 40 && getComputedStyle(i, '::after').animationName === 'cueDesce' && Math.abs(r.top - l) < 2.5 && Math.abs(r.bottom - h.bottom) < 2; }));
   ok('figura do topo montada', await page.waitForSelector('.hero .figura[data-pronto]', { state: 'attached', timeout: 20000 }).then(() => true, () => false));
   ok('sem faixa infinita', !(await page.$('.marquee')));
   ok(`lista com ${cases.length} cases`, (await page.$$('.case .row')).length === cases.length);
