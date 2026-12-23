@@ -42,6 +42,8 @@ const L = (pt, en) => (EN ? en : pt);
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { msg.className = 'msg err'; msg.textContent = L('Confira o e-mail.', 'Please check your email address.'); email.focus(); return; }
 
       btn.disabled = true; btn.textContent = L('Enviando...', 'Sending...');
+      // O serviço de e-mail às vezes demora mais de um minuto: avisa, sem cancelar o envio.
+      const slow = setTimeout(() => { msg.textContent = L('Ainda enviando. Está demorando mais que o normal; deixe esta página aberta até a confirmação.', "Still sending. It's taking longer than usual; please keep this page open until it's confirmed."); msg.scrollIntoView({ block: 'center' }); }, 8000);
       try {
         if (Date.now() - started < 3000 || form.querySelector('#site_empresa')?.value) throw new Error('spam');
         const cfg = window.ENNE || {};
@@ -60,6 +62,7 @@ const L = (pt, en) => (EN ? en : pt);
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Falha no envio');
+        clearTimeout(slow);
         try { localStorage.removeItem(DRAFT); } catch (_) {}
         const nome = get('Nome').split(' ')[0].replace(/[<>&"']/g, '');
         let zap = '';
@@ -69,6 +72,7 @@ const L = (pt, en) => (EN ? en : pt);
         }
         form.innerHTML = `<div class="done"><h3>${L('Recebido', 'Received')}${nome ? ', ' + nome : ''}<span class="dot">.</span></h3><p>${L('Já está comigo. Vou ler com calma e volto a falar com você em breve.', "It's with me now. I'll read it carefully and get back to you soon.")}</p>${zap}</div>`;
       } catch (e) {
+        clearTimeout(slow);
         btn.disabled = false; btn.innerHTML = btnHTML;
         msg.className = 'msg err';
         msg.textContent = /activat/i.test(e.message)
