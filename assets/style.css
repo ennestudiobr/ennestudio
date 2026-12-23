@@ -109,6 +109,11 @@ p{margin:0}
 /* hero: ocupa a tela inicial inteira em qualquer zoom e no celular */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + var(--s5)) 0 var(--s7);overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;left:50%;bottom:-70%;width:max(1200px,120vw);height:115%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,#ff8a00 0%,#cf3a00 24%,#7c0400 48%,transparent 70%);opacity:.75;z-index:-1}
+/* véu de luz do hero.js; sem WebGL fica o degradê acima */
+.hero .veu{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .9s ease}
+.hero::before{transition:opacity .9s ease}
+.hero.com-veu .veu{opacity:1}
+.hero.com-veu::before{opacity:0}
 .hero .wrap{width:100%}
 .hero h1{font-size:var(--t-display);max-width:12ch;margin-top:var(--s3)}
 .hero .lead{margin-top:var(--s4);max-width:31em;font-size:var(--t-lead);line-height:1.5;color:#e6e6e6}

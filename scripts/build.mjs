@@ -125,7 +125,7 @@ const casesPT = fs.readdirSync(path.join(ROOT, 'content/cases'))
 const CASES = { pt: casesPT, en: casesPT.map(c => merge(c, c.en || {})) };
 
 // Versão dos arquivos (o navegador baixa de novo quando algo muda).
-const v = crypto.createHash('md5').update(['assets/style.css', 'assets/site.js', 'assets/form.js', 'assets/dna.js'].map(read).join('')).digest('hex').slice(0, 8);
+const v = crypto.createHash('md5').update(['assets/style.css', 'assets/site.js', 'assets/form.js', 'assets/dna.js', 'assets/hero.js'].map(read).join('')).digest('hex').slice(0, 8);
 const year = new Date().getFullYear();
 const ext = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5"/></svg>';
 const homeUrl = lang => T[lang].base + '/';
@@ -209,6 +209,7 @@ ${body}
 <script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/site.js?v=${v}" defer></script>
 <script src="/assets/form.js?v=${v}" defer></script>
+<script src="/assets/hero.js?v=${v}" defer></script>
 </body>
 </html>
 `;
