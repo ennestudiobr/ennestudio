@@ -71,7 +71,7 @@ const T = {
     langLabel: 'Idioma', scroll: 'Role', served: 'marcas atendidas', toForm: 'Ir para o formulário', scrollTo: 'Rolar para os cases',
     allProjects: 'Ver todos os projetos', fullProject: 'Ver projeto completo', soon: 'Portfólio completo em preparação',
     method: 'Método', methodSteps: 'Etapas do Método enne', email: 'Prefere e-mail?', copy: 'Copiar',
-    flagsIn: 'Projetos', and: 'e', flags: { br: 'no Brasil', de: 'na Alemanha', pt: 'em Portugal' },
+    flagsIn: 'Projetos', and: 'e', flags: { br: 'no Brasil', de: 'na Alemanha', pt: 'em Portugal' }, countries: { br: 'Brasil', de: 'Alemanha', pt: 'Portugal' },
     allCases: 'Todos os cases', caseN: 'Case', seg: 'Segmento', job: 'Entrega', year: 'Ano',
     challenge: 'O desafio', done: 'O que foi feito', result: 'Resultado',
     before: 'Antes', after: 'Depois', beforeAfter: 'Antes e depois', drag: 'Arraste para comparar antes e depois',
@@ -89,7 +89,7 @@ const T = {
     langLabel: 'Language', scroll: 'Scroll', served: 'brands served', toForm: 'Go to the form', scrollTo: 'Scroll to the cases',
     allProjects: 'See all projects', fullProject: 'See the full project', soon: 'Full portfolio coming soon',
     method: 'Method', methodSteps: 'Stages of the enne Method', email: 'Prefer email?', copy: 'Copy',
-    flagsIn: 'Projects in', and: 'and', flags: { br: 'Brazil', de: 'Germany', pt: 'Portugal' },
+    flagsIn: 'Projects in', and: 'and', flags: { br: 'Brazil', de: 'Germany', pt: 'Portugal' }, countries: { br: 'Brazil', de: 'Germany', pt: 'Portugal' },
     allCases: 'All cases', caseN: 'Case', seg: 'Industry', job: 'Scope', year: 'Year',
     challenge: 'The challenge', done: 'What we did', result: 'Result',
     before: 'Before', after: 'After', beforeAfter: 'Before and after', drag: 'Drag to compare before and after',
@@ -218,10 +218,10 @@ ${body}
 
 // ---------- página inicial ----------
 // bandeiras em círculo (ao lado do rótulo do topo)
-const FLAGS = {
-  br: '<rect width="24" height="24" fill="#229e45"/><path d="M12 4.2 21.6 12 12 19.8 2.4 12z" fill="#f8e509"/><circle cx="12" cy="12" r="4.3" fill="#2b49a3"/><path d="M7.9 11.1c2.8-.5 5.6.1 8 1.7" stroke="#fff" stroke-width=".9" fill="none"/>',
-  de: '<rect width="24" height="8" fill="#000"/><rect y="8" width="24" height="8" fill="#dd0000"/><rect y="16" width="24" height="8" fill="#ffce00"/>',
-  pt: '<rect width="24" height="24" fill="#ff0000"/><rect width="9.6" height="24" fill="#006600"/><circle cx="9.6" cy="12" r="3.6" fill="#ffcc00"/><circle cx="9.6" cy="12" r="2.1" fill="#ff0000"/>',
+const FLAGS = { // desenho e cor do brilho
+  br: ['<path fill="#12934a" d="M0 0h24v24H0z"/><path fill="#ffd02e" d="M12 4.4 21.6 12 12 19.6 2.4 12z"/><circle cx="12" cy="12" r="4.4" fill="#1d3f9c"/>', 'rgba(0,190,90,.55)'],
+  de: ['<path fill="#17171a" d="M0 0h24v8H0z"/><path fill="#d91f2b" d="M0 8h24v8H0z"/><path fill="#ffc21a" d="M0 16h24v8H0z"/>', 'rgba(255,170,0,.5)'],
+  pt: ['<path fill="#0f7a45" d="M0 0h10v24H0z"/><path fill="#dc2430" d="M9.6 0H24v24H9.6z"/><circle cx="9.6" cy="12" r="3.7" fill="none" stroke="#ffd02e" stroke-width="1.8"/><circle cx="9.6" cy="12" r="1.6" fill="#fff"/>', 'rgba(255,50,50,.55)'],
 };
 function flags(lang, list) {
   const t = T[lang];
@@ -229,7 +229,7 @@ function flags(lang, list) {
   if (!items.length) return '';
   const names = items.map(c => t.flags[c]);
   const label = `${t.flagsIn} ${names.length > 1 ? names.slice(0, -1).join(', ') + ` ${t.and} ` + names.at(-1) : names[0]}`;
-  return `<span class="flags" role="img" aria-label="${label}" title="${label}">${items.map(c => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLAGS[c]}</svg>`).join('')}</span>`;
+  return `<span class="flags" role="img" aria-label="${label}">${items.map(c => `<span style="--c:${FLAGS[c][1]}" aria-hidden="true"><svg viewBox="0 0 24 24">${FLAGS[c][0]}</svg><em>${t.countries[c]}</em></span>`).join('')}</span>`;
 }
 function firstPrice(site) {
   for (const g of site.servicos.grupos || []) for (const x of g.itens || []) if (has(x.preco)) return `${x.nome}: ${x.preco.charAt(0).toLowerCase()}${x.preco.slice(1)}.`;

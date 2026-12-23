@@ -353,9 +353,23 @@ small{font-size:var(--t-small)}
 
 /* ---------- topo: rótulo discreto ---------- */
 .hero .kicker{color:var(--ink-2);font-size:var(--t-small);font-weight:500;letter-spacing:.12em;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
-.flags{display:inline-flex;align-items:center}
-.flags svg{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1.5px var(--bg);flex:none}
-.flags svg+svg{margin-left:-5px}
+/* bandeiras: discos de vidro sobrepostos; a apontada vem para a frente, mostra o país e as vizinhas abrem espaço */
+.flags{display:inline-flex;align-items:center;flex:none;position:relative;z-index:1}
+.flags>span{position:relative;flex:none;padding:10px 0;margin:-10px 0;cursor:default;transition:transform .5s var(--ease)}
+.flags>span+span{margin-left:-6px}
+.flags svg{display:block;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--bg);filter:saturate(.8) brightness(.92);pointer-events:none;transition:transform .5s cubic-bezier(.2,.9,.25,1.15),filter .4s ease,box-shadow .4s ease}
+.flags>span::after{content:"";position:absolute;inset:10px 0;border-radius:50%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.34),transparent 46%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);pointer-events:none;transition:transform .5s cubic-bezier(.2,.9,.25,1.15)}
+.flags em{position:absolute;left:50%;bottom:calc(100% - 2px);font:500 var(--t-label)/1 var(--info);letter-spacing:.12em;color:var(--ink);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .3s ease,transform .45s var(--ease)}
+.flags>span:first-child em{left:0;transform:translate(0,8px)}
+.flags.tem>span:not(.on) svg{filter:saturate(.6) brightness(.45)}
+.flags .antes{transform:translateX(-4px)}
+.flags .depois{transform:translateX(5px)}
+.flags .on{z-index:1}
+.flags .on svg{filter:none;transform:scale(1.3);box-shadow:0 0 0 1.5px var(--bg),0 0 18px 2px var(--c)}
+.flags .on::after{transform:scale(1.3)}
+.flags .on em{opacity:1;transform:translate(-50%,0)}
+.flags>span:first-child.on em{transform:none}
+@media (prefers-reduced-motion:reduce){.flags *,.flags>span::after{transition:none}}
 @media (max-width:600px){
 
   .hero .kicker .extra{display:none}

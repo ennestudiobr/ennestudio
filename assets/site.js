@@ -198,3 +198,17 @@ var EN = document.documentElement.lang === 'en';
     io.observe(box);
   }
 }
+
+// Bandeiras do topo: a apontada (ou tocada) se destaca e mostra o país; ao abrir, acendem uma vez em sequência.
+{
+  const box = document.querySelector('.hero .flags'), its = box ? [...box.children] : [];
+  const usa = k => { its.forEach((e, i) => { e.classList.toggle('on', i === k); e.classList.toggle('antes', k >= 0 && i < k); e.classList.toggle('depois', k >= 0 && i > k); }); if (box) box.classList.toggle('tem', k >= 0); };
+  let mexeu = false, tm = 0;
+  its.forEach((e, i) => {
+    e.addEventListener('pointerenter', () => { mexeu = true; clearTimeout(tm); usa(i); });
+    e.addEventListener('pointerleave', v => { clearTimeout(tm); tm = setTimeout(() => usa(-1), v.pointerType === 'mouse' ? 60 : 1600); });
+  });
+  const onda = i => { if (mexeu) return; usa(i < its.length ? i : -1); if (i < its.length) setTimeout(onda, 650, i + 1); };
+  const espera = () => { if (document.documentElement.classList.contains('pl')) return setTimeout(espera, 200); setTimeout(onda, 1800, 0); };
+  if (its.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) espera();
+}

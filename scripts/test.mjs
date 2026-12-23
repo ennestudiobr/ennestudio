@@ -54,6 +54,9 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   ok('título do topo revelado', await page.$eval('.hero h1', e => e.classList.contains('in')));
   const hero = await page.$eval('.hero', e => e.getBoundingClientRect().height);
   ok('topo ocupa a tela inteira', Math.abs(hero - 900) < 2, hero);
+  await page.hover('.hero .flags > span:nth-child(2)'); await page.waitForTimeout(600);
+  ok('bandeiras: a apontada se destaca e mostra o país', await page.$eval('.hero .flags > span:nth-child(2)', e => e.classList.contains('on') && getComputedStyle(e.querySelector('em')).opacity === '1' && e.textContent === 'Alemanha'));
+  await page.mouse.move(5, 500);
   ok('figura do topo montada', await page.waitForSelector('.hero .figura[data-pronto]', { state: 'attached', timeout: 20000 }).then(() => true, () => false));
   ok('sem faixa infinita', !(await page.$('.marquee')));
   ok(`lista com ${cases.length} cases`, (await page.$$('.case .row')).length === cases.length);
