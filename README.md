@@ -64,16 +64,15 @@ O fundo do topo é um véu de luz que atravessa a tela devagar (`assets/hero.js`
 
 Na frente do véu fica a figura de fios (`assets/figura.js`, WebGL sem biblioteca, sem foto): um busto anônimo que começa olhando para o título e vira a cabeça na direção do mouse ou do toque. No celular ela fica abaixo dos botões. Para tirar a figura, remova a classe `com-figura` do topo em `scripts/build.mjs`.
 
-O DNA é uma hélice horizontal de vidro laranja translúcido em 3D (three.js), com pouca poeira de luz, brilho volumétrico e feixes suaves, sem fundo próprio. No computador ele fica fixo na coluna esquerda da seção Sobre, do início do manifesto até logo abaixo da assinatura, e gira com a rolagem. No celular fica acima do texto, nunca atrás dele. O arquivo `assets/dna.js` é gerado a partir de `scripts/dna/dna.src.js` e só carrega quando a pessoa chega perto da seção. Com "reduzir movimento" ativado, ele fica parado.
+O DNA é uma hélice horizontal tecida em fios de luz, no mesmo estilo da figura do topo (`assets/dna.js`, WebGL sem biblioteca), sem fundo próprio. No computador ele fica fixo na coluna esquerda da seção Sobre, do início do manifesto até logo abaixo da assinatura, gira com a rolagem e se acende de leve perto do mouse. No celular fica acima do texto, nunca atrás dele. O arquivo só carrega quando a pessoa chega perto da seção. Com "reduzir movimento" ativado, ele fica parado.
 
 Em aparelhos sem 3D aparece uma imagem estática do próprio DNA, com fundo transparente (`assets/dna-poster.webp`).
 
-Para mudar cores, velocidade ou formato, edite `scripts/dna/dna.src.js` e gere de novo o 3D e a imagem:
+Para mudar cores, velocidade ou formato, edite `assets/dna.js` e gere de novo a imagem:
 
-    npm i --no-save three@0.187.0 esbuild@0.24
-    npx esbuild scripts/dna/dna.src.js --bundle --format=esm --minify --target=es2020 --outfile=assets/dna.js
-    node scripts/build.mjs && node scripts/dna/poster.mjs
-    python3 -c "from PIL import Image; Image.open('assets/dna-poster.png').resize((720,1000)).save('assets/dna-poster.webp', quality=82)" && rm assets/dna-poster.png
+    node scripts/dna/poster.mjs
+
+A versão anterior, de vidro (three.js), está no histórico do Git até o commit de 23/12/2026.
 
 ## Desenvolvimento
 
