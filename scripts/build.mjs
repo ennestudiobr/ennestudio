@@ -166,7 +166,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${T[l].html}" href="${SITE_URL
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&family=Luxurious+Script&family=42dot+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Luxurious+Script&family=42dot+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=${v}">
 </head>
 <body${home ? ' class="home"' : ''}>
@@ -400,7 +400,7 @@ function casePage(lang, k, i) {
     ${compare}
     ${gallery.length ? `<section class="cs-gallery"><div class="wrap"><div class="gal">${gallery.map((g, j) => `<figure><img src="${esc(opt(g, 1080))}"${srcset(g)} alt="${esc(k.nome)}, ${t.image} ${j + 1}" loading="lazy" decoding="async"></figure>`).join('')}</div></div></section>` : ''}
     ${cases.length > 1 ? `<nav class="cs-next" aria-label="${t.next}"><a href="${base}/cases/${next.slug}" class="wrap"><span class="label">${t.next}</span><span class="name">${esc(next.nome)}${arrow}</span></a></nav>` : ''}
-    <section class="cs-cta"><div class="wrap"><h2>${t.cta}</h2><a class="btn solid" href="${base}/#contato">${t.talk}${arrow}</a></div></section>
+    <section class="cs-cta"><div class="wrap"><h2>${t.cta}</h2><a class="btn dark" href="${base}/#contato">${t.talk}${arrow}</a></div></section>
   </article>`;
   return layout(lang, { title: `${k.nome} — ${t.caseTitle}`, desc: k.resumo || site.seo.descricao, image: k.capa, path: `/cases/${k.slug}`, body });
 }
