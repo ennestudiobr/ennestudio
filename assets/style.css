@@ -353,12 +353,12 @@ p,li,dd,small,.txt{text-wrap:pretty}
 small{font-size:var(--t-small)}
 
 /* ---------- topo: rótulo discreto ---------- */
-.hero .kicker{color:#7a7a7a;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.hero .kicker{color:#d0cac5;font-size:var(--t-small);font-weight:500;letter-spacing:.12em;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
 .flags{display:inline-flex;align-items:center}
 .flags svg{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1.5px var(--bg);flex:none}
 .flags svg+svg{margin-left:-5px}
 @media (max-width:600px){
-  .hero .kicker{letter-spacing:.22em;color:#6a6a6a}
+  .hero .kicker{letter-spacing:.1em}
   .hero .kicker .extra{display:none}
 }
 

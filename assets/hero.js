@@ -1,4 +1,4 @@
-// Fundo do topo: um véu de luz atravessa a tela devagar e o mouse deixa um rastro de pontos de luz.
+// Fundo do topo: um véu de luz atravessa a tela devagar e o mouse revela uma malha fina de linhas.
 // WebGL puro, sem biblioteca. Sem WebGL, fica o degradê parado do style.css (.hero::before).
 (() => {
   const hero = document.querySelector('.hero');
@@ -29,15 +29,19 @@
       v=v<.6?v:.6+.26*(1.-exp(-(v-.6)/.26));
       float texto=ar>1.?smoothstep(.78,.42,u.x)*smoothstep(.10,.34,u.y):smoothstep(.12,.36,u.y);
       return v*mix(1.,ar>1.?.42:.38,texto)*mix(1.,.5,smoothstep(.82,.95,u.y));}
+    // quanto o quadradinho está aceso: 0 a 1
+    const float CEL=18.;
+    float aceso(vec2 id,float ar){vec2 uc=(id+.5)*CEL*Q/R;float s=0.;
+      for(int i=0;i<${RASTRO};i++){vec2 d=(uc-P[i].xy)*vec2(ar,1.);s=max(s,P[i].z*exp(-dot(d,d)*(ar>1.?34.:80.)));}
+      float sorte=h(id+floor(Z));return s*(.7+.3*sin(T*1.1+sorte*40.));}
     void main(){
       vec2 u=gl_FragCoord.xy/R;float ar=R.x/R.y;vec3 c=cor(luz(u,ar));
-      // pontos finos numa malha, acesos no rastro do mouse
-      vec2 px=gl_FragCoord.xy/Q;float cel=9.;vec2 p=px/cel,id=floor(p),f=fract(p)-.5,uc=(id+.5)*cel*Q/R;
-      float s=0.;for(int i=0;i<${RASTRO};i++){vec2 d=(uc-P[i].xy)*vec2(ar,1.);s=max(s,P[i].z*exp(-dot(d,d)*(ar>1.?34.:80.)));}
-      if(s>.004){
-        float sorte=h(id+floor(Z)),on=smoothstep(sorte*.7,sorte*.7+.45,s),raio=.8/cel;
-        float ponto=1.-smoothstep(raio-.5/(cel*Q),raio+.5/(cel*Q),length(f));
-        c+=vec3(1.,.60,.30)*ponto*on*(.32+.06*sin(T*1.2+sorte*40.));}
+      // linhas finas que formam quadradinhos no rastro do mouse
+      vec2 p=gl_FragCoord.xy/Q/CEL,id=floor(p),f=fract(p)-.5,l=(.5-abs(f))*CEL;
+      float dentro=aceso(id,ar);
+      float lx=max(dentro,aceso(id+vec2(sign(f.x),0.),ar))*(1.-smoothstep(.5-.4/Q,.5+.4/Q,l.x));
+      float ly=max(dentro,aceso(id+vec2(0.,sign(f.y)),ar))*(1.-smoothstep(.5-.4/Q,.5+.4/Q,l.y));
+      c+=vec3(1.,.60,.30)*max(lx,ly)*.26;
       c+=(h(gl_FragCoord.xy+fract(T))-.5)/110.; // grão fino: evita faixas na tela
       gl_FragColor=vec4(c,1.);}`;
 
@@ -102,7 +106,7 @@
   for (const ev of ['pointerleave', 'pointercancel']) hero.addEventListener(ev, () => { m.te = 0; });
   if (!fine) hero.addEventListener('pointerdown', e => { move(e.clientX, e.clientY); setTimeout(() => { m.te = 0; }, 700); }, { passive: true });
 
-  // sem mouse: os pontos de luz passam uma vez pela parte de baixo, depois da abertura
+  // sem mouse: a malha passa uma vez pela parte de baixo, depois da abertura
   function apresenta() {
     const t0 = performance.now(), D = 5000;
     (function passo(t) {
