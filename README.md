@@ -62,6 +62,8 @@ O site tem português (raiz, `/`) e inglês (`/en/`). A troca fica na navbar (PT
 
 O fundo do topo é um véu de luz que atravessa a tela devagar (`assets/hero.js`, WebGL sem biblioteca). O preto domina e o laranja é só apoio; a luz enfraquece atrás dos textos. Com "reduzir movimento" ativado, a luz fica parada; sem WebGL, fica o degradê do `style.css`.
 
+Na frente do véu fica a figura de fios (`assets/figura.js`, WebGL sem biblioteca, sem foto): um busto anônimo que começa olhando para o título e vira a cabeça na direção do mouse ou do toque. No celular ela fica abaixo dos botões. Para tirar a figura, remova a classe `com-figura` do topo em `scripts/build.mjs`.
+
 O DNA é uma hélice horizontal de vidro laranja translúcido em 3D (three.js), com pouca poeira de luz, brilho volumétrico e feixes suaves, sem fundo próprio. No computador ele fica fixo na coluna esquerda da seção Sobre, do início do manifesto até logo abaixo da assinatura, e gira com a rolagem. No celular fica acima do texto, nunca atrás dele. O arquivo `assets/dna.js` é gerado a partir de `scripts/dna/dna.src.js` e só carrega quando a pessoa chega perto da seção. Com "reduzir movimento" ativado, ele fica parado.
 
 Em aparelhos sem 3D aparece uma imagem estática do próprio DNA, com fundo transparente (`assets/dna-poster.webp`).

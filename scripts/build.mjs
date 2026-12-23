@@ -68,7 +68,7 @@ const T = {
     nav: [['cases', 'Cases'], ['metodo', 'Método'], ['servicos', 'Serviços'], ['sobre', 'Sobre']],
     talk: 'Vamos conversar', menu: 'Menu', contact: 'Contato', footNav: 'Rodapé', mainNav: 'Principal',
     rights: 'Todos os direitos reservados.', clock: 'Horário de Brasília', country: 'Brasil', top: 'Voltar ao topo',
-    langLabel: 'Idioma', scroll: 'Role', toForm: 'Ir para o formulário', scrollTo: 'Rolar para os cases',
+    langLabel: 'Idioma', scroll: 'Role', served: 'marcas atendidas', toForm: 'Ir para o formulário', scrollTo: 'Rolar para os cases',
     allProjects: 'Ver todos os projetos', fullProject: 'Ver projeto completo', soon: 'Portfólio completo em preparação',
     method: 'Método', methodSteps: 'Etapas do Método enne', email: 'Prefere e-mail?', copy: 'Copiar',
     flagsIn: 'Projetos', and: 'e', flags: { br: 'no Brasil', de: 'na Alemanha', pt: 'em Portugal' },
@@ -86,7 +86,7 @@ const T = {
     nav: [['cases', 'Cases'], ['metodo', 'Method'], ['servicos', 'Services'], ['sobre', 'About']],
     talk: "Let's talk", menu: 'Menu', contact: 'Contact', footNav: 'Footer', mainNav: 'Main',
     rights: 'All rights reserved.', clock: 'Brasília time', country: 'Brazil', top: 'Back to top',
-    langLabel: 'Language', scroll: 'Scroll', toForm: 'Go to the form', scrollTo: 'Scroll to the cases',
+    langLabel: 'Language', scroll: 'Scroll', served: 'brands served', toForm: 'Go to the form', scrollTo: 'Scroll to the cases',
     allProjects: 'See all projects', fullProject: 'See the full project', soon: 'Full portfolio coming soon',
     method: 'Method', methodSteps: 'Stages of the enne Method', email: 'Prefer email?', copy: 'Copy',
     flagsIn: 'Projects in', and: 'and', flags: { br: 'Brazil', de: 'Germany', pt: 'Portugal' },
@@ -125,7 +125,7 @@ const casesPT = fs.readdirSync(path.join(ROOT, 'content/cases'))
 const CASES = { pt: casesPT, en: casesPT.map(c => merge(c, c.en || {})) };
 
 // Versão dos arquivos (o navegador baixa de novo quando algo muda).
-const v = crypto.createHash('md5').update(['assets/style.css', 'assets/site.js', 'assets/form.js', 'assets/dna.js', 'assets/hero.js'].map(read).join('')).digest('hex').slice(0, 8);
+const v = crypto.createHash('md5').update(['assets/style.css', 'assets/site.js', 'assets/form.js', 'assets/dna.js', 'assets/hero.js', 'assets/figura.js'].map(read).join('')).digest('hex').slice(0, 8);
 const year = new Date().getFullYear();
 const ext = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5"/></svg>';
 const homeUrl = lang => T[lang].base + '/';
@@ -210,6 +210,7 @@ ${body}
 <script src="/assets/site.js?v=${v}" defer></script>
 <script src="/assets/form.js?v=${v}" defer></script>
 <script src="/assets/hero.js?v=${v}" defer></script>
+<script src="/assets/figura.js?v=${v}" defer></script>
 </body>
 </html>
 `;
@@ -263,7 +264,7 @@ function home(lang) {
     ? read('templates/contato-form.html').replace('__PRICE__', esc(firstPrice(site)))
     : read(`templates/contato-form.${lang}.html`).replace('__PRICE__', esc(firstPrice(site)));
   const body = `
-  <section class="hero">
+  <section class="hero com-figura">
     <div class="wrap">
       <p class="label kicker">${flags(lang, h.paises)}<span>${esc(h.rotulo)}</span>${has(h.rotulo_extra) ? `<span class="extra"><span class="sep" aria-hidden="true"> · </span>${esc(h.rotulo_extra)}</span>` : ''}</p>
       <h1 class="split">${split(h.titulo)}</h1>
@@ -274,6 +275,7 @@ function home(lang) {
       </div>
     </div>
     <a class="cue" href="#cases" aria-label="${t.scrollTo}"><span class="label">${t.scroll}</span><i></i></a>
+    <div class="moldura" aria-hidden="true"><div class="wrap"><span class="label">enne © ${year}</span><span class="label">${esc(pr.numero)} ${t.served}</span></div></div>
   </section>
 
   <div class="proof">

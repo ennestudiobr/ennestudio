@@ -54,6 +54,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   ok('título do topo revelado', await page.$eval('.hero h1', e => e.classList.contains('in')));
   const hero = await page.$eval('.hero', e => e.getBoundingClientRect().height);
   ok('topo ocupa a tela inteira', Math.abs(hero - 900) < 2, hero);
+  ok('figura do topo montada', await page.waitForSelector('.hero .figura[data-pronto]', { state: 'attached', timeout: 20000 }).then(() => true, () => false));
   ok('sem faixa infinita', !(await page.$('.marquee')));
   ok(`lista com ${cases.length} cases`, (await page.$$('.case .row')).length === cases.length);
   await shot(page, 'd-hero');
@@ -138,7 +139,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   }
   await page.goto(BASE + '/'); await page.waitForTimeout(1200);
   const hero = await page.$eval('.hero', e => e.getBoundingClientRect().height);
-  ok('celular: topo ocupa a tela inteira', Math.abs(hero - 664) < 4, hero);
+  ok('celular: topo ocupa a tela inteira e tem espaço para a figura', hero >= 660 && hero <= 900, hero);
   ok('celular: botão Menu visível', await page.isVisible('.menu-btn'));
   await page.tap('.menu-btn'); await page.waitForTimeout(600);
   ok('celular: menu abre', await page.isVisible('.mnav nav a'));
