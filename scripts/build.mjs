@@ -2,9 +2,10 @@
 // Uso: node scripts/build.mjs   (a Vercel roda isso a cada publicação)
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'dist');
 const SITE_URL = 'https://ennestudio.vercel.app';
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');

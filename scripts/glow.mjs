@@ -3,10 +3,11 @@
 // O brilho é desenhado uma vez aqui, e não com filtros CSS, porque o Safari do iPhone não anima filtros sobre máscaras.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const svg = f => 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'assets', f)).toString('base64');
 // pad = folga em volta (proporção da largura) para o brilho caber
 const items = [['logo-claro.svg', 'pl-logo-glow.webp', 900, 564.85 / 135.58, 0.12], ['simbolo-claro.svg', 'pl-mark-glow.webp', 400, 129.95 / 84.07, 0.3]];
