@@ -1,5 +1,5 @@
 // Figura do topo: busto anônimo tecido em fios que lembram vasos, sobre um volume 3D calculado no navegador.
-// Começa olhando para o título e acompanha o mouse (ou o toque). WebGL puro, sem biblioteca, sem foto e sem imagem.
+// Começa olhando para o título e acompanha o mouse. No celular ignora o dedo e se move sozinha, olhando para cima. WebGL puro, sem biblioteca, sem foto e sem imagem.
 (() => {
   const caixa = document.querySelector('.hero.com-figura'); if (!caixa) return;
   const some = () => caixa.classList.remove('com-figura');
@@ -10,7 +10,7 @@
     const b = caixa.querySelector('.ctas').getBoundingClientRect().bottom - c.top, e = Math.min((a - b - 20) / 3.1, w / 3); return [w * .52, b + 26 + 1.12 * e, e, -.38, -.26]; };
   const cv = document.createElement('canvas'); cv.className = 'figura'; cv.setAttribute('aria-hidden', 'true');
   const gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' }); if (!gl) return some();
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, toque = matchMedia('(hover: none)');
   // ---- volume: crânio, rosto sem traços, orelhas, pescoço e ombros
   let sem = 7; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647, hyp = Math.hypot;
   const elip = (x, y, z, a, b, c) => { const k0 = hyp(x / a, y / b, z / c), k1 = hyp(x / a / a, y / b / b, z / c / c); return k1 < 1e-6 ? -Math.min(a, b, c) : k0 * (k0 - 1) / k1; };
@@ -86,11 +86,13 @@
     const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; const q = Math.min(nit, devicePixelRatio || 1); if (W !== (w * q | 0) || H !== (h * q | 0)) { W = cv.width = w * q | 0; H = cv.height = h * q | 0; gl.viewport(0, 0, W, H); }
     if (!lg || w !== lw || h !== lh || t - lt > 600) { lg = mede(w, h); lw = w; lh = h; lt = t; }
     const [cx, cy, e, oy, op] = lg, dt = Math.min(.05, (t - ta) / 1000); ta = t; if (t0 < 0) t0 = t;
-    // olhar: mira no cursor; sem cursor, volta para o título
-    const lim = (v, a) => a * Math.tanh(v / a), ty = g.on && !calmo ? lim((g.x - cx) / (e * 1.7), 1.0) : oy, tp = g.on && !calmo ? lim((g.y - cy) / (e * 3.4), .42) : op;
-    if (g.yaw === null) { g.yaw = oy; g.pit = op; } const mola = 13, atr = 6.6; g.vy += ((ty - g.yaw) * mola - g.vy * atr) * dt; g.vp += ((tp - g.pit) * mola - g.vp * atr) * dt; g.yaw += g.vy * dt; g.pit += g.vp * dt;
+    // olhar: mira no cursor; sem cursor, volta para o título. No celular: olha para cima, para o título, e passeia bem devagar
+    const so = toque.matches, a = calmo ? 0 : (t - t0) / 1000, ry = so ? -.46 + .17 * Math.sin(a * .42) + .05 * Math.sin(a * .23) : oy, rp = so ? -.36 + .06 * Math.sin(a * .31) : op;
+    const lim = (v, a) => a * Math.tanh(v / a), ty = g.on && !calmo ? lim((g.x - cx) / (e * 1.7), 1.0) : ry, tp = g.on && !calmo ? lim((g.y - cy) / (e * 3.4), .42) : rp;
+    if (g.yaw === null) { g.yaw = ry; g.pit = rp; } const mola = 13, atr = 6.6; g.vy += ((ty - g.yaw) * mola - g.vy * atr) * dt; g.vp += ((tp - g.pit) * mola - g.vp * atr) * dt; g.yaw += g.vy * dt; g.pit += g.vp * dt;
     const s = r => 1 - Math.pow(1 - r, dt * 60); g.k += ((g.on ? 1 : 0) - g.k) * s(.05); g.mx += (g.x - g.mx) * s(.1); g.my += (g.y - g.my) * s(.1); const T = calmo ? 0 : t / 1000, X = calmo ? 1 : Math.min(1, (t - t0) / 2800);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.R, w, h); gl.uniform2f(U.C, cx, cy); gl.uniform1f(U.E, e); gl.uniform1f(U.T, T); gl.uniform1f(U.X, 1 - (1 - X) ** 2); gl.uniform1f(U.K, calmo ? 0 : g.k); gl.uniform2f(U.Mz, g.mx, g.my);
+    cv.dataset.olhar = g.yaw.toFixed(3) + ' ' + g.pit.toFixed(3);
     gl.uniform2f(U.G, g.yaw + .03 * Math.sin(T * .45), g.pit + .018 * Math.sin(T * .6)); const passe = l => { gl.uniform1f(U.L, l); gl.drawArrays(gl.TRIANGLE_STRIP, 0, l > 1 ? nT : nv); };
      if (nivel < 3) passe(7); passe(1);
   }
@@ -99,7 +101,7 @@
     id = calmo ? 0 : requestAnimationFrame(passo); if (nivel > 3 && (par = !par)) return; desenha(t);
     if (!qt) { qt = t; qn = 0; } else { qn++; if (t - qt > 500) { const fps = qn * 1000 / (t - qt); if (fps < 42 && nivel < 4 && t - t0 > 900) { nivel++; nit = (innerWidth < 900 ? [2, 1.6, 1.5, 1.4, 1.4] : [2, 1, .9, .85, .8])[nivel]; } qt = t; qn = 0; } }
   }, liga = () => { const d = pronto && vis && !document.hidden; if (d && !id) { qt = 0; id = requestAnimationFrame(passo); } if (!d && id) { cancelAnimationFrame(id); id = 0; } };
-  const move = e => { const r = cv.getBoundingClientRect(); g.x = e.clientX - r.left; g.y = e.clientY - r.top; if (g.k < .02) { g.mx = g.x; g.my = g.y; } g.on = 1; };
+  const move = e => { if (e.pointerType === 'touch') return; const r = cv.getBoundingClientRect(); g.x = e.clientX - r.left; g.y = e.clientY - r.top; if (g.k < .02) { g.mx = g.x; g.my = g.y; } g.on = 1; };
   for (const v of ['pointermove', 'pointerdown']) document.addEventListener(v, move, { passive: true }); document.documentElement.addEventListener('pointerleave', () => { g.on = 0; }); document.addEventListener('pointercancel', () => { g.on = 0; }); document.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') g.on = 0; });
   new IntersectionObserver(e => { vis = e[e.length - 1].isIntersecting; liga(); }).observe(cv); document.addEventListener('visibilitychange', liga); addEventListener('resize', () => { if (calmo && pronto) requestAnimationFrame(desenha); });
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); pronto = false; liga(); }); cv.addEventListener('webglcontextrestored', () => { W = H = 0; if (monta() && dados) { pronto = true; liga(); } });

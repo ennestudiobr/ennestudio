@@ -144,6 +144,12 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await page.goto(BASE + '/'); await page.waitForTimeout(1200);
   const hero = await page.$eval('.hero', e => e.getBoundingClientRect().height);
   ok('celular: topo ocupa a tela inteira e tem espaço para a figura', hero >= 660 && hero <= 900, hero);
+  await page.waitForSelector('.hero .figura[data-olhar]', { state: 'attached', timeout: 30000 }).catch(() => {});
+  ok('celular: a figura olha para cima e não segue o dedo', await page.evaluate(async () => {
+    const le = () => document.querySelector('.hero .figura').dataset.olhar.split(' ').map(Number), a = le();
+    for (let i = 0; i < 12; i++) { document.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'touch', clientX: 385, clientY: 640 - i * 40, bubbles: true })); await new Promise(r => setTimeout(r, 80)); }
+    const b = le(); return b[1] < -.2 && b[0] < -.15 && Math.abs(b[0] - a[0]) < .25;
+  }).catch(() => false));
   ok('celular: botão Menu visível', await page.isVisible('.menu-btn'));
   await page.tap('.menu-btn'); await page.waitForTimeout(600);
   ok('celular: menu abre', await page.isVisible('.mnav nav a'));
