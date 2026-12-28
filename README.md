@@ -22,7 +22,7 @@ Imagens: prefira JPG ou WebP com até ~500 KB. Capa horizontal (ideal 2400×1500
 |---|---|
 | `content/site.json` | Todos os textos do site |
 | `content/cases/*.json` | Um arquivo por case (o nome do arquivo vira o endereço `/cases/nome`) |
-| `templates/` | Formulário de contato e briefing |
+| `templates/` | Formulário de contato, briefing e privacidade (PT e EN). Se trocar o serviço de formulário, de hospedagem ou de métricas, atualizar a privacidade |
 | `assets/` | CSS, JS, logos, imagens e `uploads/` |
 | `scripts/build.mjs` | Gera o site em `dist/` (a Vercel roda isso a cada publicação) |
 | `scripts/test.mjs` | Testes de computador e celular antes de publicar |

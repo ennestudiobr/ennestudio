@@ -439,6 +439,21 @@ small{font-size:var(--t-small)}
 /* ---------- 404 ---------- */
 .nf h1{max-width:14ch}
 
+/* ---------- privacidade ---------- */
+.pv{padding:calc(var(--nav) + clamp(var(--s6),8vw,var(--s8))) 0 var(--section)}
+.pv h1{font-size:var(--t-h2);margin:var(--s3) 0}
+.pv .lead{max-width:36em;color:var(--ink-2);font-size:var(--t-lead);margin-bottom:var(--s6)}
+.pv-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s2) var(--s5);padding:var(--s4) 0;border-top:1px solid var(--line)}
+.pv-item h2{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.03em}
+.pv-item>div{display:grid;gap:var(--s2);max-width:40em;color:var(--ink-2)}
+.pv-item ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--s1)}
+.pv-item b{font-weight:500;color:var(--ink)}
+.pv-item a{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere;padding-block:12px}
+.priv-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:none;transition:color var(--fast) var(--ease)}
+.priv-link:hover{color:var(--ink)}
+.send small a{color:inherit;text-underline-offset:3px;padding-block:13px}
+@media(max-width:760px){.pv-item{grid-template-columns:1fr}}
+
 /* ---------- transição suave entre páginas (navegadores compatíveis) ---------- */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:450ms;animation-timing-function:cubic-bezier(.22,.8,.24,1)}

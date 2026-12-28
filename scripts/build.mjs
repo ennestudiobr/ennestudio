@@ -79,6 +79,7 @@ const T = {
     briefLabel: 'Método enne<span class="lx"> · Entender</span>', briefDesc: 'Briefing de projeto da ennestudio.',
     nfTitle: 'Página não encontrada', nfLabel: 'Erro 404', nfH: 'Essa página ainda não nasceu.',
     nfP: 'O endereço pode ter mudado ou nunca existiu. O resto do site está onde sempre esteve.', nfHome: 'Voltar ao início', seeCases: 'Ver cases',
+    privacy: 'Privacidade', privH: 'Seus dados, sem letra miúda.', privDesc: 'Quais dados o site da ennestudio recebe, para que servem, por quanto tempo ficam guardados e como pedir para apagar.',
   },
   en: {
     html: 'en', og: 'en_US', base: '/en', name: 'English',
@@ -97,6 +98,7 @@ const T = {
     briefLabel: 'enne Method<span class="lx"> · Explore</span>', briefDesc: 'ennestudio project briefing.',
     nfTitle: 'Page not found', nfLabel: 'Error 404', nfH: "This page hasn't been born yet.",
     nfP: "The address may have changed or never existed. The rest of the site is right where it's always been.", nfHome: 'Back to home', seeCases: 'See cases',
+    privacy: 'Privacy', privH: 'Your data, no fine print.', privDesc: 'What data the ennestudio site receives, what it is used for, how long it is kept and how to have it deleted.',
   },
 };
 
@@ -199,6 +201,7 @@ ${body}
     <nav aria-label="${t.footNav}">${t.nav.map(([id, n]) => `<a href="${p}#${id}">${n}</a>`).join('')}<a href="${p}#contato">${t.contact}</a>${ig}</nav>
     <div class="legal">
       <span>© <span data-year>${year}</span> ennestudio. ${t.rights}</span>
+      <a class="priv-link" href="${t.base}/privacidade">${t.privacy}</a>
       <span class="clock" aria-label="${t.clock}"><i aria-hidden="true"></i><span>${t.country}, <time data-clock>--:--</time> (BRT)</span></span>
       <a class="top-link" href="#">${t.top} <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
     </div>
@@ -207,6 +210,8 @@ ${body}
 </footer>
 
 <script>window.ENNE=${JSON.stringify({ email: c.email || '', whatsapp: String(c.whatsapp || '').replace(/\D/g, '') }).replace(/</g, '\\u003c')}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};va('beforeSend',function(e){return Object.assign({},e,{url:e.url.split(/[?#]/)[0]})})</script>
+<script src="/_vercel/insights/script.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/site.js?v=${v}" defer></script>
 <script src="/assets/form.js?v=${v}" defer></script>
@@ -417,6 +422,9 @@ const notFound = lang => { const t = T[lang]; return layout(lang, { title: `${t.
     </div>
   </section>` }); };
 
+// ---------- privacidade ----------
+const privacidade = lang => { const t = T[lang]; return layout(lang, { title: `${t.privacy} — ennestudio`, desc: t.privDesc, path: '/privacidade', body: read(lang === 'pt' ? 'templates/privacidade.html' : `templates/privacidade.${lang}.html`).replace('__H1__', () => split(t.privH)).replaceAll('__EMAIL__', esc(SITE[lang].contato?.email || '')) }); };
+
 // ---------- saída ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
@@ -428,9 +436,10 @@ for (const lang of LANGS) {
   write(at('index.html'), home(lang));
   write(at('briefing.html'), briefing(lang));
   write(at('404.html'), notFound(lang));
+  write(at('privacidade.html'), privacidade(lang));
   CASES[lang].forEach((k, i) => write(at(`cases/${k.slug}.html`), casePage(lang, k, i)));
-  urls.push(homeUrl(lang), ...CASES[lang].map(k => `${T[lang].base}/cases/${k.slug}`));
+  urls.push(homeUrl(lang), `${T[lang].base}/privacidade`, ...CASES[lang].map(k => `${T[lang].base}/cases/${k.slug}`));
 }
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /briefing\nDisallow: /en/briefing\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`Site gerado em dist/ em ${LANGS.length} idiomas: início, briefing, 404 e ${casesPT.length} cases.`);
+console.log(`Site gerado em dist/ em ${LANGS.length} idiomas: início, briefing, privacidade, 404 e ${casesPT.length} cases.`);

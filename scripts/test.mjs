@@ -136,7 +136,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
 {
   const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ctx.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
   const page = await ctx.newPage(); const errs = watch(page);
-  for (const u of ['/', '/briefing', '/404', ...cases.map(c => '/cases/' + c)]) {
+  for (const u of ['/', '/briefing', '/privacidade', '/en/privacidade', '/404', ...cases.map(c => '/cases/' + c)]) {
     await page.goto(BASE + u); await page.waitForTimeout(300);
     const w = await page.evaluate(() => document.documentElement.scrollWidth);
     ok(`celular sem rolagem lateral em ${u}`, w <= 390, w);
@@ -163,7 +163,7 @@ const cases = fs.readdirSync(path.join(DIST, 'cases')).map(f => f.replace('.html
   await settle(page); await noAnim(page); await shot(page, 'm-home-full', true);
   await page.goto(BASE + '/cases/' + cases[0]); await page.waitForTimeout(800); await settle(page); await noAnim(page); await shot(page, 'm-case-full', true);
   // Títulos: nenhuma letra (descendentes como j/g, acentos) pode ser cortada pela máscara da animação.
-  for (const u of ['/', '/404', ...cases.map(c => '/cases/' + c)]) {
+  for (const u of ['/', '/privacidade', '/404', ...cases.map(c => '/cases/' + c)]) {
     await page.goto(BASE + u); await page.waitForTimeout(1800); await settle(page); await noAnim(page);
     await page.addStyleTag({ content: '.dna,.sobre .label{visibility:hidden!important}' }); await page.waitForTimeout(100); // o DNA atrás do texto e o rótulo logo acima confundiriam a medição
     const hs = await page.$$('h1.split, h2.split');
@@ -467,6 +467,24 @@ for (const comoMouse of [false, true]) {
     n.push(await p.evaluate(() => sons) - a);
   }
   ok(`celular: um som por toque na tecla${comoMouse ? ' (clique informado como mouse)' : ''}`, n.join() === '1,1,1,1', n.join());
+  await c.close();
+}
+
+// Privacidade: abre nos dois idiomas, tem link no rodapé e no formulário, e a contagem de visitas não leva o que vem depois de ? ou #.
+{
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await c.addInitScript(() => sessionStorage.setItem('enne-pl', '1'));
+  const p = await c.newPage(); const errs = watch(p);
+  for (const [b, w] of [['', 'Seus direitos'], ['/en', 'Your rights']]) {
+    const r = await p.goto(BASE + b + '/privacidade');
+    const x = await p.evaluate(() => ({ n: document.querySelectorAll('.pv-item').length, t: document.querySelector('main').textContent, m: document.querySelectorAll('.pv a[href^="mailto:"]').length }));
+    ok(`privacidade${b}: abre completa e com contato`, r.status() === 200 && x.n === 8 && x.t.includes(w) && x.m === 2 && !x.t.includes('__'), JSON.stringify([x.n, x.m]));
+    await p.goto(BASE + b + '/');
+    ok(`privacidade${b}: link no rodapé e no formulário`, await p.evaluate(h => ['footer', '#form'].every(s => document.querySelector(`${s} a[href="${h}"]`)), b + '/privacidade'));
+    await p.goto(BASE + b + '/briefing');
+    ok(`privacidade${b}: link no briefing`, !!(await p.$(`#form a[href="${b}/privacidade"]`)));
+  }
+  ok('métricas: endereço enviado sem ? e #', await p.evaluate(() => [...window.vaq].find(a => a[0] === 'beforeSend')[1]({ type: 'pageview', url: 'https://x/y?nome=a#b' }).url === 'https://x/y'));
+  ok('privacidade: sem erros de JavaScript', !errs.length, errs.join(' | '));
   await c.close();
 }
 
